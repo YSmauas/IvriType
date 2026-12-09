@@ -1,0 +1,19 @@
+# Generated font binaries
+build/*
+!build/.gitkeep
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.bak
+*.tmp
