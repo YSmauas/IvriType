@@ -1,0 +1,5 @@
+fonttools==4.67.0
+ufo2ft==3.11.0
+ufoLib2==0.19.1
+uharfbuzz==0.57.0
+pytest==9.2.0
