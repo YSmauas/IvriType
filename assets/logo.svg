@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="IvriType">
+  <rect width="256" height="256" rx="48" fill="#1f2a5a"/>
+  <g fill="none" stroke="#f4efe3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M176 70 L80 186" stroke-width="22"/>
+    <path d="M84 70 q0 26 40 30" stroke-width="22"/>
+    <path d="M172 186 q0 -26 -40 -30" stroke-width="22"/>
+    <path d="M52 218 H204" stroke-width="8" stroke="#e0a43a"/>
+  </g>
+</svg>
