@@ -1,8 +1,35 @@
-# IvriType — גופנים עבריים לעימוד תורני
+<p align="center">
+  <img src="assets/logo.png" alt="IvriType" width="128" height="128" />
+</p>
 
-**מסורת, דיוק וקריאות.**
+<h1 align="center">IvriType</h1>
 
-IvriType הוא פרויקט קוד פתוח (MIT) לפיתוח שלוש משפחות גופנים עבריות מקוריות, עם ניקוד, טעמי מקרא ומתיחת אותיות, ובהתאמה לתוכנת העימוד [TypesetOK](https://github.com/TypesetOK/typesetok).
+<p align="center">
+  <strong>גופנים עבריים בקוד פתוח לעימוד תורני: ניקוד, טעמי מקרא ומתיחת אותיות</strong>
+</p>
+
+<p align="center">
+  <a href="#מה-בונים-כאן">מה בונים כאן</a> •
+  <a href="#מצב-הפרויקט">מצב הפרויקט</a> •
+  <a href="#התחלה-מהירה">התחלה מהירה</a> •
+  <a href="#מסמכי-הפרויקט">מסמכים</a> •
+  <a href="CONTRIBUTING.md">תרומה</a> •
+  <a href="#רישיון">רישיון</a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="רישיון MIT" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
+  <a href="https://github.com/YSmauas/IvriType/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/YSmauas/IvriType/actions/workflows/ci.yml/badge.svg" /></a>
+  <img alt="שלב: אפיון ותשתית" src="https://img.shields.io/badge/status-pre--alpha-orange.svg" />
+</p>
+
+---
+
+**IvriType** היא פרויקט לפיתוח שלוש משפחות גופנים עבריות מקוריות, שנבנות מראש לצורכי עימוד של ספרי קודש וחידושי תורה, ומותאמות לתוכנת העימוד [TypesetOK](https://github.com/TypesetOK/typesetok).
+
+---
+
+## מה בונים כאן
 
 | משפחה | ייעוד |
 |---|---|
@@ -10,19 +37,23 @@ IvriType הוא פרויקט קוד פתוח (MIT) לפיתוח שלוש משפ�
 | **IvriType Sans** | ממשקים, מסמכים וטקסט מסך |
 | **IvriType Rashi** | כתב רש״י אמיתי לפירושים והערות |
 
-## למי זה נועד
+### יכולות מתוכננות
 
-לאברכים, לבני ישיבות, למעמדים מקצועיים ולמוציאים לאור שצריכים דיוק בדברי תורה: ניקוד הכולל שווא נע וקמץ קטן מובחנים, טעמים (גם הנדירים), ומתיחת אותיות ליישור שורה.
+- **ניקוד מלא**, כולל הבחנה בין שווא נע לשווא נח (`ss06`) וקמץ קטן (U+05C7) בצורה מוארכת.
+- **טעמי מקרא מלאים**, גם הנדירים שבמגילות ובנביאים.
+- **מתיחת אותיות (אהלתר״ם)** באמצעות גליפים מורחבים אמיתיים (`jalt`), בלי עיבוי הקווים האנכיים.
+- **מיקום סימנים מדויק** (`mark`/`mkmk`) לשילובי ניקוד וטעמים.
+- **קובצי מקור פתוחים** (UFO) ובנייה שניתנת לשחזור.
 
 ## מצב הפרויקט
 
 | רכיב | מצב |
 |---|---|
-| רשימת תווים וגליפים | מוכן |
-| שלדי מקור UFO לשלוש המשפחות | מוכן (ריקים, ללא ציור) |
-| סקריפט בנייה, תכונות OpenType ובדיקות | מוכן |
-| ציור האותיות | **טרם החל** |
-| קובצי גופן להפצה | **אין עדיין** |
+| אפיון, רשימת תווים ותוכנית גליפים | מוכן |
+| שלדי מקור UFO | מוכן (ריקים) |
+| סקריפט בנייה ובדיקות | מוכן |
+| ציור האותיות | טרם החל |
+| קובצי גופן להפצה | אין עדיין |
 
 אין להכריז על תמיכה בתכונה כלשהי לפני שנבדקה על גליפים אמיתיים.
 
@@ -31,37 +62,37 @@ IvriType הוא פרויקט קוד פתוח (MIT) לפיתוח שלוש משפ�
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-pytest                                 # בדיקות התשתית
-python scripts/build.py serif --draft  # בניית טיוטה ממה שכבר צויר
-python scripts/build.py serif          # בניית שחרור: נכשלת אם חסר גליף
+pytest                                  # בדיקות התשתית
+python scripts/build.py serif --draft   # טיוטה ממה שכבר צויר
+python scripts/build.py serif           # שחרור: נכשל אם חסר גליף
 ```
 
 הפלט נכתב אל `build/` ואינו נשמר ב־Git.
 
-## מסמכים
+## מסמכי הפרויקט
 
-- [אפיון](SPEC.md)
-- [התאמה ל־TypesetOK](docs/TYPESETOK_INTEGRATION.md)
-- [משמעותם של גופנים](docs/WHY_FONTS_MATTER.md)
-- [תוכנית גליפים ועוגנים](docs/GLYPH_PLAN.md)
-- [תהליך עבודה](docs/WORKFLOW.md)
-- [בדיקות איכות](docs/QUALITY_CHECKS.md)
-- [מבוא לגופנים](docs/FONT_BASICS.md)
+| מסמך | תוכן |
+|---|---|
+| [SPEC.md](SPEC.md) | אפיון מלא |
+| [התאמה ל־TypesetOK](docs/TYPESETOK_INTEGRATION.md) | איך התוכנה משתמשת בגופן, ומה צריך להשתנות בה |
+| [תוכנית גליפים](docs/GLYPH_PLAN.md) | מידות, שלבי ציור ועוגנים |
+| [תהליך עבודה](docs/WORKFLOW.md) | כלים וסדר עבודה |
+| [בדיקות איכות](docs/QUALITY_CHECKS.md) | מה נבדק לפני אישור |
+| [משמעותם של גופנים](docs/WHY_FONTS_MATTER.md) | תודעה, רגש וציבור |
+| [מבוא לגופנים](docs/FONT_BASICS.md) | מושגי יסוד |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | הנחיות לתורמים |
 
 ## מבנה המאגר
 
 ```text
-data/       רשימת התווים (מקור אמת יחיד)
-sources/    קובצי UFO לכל משפחה
-scripts/    יצירת שלדים ובנייה
-tests/      בדיקות ומחרוזות הגהה
-docs/       תיעוד
-build/      פלט (אינו ב־Git)
+assets/    לוגו
+data/      רשימת התווים (מקור אמת יחיד)
+docs/      תיעוד
+scripts/   יצירת שלדים ובנייה
+sources/   קובצי UFO לכל משפחה
+tests/     בדיקות ומחרוזות הגהה
+build/     פלט (אינו ב־Git)
 ```
-
-## תרומה
-
-לפני הוספת גליפים יש לקרוא את `SPEC.md` ואת `docs/GLYPH_PLAN.md`. שינוי מתקבל רק לאחר בדיקת האותיות במילים, בשורות ובטקסט מנוקד, ולא על סמך אות בודדת.
 
 ## רישיון
 
