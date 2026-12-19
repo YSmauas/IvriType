@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IvriType — דף בדיקה לגופן</title>
+<style>
+:root{--bg:#fbf8f0;--ink:#1d1d1d;--card:#fff;--line:#ddd;--brand:#1f2a5a}
+@media (prefers-color-scheme:dark){:root{--bg:#15171d;--ink:#eee;--card:#20232b;--line:#3a3f4b}}
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:64rem;padding:0 1rem 4rem;background:var(--bg);color:var(--ink)}
+.bar{position:sticky;top:0;z-index:2;display:flex;gap:1rem 1.5rem;flex-wrap:wrap;align-items:center;background:var(--brand);color:#fff;padding:.7rem 1rem;border-radius:0 0 10px 10px}
+.bar label{display:flex;gap:.4rem;align-items:center}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:1.2rem;text-align:center;margin:1rem 0}
+#drop.over{border-color:var(--brand)}
+.t{font-family:"Specimen",serif;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:.5rem;text-align:center}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.2rem}
+.cell small{display:block;font:11px system-ui;opacity:.65}
+.guides .cell{background-image:linear-gradient(#e0a43a55 1px,transparent 1px);background-size:100% 100%}
+textarea{width:100%;box-sizing:border-box;font-family:"Specimen",serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.5rem}
+h2{font-size:1.05rem;margin:2rem 0 .5rem}
+#status{font-size:.9rem;opacity:.8}
+</style></head><body>
+<h1>IvriType — דף בדיקה</h1>
+<div id="drop">
+  <p><strong>בחר קובץ גופן</strong> (TTF / OTF / WOFF) או גרור אותו לכאן. הקובץ נטען בדפדפן בלבד ואינו נשלח לשום מקום.</p>
+  <input id="file" type="file" accept=".ttf,.otf,.woff,.woff2,font/*">
+  <p id="status">לא נטען גופן. מוצג גופן ברירת המחדל של המערכת.</p>
+</div>
+<div class="bar">
+  <label>גודל <input id="size" type="range" min="20" max="220" value="80"></label>
+  <label><input id="ss06" type="checkbox"> שווא נע (ss06)</label>
+  <label>מתיחה (jalt) <select id="jalt"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+  <label><input id="kern" type="checkbox" checked> קרנינג</label>
+</div>
+<h2>האלפבית</h2><div class="grid t" id="alef"></div>
+<h2>ניקוד (על בסיס אות)</h2>
+<label>אות: <input id="base" value="ה" size="2" maxlength="2"></label>
+<div class="grid t" id="nikud"></div>
+<h2>טעמים (על בסיס אות)</h2><div class="grid t" id="taamim"></div>
+<h2>טקסט לדוגמה (ניתן לעריכה)</h2>
+<textarea id="sample" class="t" rows="6">בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃
+בכ דר החת וזן םס עצ גנ טמ
+חָכְמָה חׇכְמָה
+אהלתרם דך</textarea>
+<script>
+const $=id=>document.getElementById(id);
+const ALEF=[...Array(27)].map((_,i)=>String.fromCharCode(0x5D0+i));
+const NIKUD=[0x5B0,0x5B1,0x5B2,0x5B3,0x5B4,0x5B5,0x5B6,0x5B7,0x5B8,0x5B9,0x5BA,0x5BB,0x5BC,0x5BD,0x5BF,0x5C1,0x5C2,0x5C7];
+const TAAMIM=[...Array(0x5AF-0x591+1)].map((_,i)=>0x591+i);
+const cell=(t,label)=>`<div class="cell">${t}${label?`<small>${label}</small>`:""}</div>`;
+ALEF.forEach(c=>$("alef").insertAdjacentHTML("beforeend",cell(c)));
+function fillMarks(){const b=$("base").value||"ה";
+  $("nikud").innerHTML=NIKUD.map(c=>cell(b+String.fromCodePoint(c),"U+"+c.toString(16).toUpperCase().padStart(4,"0"))).join("");
+  $("taamim").innerHTML=TAAMIM.map(c=>cell(b+String.fromCodePoint(c),"U+"+c.toString(16).toUpperCase().padStart(4,"0"))).join("");apply()}
+function apply(){const f=[];if($("ss06").checked)f.push('"ss06" 1');if(+$("jalt").value)f.push('"jalt" '+$("jalt").value);if(!$("kern").checked)f.push('"kern" 0');
+  document.querySelectorAll(".t").forEach(e=>{e.style.fontSize=(e.id==="sample"?Math.max(20,$("size").value*.6):$("size").value)+"px";e.style.fontFeatureSettings=f.join(",")||"normal"})}
+async function load(file){if(!file)return;try{
+  const face=new FontFace("Specimen",await file.arrayBuffer());await face.load();
+  document.fonts.add(face);document.querySelectorAll(".t").forEach(e=>e.style.fontFamily='"Specimen"');
+  $("status").textContent="נטען: "+file.name+" ("+Math.round(file.size/1024)+" KB)";
+ }catch(e){$("status").textContent="הטעינה נכשלה: "+e.message}}
+$("file").onchange=e=>load(e.target.files[0]);
+const d=$("drop");["dragover","dragenter"].forEach(n=>d.addEventListener(n,e=>{e.preventDefault();d.classList.add("over")}));
+["dragleave","drop"].forEach(n=>d.addEventListener(n,e=>{e.preventDefault();d.classList.remove("over")}));
+d.addEventListener("drop",e=>load(e.dataTransfer.files[0]));
+["size","ss06","jalt","kern"].forEach(i=>$(i).oninput=apply);$("base").oninput=fillMarks;fillMarks();
+</script></body></html>
