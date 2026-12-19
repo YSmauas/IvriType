@@ -101,11 +101,14 @@ def test_sources_match_charset(family):
         assert font[cs.glyph_name(cp)].unicodes == [cp]
 
 
-def test_demo_font_builds():
+@pytest.mark.parametrize("style", FAMILIES)
+def test_demo_fonts_build(style):
     sys.path.insert(0, str(ROOT / "demo"))
     import make_demo
 
     data = io.BytesIO()
-    make_demo.make().save(data)
-    glyphs = dict(shape(data.getvalue(), "ה\u05B0", {"ss06": True}))
+    make_demo.make(style).save(data)
+    glyphs = dict(shape(data.getvalue(), "\u05D4\u05B0", {"ss06": True}))
     assert cs.SHVA_NA in glyphs
+    wide = dict(shape(data.getvalue(), "\u05D4", {"jalt": 3}))
+    assert cs.wide_name("\u05D4", 3) in wide
