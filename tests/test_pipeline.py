@@ -99,3 +99,13 @@ def test_sources_match_charset(family):
     assert expected <= set(font.keys())
     for cp in cs.codepoints():
         assert font[cs.glyph_name(cp)].unicodes == [cp]
+
+
+def test_demo_font_builds():
+    sys.path.insert(0, str(ROOT / "demo"))
+    import make_demo
+
+    data = io.BytesIO()
+    make_demo.make().save(data)
+    glyphs = dict(shape(data.getvalue(), "ה\u05B0", {"ss06": True}))
+    assert cs.SHVA_NA in glyphs
