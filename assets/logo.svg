@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="IvriType">
   <rect width="256" height="256" rx="48" fill="#1f2a5a"/>
-  <g fill="none" stroke="#f4efe3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M176 70 L80 186" stroke-width="22"/>
-    <path d="M84 70 q0 26 40 30" stroke-width="22"/>
-    <path d="M172 186 q0 -26 -40 -30" stroke-width="22"/>
-    <path d="M52 218 H204" stroke-width="8" stroke="#e0a43a"/>
-  </g>
+  <path transform="translate(45.00 193.00) scale(0.2500 -0.2500)" fill="#f4efe3" d="M65 130 61 105 60 78V0H172L173 27L177 52L184 75L193 97L205 116L219 134L236 150L256 164L278 176L329 196L488 0H600V78L410 312L474 335L498 346L521 358L540 372L557 388L572 406L583 425L593 447L599 470L603 495L604 522V600H492L491 573L487 548L481 525L471 503L460 484L445 466L428 450L409 436L386 424L336 404L177 600H65V522L255 288L191 265L166 254L144 242L124 228L107 212L100 203L93 194L81 175L72 153Z"/>
+  <path d="M52 218H204" stroke="#e0a43a" stroke-width="8" stroke-linecap="round"/>
 </svg>
