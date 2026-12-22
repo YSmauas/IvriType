@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IvriType — עורך שלדים</title>
+<style>
+:root{--bg:#fbf8f0;--ink:#1d1d1d;--card:#fff;--line:#d6d2c6;--brand:#1f2a5a}
+@media (prefers-color-scheme:dark){:root{--bg:#15171d;--ink:#eee;--card:#20232b;--line:#3a3f4b}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:.6rem 1rem;display:flex;gap:.8rem 1.2rem;flex-wrap:wrap;align-items:center}
+header h1{font-size:1.05rem;margin:0}
+main{display:grid;grid-template-columns:16rem 1fr 15rem;gap:.8rem;padding:.8rem}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.4rem,1fr));gap:.25rem;max-height:70vh;overflow:auto}
+#list button{font-size:1.15rem;padding:.2rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:5px;cursor:pointer}
+#list button.on{background:var(--brand);color:#fff}
+canvas{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;touch-action:none}
+button,select,input[type=file]{font:inherit}
+.row{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin:.35rem 0}
+label{display:flex;gap:.3rem;align-items:center;font-size:.9rem}
+input[type=range]{width:7rem}small{opacity:.7}
+.btn{padding:.3rem .6rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style></head><body>
+<header><h1>IvriType — עורך שלדים</h1>
+<label>קובץ שלדים <input id="fskel" type="file" accept=".json"></label>
+<label>גופן רקע (לשרטוט) <input id="fref" type="file" accept=".ttf,.otf,.woff,.woff2"></label>
+<button class="btn pri" id="save">שמור JSON</button></header>
+<main>
+<div class="panel"><div id="list"></div><p id="msg"><small>טען קובץ מ־<code>data/skeletons/</code> (square.json או rashi.json).</small></p></div>
+<div class="panel">
+ <canvas id="cv" width="900" height="760"></canvas>
+ <div class="row">
+  <label>סגנון <select id="style"><option value="serif">סריף</option><option value="sans">סנס</option><option value="rashi">רש״י</option></select></label>
+  <label>עובי/אורך קולמוס <input id="nibL" type="range" min="30" max="200" value="112"></label>
+  <label>רוחב קולמוס <input id="nibT" type="range" min="10" max="140" value="78"></label>
+  <label>זווית <input id="nibA" type="range" min="0" max="90" value="0"></label>
+  <label><input id="showfill" type="checkbox" checked> מילוי</label>
+  <label><input id="showref" type="checkbox" checked> גופן רקע</label>
+ </div>
+ <div class="row"><label>היסט גופן רקע X <input id="refx" type="range" min="-300" max="300" value="0"></label>
+ <label>Y <input id="refy" type="range" min="-300" max="300" value="0"></label>
+ <label>גודל <input id="refs" type="range" min="50" max="160" value="100"></label></div>
+ <small>גרור נקודה כדי להזיז. לחיצה על ריק מוסיפה נקודה לנתיב הנבחר. Shift+לחיצה על נקודה מוחקת אותה.</small>
+</div>
+<div class="panel">
+ <h3 id="gname">לא נבחרה אות</h3>
+ <div class="row"><label>רוחב w <input id="gw" type="number" step="10" style="width:5rem"></label></div>
+ <div class="row"><button class="btn" id="newpath">נתיב חדש</button><button class="btn" id="delpath">מחק נתיב</button></div>
+ <div class="row"><label>נתיב <select id="pathsel"></select></label></div>
+ <div class="row"><label><input id="closed" type="checkbox"> סגור</label></div>
+ <div class="row"><label>רדיוס פינה <input id="rad" type="range" min="0" max="400" value="0"></label><span id="radv">0</span></div>
+ <p><small id="pt">נקודה: —</small></p>
+</div></main>
+<script>
+const $=id=>document.getElementById(id),cv=$("cv"),ctx=cv.getContext("2d");
+let doc=null,cur=null,selP=0,selI=-1,drag=false,refFace=null;
+const VX0=-260,VX1=1040,VY0=-360,VY1=900,Wc=cv.width,Hc=cv.height;
+const sx=x=>(x-VX0)/(VX1-VX0)*Wc,sy=y=>Hc-(y-VY0)/(VY1-VY0)*Hc,ix=px=>px/Wc*(VX1-VX0)+VX0,iy=py=>VY0+(Hc-py)/Hc*(VY1-VY0);
+const PRESET={serif:[112,78,0,"nib"],sans:[84,84,0,"round"],rashi:[120,36,64,"nib"]};
+function nibPoly(L,T,A){const a=A*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [[-L/2,-T/2],[L/2,-T/2],[L/2,T/2],[-L/2,T/2]].map(([x,y])=>[x*c-y*s,x*s+y*c])}
+function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[];for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}const up=[];for(const q of p.reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}return lo.slice(0,-1).concat(up.slice(0,-1))}
+function fillet(pts,closed){const n=pts.length,out=[];const rng=closed?[...Array(n).keys()]:[...Array(Math.max(0,n-2)).keys()].map(i=>i+1);if(!closed)out.push(pts[0]);
+ for(const i of rng){const a=pts[(i-1+n)%n],b=pts[i],c=pts[(i+1)%n];let r=b[2]||0;const da=Math.hypot(a[0]-b[0],a[1]-b[1]),dc=Math.hypot(c[0]-b[0],c[1]-b[1]);r=Math.min(r,da/2,dc/2);
+  if(r<.5||!da||!dc){out.push([b[0],b[1]]);continue}
+  const p1=[b[0]+(a[0]-b[0])*r/da,b[1]+(a[1]-b[1])*r/da],p2=[b[0]+(c[0]-b[0])*r/dc,b[1]+(c[1]-b[1])*r/dc];
+  for(let j=0;j<=10;j++){const t=j/10,u=1-t;out.push([u*u*p1[0]+2*t*u*b[0]+t*t*p2[0],u*u*p1[1]+2*t*u*b[1]+t*t*p2[1]])}}
+ if(!closed)out.push(pts[n-1].slice(0,2));else out.push(out[0]);return out}
+function resample(p){const o=[p[0]];for(let i=1;i<p.length;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]),m=Math.max(1,Math.floor(d/9));for(let j=1;j<=m;j++){const t=j/m;o.push([p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t])}}return o}
+function params(){const st=$("style").value,k=PRESET[st][3];return{st,k,L:+$("nibL").value,T:+$("nibT").value,A:+$("nibA").value}}
+function halfH(P){return P.k==="round"?P.L/2:Math.max(...nibPoly(P.L,P.T,P.A).map(p=>p[1]))}
+function mapped(g,P){const isMark=!!g.anchor,hb=halfH(P),s=(600-2*hb)/600;return g.paths.map(p=>({closed:p.closed,pts:p.pts.map(([x,y,r])=>[x,isMark?y:hb+y*s,r])}))}
+function drawFill(g,P){const pen=g.pen||1;ctx.fillStyle="rgba(31,42,90,.55)";
+ for(const p of mapped(g,P)){let pts=p.pts.length>2?fillet(p.pts,p.closed):p.pts.map(q=>[q[0],q[1]]);if(p.closed&&p.pts.length<=2)pts=pts.concat([pts[0]]);
+  if(P.k==="round"){ctx.strokeStyle="rgba(31,42,90,.55)";ctx.lineWidth=P.L*pen*Wc/(VX1-VX0);ctx.lineCap=g.cap==="square"?"square":"round";ctx.lineJoin="round";ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(sx(q[0]),sy(q[1])):ctx.moveTo(sx(q[0]),sy(q[1])));if(pts.length===1)ctx.lineTo(sx(pts[0][0])+.1,sy(pts[0][1]));ctx.stroke();continue}
+  const nb=nibPoly(P.L*pen,P.T*pen,P.A),rs=pts.length>1?resample(pts):pts;
+  for(let i=0;i<Math.max(1,rs.length-1);i++){const a=rs[i],b=rs[Math.min(i+1,rs.length-1)];const h=hull(nb.map(q=>[q[0]+a[0],q[1]+a[1]]).concat(nb.map(q=>[q[0]+b[0],q[1]+b[1]])));ctx.beginPath();h.forEach((q,j)=>j?ctx.lineTo(sx(q[0]),sy(q[1])):ctx.moveTo(sx(q[0]),sy(q[1])));ctx.closePath();ctx.fill()}}}
+function draw(){ctx.clearRect(0,0,Wc,Hc);
+ ctx.strokeStyle="#aaa6";ctx.lineWidth=1;for(const y of [0,600]){ctx.beginPath();ctx.moveTo(0,sy(y));ctx.lineTo(Wc,sy(y));ctx.stroke()}
+ ctx.strokeStyle="#aaa3";for(const y of [-190,300,780]){ctx.beginPath();ctx.moveTo(0,sy(y));ctx.lineTo(Wc,sy(y));ctx.stroke()}
+ ctx.beginPath();ctx.moveTo(sx(0),0);ctx.lineTo(sx(0),Hc);ctx.stroke();
+ if(!cur)return;const g=doc.glyphs[cur],P=params();
+ if(refFace&&$("showref").checked){const ch=keyChar(cur);if(ch){ctx.save();ctx.globalAlpha=.25;ctx.fillStyle="#d4880f";const sz=1000*$("refs").value/100*Hc/(VY1-VY0);ctx.font=sz+"px RefFont";ctx.textBaseline="alphabetic";ctx.direction="ltr";ctx.fillText(ch,sx(+$("refx").value),sy(+$("refy").value));ctx.restore()}}
+ if($("showfill").checked)drawFill(g,P);
+ g.paths.forEach((p,pi)=>{ctx.strokeStyle=pi===selP?"#d4880f":"#1f2a5a";ctx.lineWidth=pi===selP?2:1;ctx.beginPath();p.pts.forEach((q,i)=>i?ctx.lineTo(sx(q[0]),sy(q[1])):ctx.moveTo(sx(q[0]),sy(q[1])));if(p.closed)ctx.closePath();ctx.stroke();
+  p.pts.forEach((q,i)=>{ctx.fillStyle=(pi===selP&&i===selI)?"#d4880f":(q[2]?"#2a8":"#fff");ctx.strokeStyle="#1f2a5a";ctx.beginPath();ctx.arc(sx(q[0]),sy(q[1]),5,0,7);ctx.fill();ctx.stroke()})})}
+function keyChar(k){const m=/^uni([0-9A-F]{4,6})/.exec(k);return m?String.fromCodePoint(parseInt(m[1],16)):""}
+function buildList(){const L=$("list");L.innerHTML="";Object.keys(doc.glyphs).forEach(k=>{const b=document.createElement("button");b.textContent=(keyChar(k)||k).replace(/^[\u0591-\u05C7]$/,"◌$&")+(k.includes(".")?"′":"");b.title=k;b.onclick=()=>pick(k);b.dataset.k=k;L.appendChild(b)})}
+function pick(k){cur=k;selP=0;selI=-1;[...$("list").children].forEach(b=>b.classList.toggle("on",b.dataset.k===k));const g=doc.glyphs[k];$("gname").textContent=k+"  "+keyChar(k);$("gw").value=g.w;fillPaths();draw()}
+function fillPaths(){const g=doc.glyphs[cur],s=$("pathsel");s.innerHTML="";g.paths.forEach((_,i)=>s.add(new Option("נתיב "+(i+1),i)));s.value=Math.min(selP,g.paths.length-1);updPt()}
+function updPt(){const g=doc.glyphs[cur];if(!g||!g.paths[selP]){$("pt").textContent="נקודה: —";return}const p=g.paths[selP];$("closed").checked=!!p.closed;if(selI>=0&&p.pts[selI]){const q=p.pts[selI];$("pt").textContent=`נקודה ${selI+1}: x=${Math.round(q[0])} y=${Math.round(q[1])}`;$("rad").value=q[2]||0;$("radv").textContent=q[2]||0}else $("pt").textContent="נקודה: —"}
+function ev(e){const r=cv.getBoundingClientRect();return[ix((e.clientX-r.left)*Wc/r.width),iy((e.clientY-r.top)*Hc/r.height)]}
+function hit(x,y){const g=doc.glyphs[cur];let best=null,bd=14/(Wc/(VX1-VX0));g.paths.forEach((p,pi)=>p.pts.forEach((q,i)=>{const d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;best=[pi,i]}}));return best}
+cv.addEventListener("pointerdown",e=>{if(!cur)return;const[x,y]=ev(e),h=hit(x,y),g=doc.glyphs[cur];
+ if(h){if(e.shiftKey){g.paths[h[0]].pts.splice(h[1],1);if(!g.paths[h[0]].pts.length)g.paths.splice(h[0],1);selI=-1;selP=0;fillPaths()}else{selP=h[0];selI=h[1];drag=true;cv.setPointerCapture(e.pointerId);$("pathsel").value=selP}}
+ else if(g.paths[selP]){g.paths[selP].pts.push([Math.round(x),Math.round(y),0]);selI=g.paths[selP].pts.length-1;drag=true;cv.setPointerCapture(e.pointerId)}
+ updPt();draw()});
+cv.addEventListener("pointermove",e=>{if(!drag||selI<0)return;const[x,y]=ev(e),q=doc.glyphs[cur].paths[selP].pts[selI];q[0]=Math.round(x);q[1]=Math.round(y);updPt();draw()});
+cv.addEventListener("pointerup",()=>drag=false);
+$("pathsel").onchange=e=>{selP=+e.target.value;selI=-1;updPt();draw()};
+$("newpath").onclick=()=>{if(!cur)return;const g=doc.glyphs[cur];g.paths.push({pts:[],closed:false});selP=g.paths.length-1;selI=-1;fillPaths();$("pathsel").value=selP;draw()};
+$("delpath").onclick=()=>{if(!cur)return;const g=doc.glyphs[cur];g.paths.splice(selP,1);selP=0;selI=-1;fillPaths();draw()};
+$("closed").onchange=e=>{const p=cur&&doc.glyphs[cur].paths[selP];if(p){p.closed=e.target.checked;draw()}};
+$("rad").oninput=e=>{const g=cur&&doc.glyphs[cur];if(g&&selI>=0){g.paths[selP].pts[selI][2]=+e.target.value;$("radv").textContent=e.target.value;draw()}};
+$("gw").onchange=e=>{if(cur)doc.glyphs[cur].w=+e.target.value};
+$("style").onchange=()=>{const p=PRESET[$("style").value];$("nibL").value=p[0];$("nibT").value=p[1];$("nibA").value=p[2];draw()};
+["nibL","nibT","nibA","showfill","showref","refx","refy","refs"].forEach(i=>$(i).oninput=draw);
+$("fskel").onchange=async e=>{const f=e.target.files[0];if(!f)return;doc=JSON.parse(await f.text());window._name=f.name;buildList();$("msg").innerHTML="<small>נטען: "+f.name+" ("+Object.keys(doc.glyphs).length+" גליפים)</small>";pick(Object.keys(doc.glyphs).find(k=>k==="uni05D0")||Object.keys(doc.glyphs)[0])};
+$("fref").onchange=async e=>{const f=e.target.files[0];if(!f)return;const face=new FontFace("RefFont",await f.arrayBuffer());await face.load();document.fonts.add(face);refFace=face;draw()};
+$("save").onclick=()=>{if(!doc)return;const b=new Blob([JSON.stringify(doc,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=window._name||"skeleton.json";a.click()};
+draw();
+</script></body></html>
