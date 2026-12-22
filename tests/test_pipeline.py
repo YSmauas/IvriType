@@ -122,3 +122,27 @@ def test_real_fonts_features(family):
     assert cs.SHVA_NA in dict(shape(data, BET + SHVA, {"ss06": True}))
     for letter in "\u05D4\u05EA\u05DD\u05E8\u05D3":
         assert cs.wide_name(letter, 3) in dict(shape(data, letter, {"jalt": 3}))
+
+
+def test_skeleton_marks_are_anchor_relative():
+    import json
+
+    for name in ("square",):
+        glyphs = json.loads((ROOT / "data" / "skeletons" / f"{name}.json").read_text(encoding="utf-8"))["glyphs"]
+        for key, g in glyphs.items():
+            if "anchor" not in g:
+                continue
+            xs = [p[0] for path in g["paths"] for p in path["pts"]]
+            ys = [p[1] for path in g["paths"] for p in path["pts"]]
+            assert abs((min(xs) + max(xs)) / 2) < 5, key
+            if g["anchor"] == "_bottom":
+                assert max(ys) <= -60, key
+            elif g["anchor"] in ("_top", "_holam", "_shindot", "_sindot"):
+                assert min(ys) >= 70, key
+
+
+def test_serif_skeleton_covers_all_letters():
+    import json
+
+    glyphs = json.loads((ROOT / "data" / "skeletons" / "serif.json").read_text(encoding="utf-8"))["glyphs"]
+    assert {f"uni{ord(c):04X}" for c in "אבגדהוזחטיכךלמםנןסעפףצץקרשת"} <= set(glyphs)
