@@ -2,17 +2,17 @@
 <glyph name="uni05C7" format="2">
   <unicode hex="05C7"/>
   <anchor x="0" y="0" name="_bottom"/>
-  <anchor x="0" y="-391" name="bottom"/>
+  <anchor x="0" y="-255" name="bottom"/>
   <outline>
     <contour>
-      <point x="-45" y="-361" type="line"/>
-      <point x="-45" y="-131" type="line"/>
-      <point x="-115" y="-131" type="line"/>
-      <point x="-115" y="-69" type="line"/>
-      <point x="115" y="-69" type="line"/>
-      <point x="115" y="-131" type="line"/>
-      <point x="45" y="-131" type="line"/>
-      <point x="45" y="-361" type="line"/>
+      <point x="29" y="-149" type="line"/>
+      <point x="27" y="-225" type="line"/>
+      <point x="-35" y="-225" type="line"/>
+      <point x="-35" y="-148" type="line"/>
+      <point x="-81" y="-148" type="line"/>
+      <point x="-81" y="-60" type="line"/>
+      <point x="81" y="-61" type="line"/>
+      <point x="81" y="-149" type="line"/>
     </contour>
   </outline>
 </glyph>

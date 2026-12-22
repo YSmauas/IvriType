@@ -4,10 +4,10 @@
   <anchor x="0" y="0" name="_dagesh"/>
   <outline>
     <contour>
-      <point x="45" y="-31" type="line"/>
-      <point x="-45" y="-31" type="line"/>
-      <point x="-45" y="31" type="line"/>
-      <point x="45" y="31" type="line"/>
+      <point x="-26" y="4" type="line"/>
+      <point x="0" y="30" type="line"/>
+      <point x="26" y="4" type="line"/>
+      <point x="0" y="-22" type="line"/>
     </contour>
   </outline>
 </glyph>

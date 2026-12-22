@@ -2,25 +2,25 @@
 <glyph name="uni0592" format="2">
   <unicode hex="0592"/>
   <anchor x="0" y="0" name="_top"/>
-  <anchor x="0" y="271" name="top"/>
+  <anchor x="0" y="246" name="top"/>
   <outline>
     <contour>
-      <point x="-105" y="69" type="line"/>
-      <point x="-105" y="131" type="line"/>
-      <point x="-15" y="131" type="line"/>
-      <point x="-15" y="69" type="line"/>
+      <point x="44" y="106" type="line"/>
+      <point x="70" y="80" type="line"/>
+      <point x="44" y="54" type="line"/>
+      <point x="18" y="80" type="line"/>
     </contour>
     <contour>
-      <point x="15" y="131" type="line"/>
-      <point x="105" y="131" type="line"/>
-      <point x="105" y="69" type="line"/>
-      <point x="15" y="69" type="line"/>
+      <point x="-18" y="85" type="line"/>
+      <point x="-44" y="59" type="line"/>
+      <point x="-70" y="85" type="line"/>
+      <point x="-44" y="111" type="line"/>
     </contour>
     <contour>
-      <point x="-45" y="241" type="line"/>
-      <point x="45" y="241" type="line"/>
-      <point x="45" y="179" type="line"/>
-      <point x="-45" y="179" type="line"/>
+      <point x="24" y="190" type="line"/>
+      <point x="-2" y="164" type="line"/>
+      <point x="-28" y="190" type="line"/>
+      <point x="-2" y="216" type="line"/>
     </contour>
   </outline>
 </glyph>

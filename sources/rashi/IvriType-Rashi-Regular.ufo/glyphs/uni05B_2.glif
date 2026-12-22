@@ -2,27 +2,27 @@
 <glyph name="uni05B2" format="2">
   <unicode hex="05B2"/>
   <anchor x="0" y="0" name="_bottom"/>
-  <anchor x="0" y="-266" name="bottom"/>
+  <anchor x="0" y="-257" name="bottom"/>
   <outline>
     <contour>
-      <point x="81" y="-236" type="line"/>
-      <point x="47" y="-230" type="line"/>
-      <point x="59" y="-164" type="line"/>
-      <point x="93" y="-170" type="line"/>
+      <point x="111" y="-167" type="line"/>
+      <point x="141" y="-197" type="line"/>
+      <point x="111" y="-227" type="line"/>
+      <point x="81" y="-197" type="line"/>
     </contour>
     <contour>
-      <point x="-141" y="-114" type="line"/>
-      <point x="-21" y="-114" type="line"/>
-      <point x="13" y="-120" type="line"/>
-      <point x="1" y="-186" type="line"/>
-      <point x="-119" y="-186" type="line"/>
-      <point x="-153" y="-180" type="line"/>
+      <point x="19" y="-147" type="line"/>
+      <point x="-99" y="-145" type="line"/>
+      <point x="-136" y="-139" type="line"/>
+      <point x="-123" y="-69" type="line"/>
+      <point x="-5" y="-71" type="line"/>
+      <point x="32" y="-77" type="line"/>
     </contour>
     <contour>
-      <point x="47" y="-130" type="line"/>
-      <point x="59" y="-64" type="line"/>
-      <point x="93" y="-70" type="line"/>
-      <point x="81" y="-136" type="line"/>
+      <point x="140" y="-102" type="line"/>
+      <point x="110" y="-132" type="line"/>
+      <point x="80" y="-102" type="line"/>
+      <point x="110" y="-72" type="line"/>
     </contour>
   </outline>
 </glyph>

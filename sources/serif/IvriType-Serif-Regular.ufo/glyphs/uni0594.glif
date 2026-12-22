@@ -2,19 +2,19 @@
 <glyph name="uni0594" format="2">
   <unicode hex="0594"/>
   <anchor x="0" y="0" name="_top"/>
-  <anchor x="0" y="261" name="top"/>
+  <anchor x="0" y="225" name="top"/>
   <outline>
     <contour>
-      <point x="-45" y="69" type="line"/>
-      <point x="-45" y="131" type="line"/>
-      <point x="45" y="131" type="line"/>
-      <point x="45" y="69" type="line"/>
+      <point x="-2" y="106" type="line"/>
+      <point x="24" y="80" type="line"/>
+      <point x="-2" y="54" type="line"/>
+      <point x="-28" y="80" type="line"/>
     </contour>
     <contour>
-      <point x="-45" y="169" type="line"/>
-      <point x="-45" y="231" type="line"/>
-      <point x="45" y="231" type="line"/>
-      <point x="45" y="169" type="line"/>
+      <point x="2" y="195" type="line"/>
+      <point x="28" y="169" type="line"/>
+      <point x="2" y="143" type="line"/>
+      <point x="-24" y="169" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -2,59 +2,43 @@
 <glyph name="uni0594" format="2">
   <unicode hex="0594"/>
   <anchor x="0" y="0" name="_top"/>
-  <anchor x="0" y="263" name="top"/>
+  <anchor x="0" y="225" name="top"/>
   <outline>
     <contour>
-      <point x="33" y="95" type="line"/>
-      <point x="32" y="90" type="line"/>
-      <point x="27" y="80" type="line"/>
-      <point x="20" y="73" type="line"/>
-      <point x="10" y="68" type="line"/>
-      <point x="5" y="67" type="line"/>
-      <point x="-5" y="67" type="line"/>
-      <point x="-15" y="70" type="line"/>
-      <point x="-20" y="73" type="line"/>
-      <point x="-27" y="80" type="line"/>
-      <point x="-30" y="85" type="line"/>
-      <point x="-33" y="95" type="line"/>
-      <point x="-33" y="105" type="line"/>
-      <point x="-32" y="110" type="line"/>
-      <point x="-27" y="120" type="line"/>
-      <point x="-20" y="127" type="line"/>
-      <point x="-10" y="132" type="line"/>
-      <point x="-5" y="133" type="line"/>
-      <point x="5" y="133" type="line"/>
-      <point x="10" y="132" type="line"/>
-      <point x="20" y="127" type="line"/>
-      <point x="27" y="120" type="line"/>
-      <point x="30" y="115" type="line"/>
-      <point x="33" y="105" type="line"/>
+      <point x="24" y="76" type="line"/>
+      <point x="19" y="65" type="line"/>
+      <point x="13" y="59" type="line"/>
+      <point x="2" y="54" type="line"/>
+      <point x="-6" y="54" type="line"/>
+      <point x="-14" y="57" type="line"/>
+      <point x="-23" y="65" type="line"/>
+      <point x="-28" y="76" type="line"/>
+      <point x="-28" y="84" type="line"/>
+      <point x="-23" y="95" type="line"/>
+      <point x="-17" y="101" type="line"/>
+      <point x="-10" y="105" type="line"/>
+      <point x="2" y="106" type="line"/>
+      <point x="10" y="103" type="line"/>
+      <point x="19" y="95" type="line"/>
+      <point x="24" y="84" type="line"/>
     </contour>
     <contour>
-      <point x="33" y="195" type="line"/>
-      <point x="30" y="185" type="line"/>
-      <point x="24" y="176" type="line"/>
-      <point x="20" y="173" type="line"/>
-      <point x="10" y="168" type="line"/>
-      <point x="5" y="167" type="line"/>
-      <point x="-5" y="167" type="line"/>
-      <point x="-10" y="168" type="line"/>
-      <point x="-20" y="173" type="line"/>
-      <point x="-27" y="180" type="line"/>
-      <point x="-32" y="190" type="line"/>
-      <point x="-34" y="200" type="line"/>
-      <point x="-33" y="205" type="line"/>
-      <point x="-30" y="215" type="line"/>
-      <point x="-24" y="224" type="line"/>
-      <point x="-20" y="227" type="line"/>
-      <point x="-10" y="232" type="line"/>
-      <point x="-5" y="233" type="line"/>
-      <point x="5" y="233" type="line"/>
-      <point x="10" y="232" type="line"/>
-      <point x="20" y="227" type="line"/>
-      <point x="27" y="220" type="line"/>
-      <point x="30" y="215" type="line"/>
-      <point x="33" y="205" type="line"/>
+      <point x="28" y="165" type="line"/>
+      <point x="23" y="154" type="line"/>
+      <point x="17" y="148" type="line"/>
+      <point x="6" y="143" type="line"/>
+      <point x="-2" y="143" type="line"/>
+      <point x="-10" y="146" type="line"/>
+      <point x="-19" y="154" type="line"/>
+      <point x="-23" y="161" type="line"/>
+      <point x="-24" y="173" type="line"/>
+      <point x="-19" y="184" type="line"/>
+      <point x="-13" y="190" type="line"/>
+      <point x="-2" y="195" type="line"/>
+      <point x="6" y="195" type="line"/>
+      <point x="14" y="192" type="line"/>
+      <point x="23" y="184" type="line"/>
+      <point x="27" y="177" type="line"/>
     </contour>
   </outline>
 </glyph>

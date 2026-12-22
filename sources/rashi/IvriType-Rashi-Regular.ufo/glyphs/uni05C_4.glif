@@ -2,13 +2,13 @@
 <glyph name="uni05C4" format="2">
   <unicode hex="05C4"/>
   <anchor x="0" y="0" name="_top"/>
-  <anchor x="0" y="136" name="top"/>
+  <anchor x="0" y="140" name="top"/>
   <outline>
     <contour>
-      <point x="23" y="100" type="line"/>
-      <point x="11" y="34" type="line"/>
-      <point x="-23" y="40" type="line"/>
-      <point x="-11" y="106" type="line"/>
+      <point x="-30" y="80" type="line"/>
+      <point x="0" y="110" type="line"/>
+      <point x="30" y="80" type="line"/>
+      <point x="0" y="50" type="line"/>
     </contour>
   </outline>
 </glyph>

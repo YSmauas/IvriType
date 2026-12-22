@@ -4,10 +4,10 @@
   <anchor x="0" y="0" name="_holam"/>
   <outline>
     <contour>
-      <point x="45" y="39" type="line"/>
-      <point x="-45" y="39" type="line"/>
-      <point x="-45" y="101" type="line"/>
-      <point x="45" y="101" type="line"/>
+      <point x="-26" y="99" type="line"/>
+      <point x="0" y="125" type="line"/>
+      <point x="26" y="99" type="line"/>
+      <point x="0" y="73" type="line"/>
     </contour>
   </outline>
 </glyph>
