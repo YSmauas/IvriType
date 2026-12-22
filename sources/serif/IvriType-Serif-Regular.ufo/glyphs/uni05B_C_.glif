@@ -1,6 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05BC" format="2">
   <unicode hex="05BC"/>
+  <anchor x="0" y="0" name="_dagesh"/>
   <outline>
+    <contour>
+      <point x="45" y="-31" type="line"/>
+      <point x="-45" y="-31" type="line"/>
+      <point x="-45" y="31" type="line"/>
+      <point x="45" y="31" type="line"/>
+    </contour>
   </outline>
 </glyph>

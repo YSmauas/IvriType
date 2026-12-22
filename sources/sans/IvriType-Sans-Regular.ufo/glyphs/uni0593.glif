@@ -1,6 +1,53 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni0593" format="2">
   <unicode hex="0593"/>
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="0" y="289" name="top"/>
   <outline>
+    <contour>
+      <point x="-50" y="108" type="line"/>
+      <point x="-57" y="116" type="line"/>
+      <point x="-62" y="125" type="line"/>
+      <point x="-64" y="135" type="line"/>
+      <point x="-62" y="145" type="line"/>
+      <point x="-60" y="150" type="line"/>
+      <point x="-54" y="158" type="line"/>
+      <point x="-26" y="180" type="line"/>
+      <point x="-50" y="198" type="line"/>
+      <point x="-57" y="206" type="line"/>
+      <point x="-62" y="215" type="line"/>
+      <point x="-63" y="220" type="line"/>
+      <point x="-63" y="231" type="line"/>
+      <point x="-60" y="241" type="line"/>
+      <point x="-57" y="245" type="line"/>
+      <point x="-49" y="252" type="line"/>
+      <point x="-40" y="257" type="line"/>
+      <point x="-29" y="259" type="line"/>
+      <point x="-24" y="258" type="line"/>
+      <point x="-19" y="257" type="line"/>
+      <point x="-10" y="252" type="line"/>
+      <point x="50" y="207" type="line"/>
+      <point x="54" y="203" type="line"/>
+      <point x="60" y="195" type="line"/>
+      <point x="63" y="185" type="line"/>
+      <point x="64" y="180" type="line"/>
+      <point x="63" y="175" type="line"/>
+      <point x="60" y="165" type="line"/>
+      <point x="54" y="157" type="line"/>
+      <point x="26" y="135" type="line"/>
+      <point x="50" y="117" type="line"/>
+      <point x="57" y="109" type="line"/>
+      <point x="62" y="100" type="line"/>
+      <point x="64" y="89" type="line"/>
+      <point x="63" y="84" type="line"/>
+      <point x="60" y="74" type="line"/>
+      <point x="57" y="70" type="line"/>
+      <point x="49" y="63" type="line"/>
+      <point x="40" y="58" type="line"/>
+      <point x="29" y="56" type="line"/>
+      <point x="24" y="57" type="line"/>
+      <point x="14" y="60" type="line"/>
+      <point x="10" y="63" type="line"/>
+    </contour>
   </outline>
 </glyph>

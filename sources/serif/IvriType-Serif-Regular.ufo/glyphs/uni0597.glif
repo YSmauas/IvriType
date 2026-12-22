@@ -1,6 +1,18 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni0597" format="2">
   <unicode hex="0597"/>
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="0" y="261" name="top"/>
   <outline>
+    <contour>
+      <point x="-45" y="49" type="line"/>
+      <point x="-95" y="109" type="line"/>
+      <point x="-95" y="171" type="line"/>
+      <point x="-45" y="231" type="line"/>
+      <point x="45" y="231" type="line"/>
+      <point x="95" y="171" type="line"/>
+      <point x="95" y="109" type="line"/>
+      <point x="45" y="49" type="line"/>
+    </contour>
   </outline>
 </glyph>

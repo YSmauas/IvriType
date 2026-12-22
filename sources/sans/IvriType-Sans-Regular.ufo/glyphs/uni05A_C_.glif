@@ -1,6 +1,53 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05AC" format="2">
   <unicode hex="05AC"/>
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="0" y="214" name="top"/>
   <outline>
+    <contour>
+      <point x="-84" y="130" type="line"/>
+      <point x="-64" y="154" type="line"/>
+      <point x="-50" y="166" type="line"/>
+      <point x="-29" y="177" type="line"/>
+      <point x="-20" y="181" type="line"/>
+      <point x="0" y="184" type="line"/>
+      <point x="20" y="181" type="line"/>
+      <point x="29" y="177" type="line"/>
+      <point x="43" y="170" type="line"/>
+      <point x="50" y="166" type="line"/>
+      <point x="68" y="150" type="line"/>
+      <point x="84" y="130" type="line"/>
+      <point x="101" y="104" type="line"/>
+      <point x="103" y="93" type="line"/>
+      <point x="103" y="83" type="line"/>
+      <point x="99" y="73" type="line"/>
+      <point x="96" y="69" type="line"/>
+      <point x="88" y="62" type="line"/>
+      <point x="79" y="58" type="line"/>
+      <point x="73" y="57" type="line"/>
+      <point x="63" y="57" type="line"/>
+      <point x="58" y="59" type="line"/>
+      <point x="53" y="61" type="line"/>
+      <point x="45" y="68" type="line"/>
+      <point x="29" y="92" type="line"/>
+      <point x="18" y="105" type="line"/>
+      <point x="9" y="112" type="line"/>
+      <point x="0" y="116" type="line"/>
+      <point x="-9" y="112" type="line"/>
+      <point x="-18" y="105" type="line"/>
+      <point x="-29" y="92" type="line"/>
+      <point x="-42" y="72" type="line"/>
+      <point x="-49" y="64" type="line"/>
+      <point x="-58" y="59" type="line"/>
+      <point x="-63" y="57" type="line"/>
+      <point x="-73" y="57" type="line"/>
+      <point x="-79" y="58" type="line"/>
+      <point x="-88" y="62" type="line"/>
+      <point x="-96" y="69" type="line"/>
+      <point x="-101" y="78" type="line"/>
+      <point x="-104" y="88" type="line"/>
+      <point x="-102" y="99" type="line"/>
+      <point x="-101" y="104" type="line"/>
+    </contour>
   </outline>
 </glyph>

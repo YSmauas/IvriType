@@ -1,7 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05C0" format="2">
-  <advance width="550"/>
+  <advance width="158"/>
   <unicode hex="05C0"/>
+  <anchor x="79" y="-63" name="bottom"/>
+  <anchor x="79" y="663" name="top"/>
+  <anchor x="79" y="300" name="dagesh"/>
+  <anchor x="63" y="663" name="holam"/>
+  <anchor x="101" y="663" name="shindot"/>
+  <anchor x="57" y="663" name="sindot"/>
   <outline>
+    <contour>
+      <point x="50" y="-55" type="line"/>
+      <point x="50" y="580" type="line"/>
+      <point x="65" y="663" type="line"/>
+      <point x="108" y="655" type="line"/>
+      <point x="108" y="20" type="line"/>
+      <point x="93" y="-63" type="line"/>
+    </contour>
   </outline>
 </glyph>

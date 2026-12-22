@@ -1,6 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05C2" format="2">
   <unicode hex="05C2"/>
+  <anchor x="0" y="0" name="_sindot"/>
   <outline>
+    <contour>
+      <point x="45" y="39" type="line"/>
+      <point x="-45" y="39" type="line"/>
+      <point x="-45" y="101" type="line"/>
+      <point x="45" y="101" type="line"/>
+    </contour>
   </outline>
 </glyph>

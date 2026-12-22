@@ -1,6 +1,33 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05BD" format="2">
   <unicode hex="05BD"/>
+  <anchor x="0" y="0" name="_bottom"/>
+  <anchor x="0" y="-314" name="bottom"/>
   <outline>
+    <contour>
+      <point x="34" y="-250" type="line"/>
+      <point x="32" y="-260" type="line"/>
+      <point x="30" y="-265" type="line"/>
+      <point x="24" y="-274" type="line"/>
+      <point x="20" y="-277" type="line"/>
+      <point x="10" y="-282" type="line"/>
+      <point x="0" y="-284" type="line"/>
+      <point x="-10" y="-282" type="line"/>
+      <point x="-20" y="-277" type="line"/>
+      <point x="-24" y="-274" type="line"/>
+      <point x="-30" y="-265" type="line"/>
+      <point x="-33" y="-255" type="line"/>
+      <point x="-33" y="-95" type="line"/>
+      <point x="-30" y="-85" type="line"/>
+      <point x="-24" y="-76" type="line"/>
+      <point x="-15" y="-70" type="line"/>
+      <point x="-5" y="-67" type="line"/>
+      <point x="5" y="-67" type="line"/>
+      <point x="10" y="-68" type="line"/>
+      <point x="20" y="-73" type="line"/>
+      <point x="27" y="-80" type="line"/>
+      <point x="32" y="-90" type="line"/>
+      <point x="33" y="-95" type="line"/>
+    </contour>
   </outline>
 </glyph>

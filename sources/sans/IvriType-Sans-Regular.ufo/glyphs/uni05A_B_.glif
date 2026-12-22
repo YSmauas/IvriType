@@ -1,6 +1,48 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05AB" format="2">
   <unicode hex="05AB"/>
+  <anchor x="0" y="0" name="_top"/>
+  <anchor x="0" y="284" name="top"/>
   <outline>
+    <contour>
+      <point x="-84" y="220" type="line"/>
+      <point x="-82" y="230" type="line"/>
+      <point x="-80" y="235" type="line"/>
+      <point x="-74" y="244" type="line"/>
+      <point x="-65" y="250" type="line"/>
+      <point x="-55" y="253" type="line"/>
+      <point x="50" y="254" type="line"/>
+      <point x="60" y="252" type="line"/>
+      <point x="70" y="247" type="line"/>
+      <point x="74" y="244" type="line"/>
+      <point x="80" y="235" type="line"/>
+      <point x="83" y="225" type="line"/>
+      <point x="84" y="170" type="line"/>
+      <point x="82" y="160" type="line"/>
+      <point x="80" y="155" type="line"/>
+      <point x="74" y="146" type="line"/>
+      <point x="65" y="140" type="line"/>
+      <point x="55" y="137" type="line"/>
+      <point x="45" y="137" type="line"/>
+      <point x="40" y="138" type="line"/>
+      <point x="30" y="143" type="line"/>
+      <point x="26" y="146" type="line"/>
+      <point x="20" y="155" type="line"/>
+      <point x="17" y="165" type="line"/>
+      <point x="16" y="186" type="line"/>
+      <point x="-16" y="186" type="line"/>
+      <point x="-16" y="120" type="line"/>
+      <point x="-18" y="110" type="line"/>
+      <point x="-20" y="105" type="line"/>
+      <point x="-23" y="100" type="line"/>
+      <point x="-30" y="93" type="line"/>
+      <point x="-40" y="88" type="line"/>
+      <point x="-50" y="86" type="line"/>
+      <point x="-60" y="88" type="line"/>
+      <point x="-70" y="93" type="line"/>
+      <point x="-74" y="96" type="line"/>
+      <point x="-80" y="105" type="line"/>
+      <point x="-83" y="115" type="line"/>
+    </contour>
   </outline>
 </glyph>

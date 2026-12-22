@@ -1,6 +1,24 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05DD.wide3" format="2">
-  <advance width="550"/>
+  <advance width="857"/>
+  <anchor x="428" y="0" name="bottom"/>
+  <anchor x="428" y="600" name="top"/>
+  <anchor x="428" y="300" name="dagesh"/>
+  <anchor x="222" y="600" name="holam"/>
+  <anchor x="709" y="600" name="shindot"/>
+  <anchor x="148" y="600" name="sindot"/>
   <outline>
+    <contour>
+      <point x="60" y="0" type="line"/>
+      <point x="60" y="600" type="line"/>
+      <point x="797" y="600" type="line"/>
+      <point x="797" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="685" y="522" type="line"/>
+      <point x="172" y="522" type="line"/>
+      <point x="172" y="78" type="line"/>
+      <point x="685" y="78" type="line"/>
+    </contour>
   </outline>
 </glyph>

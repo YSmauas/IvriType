@@ -1,7 +1,40 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05DF" format="2">
-  <advance width="550"/>
+  <advance width="224"/>
   <unicode hex="05DF"/>
+  <anchor x="112" y="-163" name="bottom"/>
+  <anchor x="112" y="600" name="top"/>
+  <anchor x="112" y="300" name="dagesh"/>
+  <anchor x="88" y="600" name="holam"/>
+  <anchor x="144" y="600" name="shindot"/>
+  <anchor x="80" y="600" name="sindot"/>
   <outline>
+    <contour>
+      <point x="154" y="558" type="line"/>
+      <point x="153" y="-128" type="line"/>
+      <point x="149" y="-140" type="line"/>
+      <point x="142" y="-151" type="line"/>
+      <point x="131" y="-159" type="line"/>
+      <point x="125" y="-161" type="line"/>
+      <point x="112" y="-163" type="line"/>
+      <point x="99" y="-161" type="line"/>
+      <point x="93" y="-159" type="line"/>
+      <point x="82" y="-151" type="line"/>
+      <point x="78" y="-146" type="line"/>
+      <point x="72" y="-134" type="line"/>
+      <point x="70" y="-121" type="line"/>
+      <point x="70" y="558" type="line"/>
+      <point x="71" y="565" type="line"/>
+      <point x="75" y="577" type="line"/>
+      <point x="82" y="588" type="line"/>
+      <point x="87" y="592" type="line"/>
+      <point x="99" y="598" type="line"/>
+      <point x="112" y="600" type="line"/>
+      <point x="125" y="598" type="line"/>
+      <point x="137" y="592" type="line"/>
+      <point x="142" y="588" type="line"/>
+      <point x="149" y="577" type="line"/>
+      <point x="153" y="565" type="line"/>
+    </contour>
   </outline>
 </glyph>
