@@ -17,12 +17,13 @@ from shapely.ops import unary_union
 ROOT = Path(__file__).resolve().parent.parent
 SKEL = ROOT / "data" / "skeletons"
 TOP = 600
+MARK_SCALE = {"sans": 0.62, "serif": 0.95, "rashi": 0.85}
 EXTRA = {1: 55, 2: 110, 3: 185}
 
 # kind: round | nib.  nib = (אורך, עובי, זווית במעלות) של ישר־קולמוס
 STYLES = {
     "sans": dict(kind="round", pen=84, sb=70, files=["square"]),
-    "serif": dict(kind="nib", nib=(112, 78, 0), sb=60, files=["square"]),
+    "serif": dict(kind="nib", nib=(66, 92, 0), sb=60, files=["serif", "square"], serifs=True),
     "rashi": dict(kind="nib", nib=(120, 36, 64), sb=50, files=["rashi", "square"],
                   soft_nib=(84, 44, 80)),   # לגליפים שאין להם צורת רש״י (ספרות, פיסוק, סימנים)
 }
@@ -77,6 +78,20 @@ def resample(points, step=9.0):
     return out
 
 
+def chaikin(points, closed=False, n=3):
+    pts = list(points[:-1]) if closed else list(points)
+    for _ in range(n):
+        out = [] if closed else [pts[0]]
+        pairs = zip(pts, pts[1:] + ([pts[0]] if closed else []))
+        for a, b in pairs:
+            out += [(0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]),
+                    (0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1])]
+        if not closed:
+            out.append(pts[-1])
+        pts = out
+    return pts + [pts[0]] if closed else pts
+
+
 def stroke_geom(points, style, scale, cap):
     cfg = STYLES[style]
     if cfg["kind"] == "round":
@@ -87,8 +102,13 @@ def stroke_geom(points, style, scale, cap):
         cs = 3 if cap == "square" else 1
         return LineString(points).buffer(r, cap_style=cs, join_style=1, quad_segs=10)
     nib = cfg["nib"]
-    if scale != 1.0 or cap == "soft":
-        nib = cfg.get("soft_nib", nib) if cap == "soft" else nib
+    if cap == "soft":
+        nib = cfg.get("soft_nib", nib)
+    if len(points) == 1:
+        d = 0.42 * nib[0] * scale
+        x, y = points[0]
+        return box(x - d * 0.8, y - d * 0.8, x + d * 0.8, y + d * 0.8) if cap == "square" else \
+            Polygon([(x - d, y), (x, y + d), (x + d, y), (x, y - d)])
     base = nib_polygon(nib, scale)
     pts = resample(points) if len(points) > 1 else points
     stamps = [translate(base, x, y) for x, y in pts]
@@ -103,6 +123,36 @@ def half_height(style):
     if cfg["kind"] == "round":
         return cfg["pen"] / 2
     return max(y for _, y in nib_polygon(cfg["nib"]).exterior.coords)
+
+
+def serif_extras(coords, hb, nib, scale):
+    """סריפים בקצות קווים פתוחים: מתרחבים בקצה אנכי, עוקץ בקצה אופקי."""
+    L, T = nib[0] * scale, nib[1] * scale
+    out = []
+    for e, nbr in ((coords[0], coords[1]), (coords[-1], coords[-2])):
+        k = 1
+        seq = coords[1:] if e is coords[0] else coords[-2::-1]
+        for q in seq:
+            if math.dist(q, e) > 8:
+                nbr = q
+                break
+        dx, dy = e[0] - nbr[0], e[1] - nbr[1]
+        n = math.hypot(dx, dy) or 1
+        dx, dy = dx / n, dy / n
+        x, y = e
+        if abs(dy) >= 0.85:
+            yo = y + (hb if dy > 0 else -hb)
+            s = -1 if dy > 0 else 1
+            out.append(Polygon([(x - L / 2, yo + s * 30), (x + L / 2, yo + s * 30), (x + L / 2 + 22, yo), (x - L / 2 - 22, yo)]))
+        elif abs(dx) >= 0.85:
+            ht = T / 2
+            if dx < 0:
+                xo = x - L / 2 if False else x - 4
+                out.append(Polygon([(xo, y - ht), (xo + 48, y - ht), (xo, y - ht - 40)]))
+            else:
+                xo = x + 4
+                out.append(Polygon([(xo - 48, y + ht), (xo, y + ht), (xo, y + ht + 30)]))
+    return out
 
 
 def pick(style, key, cache={}):
@@ -122,6 +172,9 @@ def render(style, key, level=0):
     cfg = STYLES[style]
     is_mark = "anchor" in skel
     pen = skel.get("pen", 1.0)
+    if is_mark:
+        pen = MARK_SCALE[style] * pen / 0.8
+    letter = key.startswith("uni05") and 0x05D0 <= int(key[3:7], 16) <= 0x05EA and "." not in key
     hb = half_height(style)
     s = (TOP - 2 * hb) / TOP
     extra = EXTRA.get(level, 0)
@@ -140,11 +193,15 @@ def render(style, key, level=0):
         if closed and pts[0][:2] == pts[-1][:2]:
             pts = pts[:-1]
         coords = [(p[0], p[1]) for p in pts]
-        if len(coords) > 2 and any(p[2] for p in pts):
+        if path.get("smooth") and len(coords) > 3:
+            coords = chaikin(coords, closed)
+        elif len(coords) > 2 and any(p[2] for p in pts):
             coords = fillet(coords, [p[2] for p in pts], closed)
         elif closed:
             coords = coords + [coords[0]]
         cap = skel.get("cap", "soft" if (fallback and cfg["kind"] == "nib") else "round")
         parts.append(stroke_geom(coords, style, pen, cap))
+        if letter and cfg.get("serifs") and not closed and len(coords) > 1:
+            parts += serif_extras(coords, hb, cfg["nib"], pen)
     geom = unary_union(parts).simplify(0.7)
     return geom, skel, is_mark
