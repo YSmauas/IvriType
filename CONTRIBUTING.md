@@ -25,7 +25,7 @@ pytest
 
 ## עבודה על עיצוב
 
-- עובדים ישירות בקובצי ה־UFO שב־`sources/<family>/`. עורך מומלץ: FontForge.
+- שינוי צורה כללי: עורכים את השלדים ב־`tools/skeleton-editor.html` ומריצים `render_ufo.py`. ליטוש ידני של גליף בודד: ישירות בקובץ ה־UFO (למשל ב־FontForge). ראו [כלי עריכה](docs/EDITING_TOOLS.md).
 - מוסיפים עוגנים בשמות המוגדרים ב־[תוכנית הגליפים](docs/GLYPH_PLAN.md).
 - שמות הגליפים וסדרם נקבעים ב־`data/charset.py`. אין לשנות אותם בלי דיון.
 - לפני שליחה: `python scripts/build.py <family> --draft`, ובדיקה בעיניים של האותיות בתוך מילים, שורות וטקסט מנוקד, לפי [בדיקות האיכות](docs/QUALITY_CHECKS.md). אות בודדת אינה מספיקה.

@@ -101,14 +101,24 @@ def test_sources_match_charset(family):
         assert font[cs.glyph_name(cp)].unicodes == [cp]
 
 
-@pytest.mark.parametrize("style", FAMILIES)
-def test_demo_fonts_build(style):
-    sys.path.insert(0, str(ROOT / "demo"))
-    import make_demo
-
+def compiled(family):
+    path = ROOT / "sources" / family / f"IvriType-{family.title()}-Regular.ufo"
     data = io.BytesIO()
-    make_demo.make(style).save(data)
-    glyphs = dict(shape(data.getvalue(), "\u05D4\u05B0", {"ss06": True}))
-    assert cs.SHVA_NA in glyphs
-    wide = dict(shape(data.getvalue(), "\u05D4", {"jalt": 3}))
-    assert cs.wide_name("\u05D4", 3) in wide
+    build.compile_font(ufoLib2.Font.open(path)).save(data)
+    return data.getvalue()
+
+
+@pytest.mark.parametrize("family", FAMILIES)
+def test_release_build_of_real_sources(family):
+    data = compiled(family)
+    cmap = TTFont(io.BytesIO(data)).getBestCmap()
+    assert set(cs.codepoints()) <= set(cmap)
+
+
+@pytest.mark.parametrize("family", FAMILIES)
+def test_real_fonts_features(family):
+    data = compiled(family)
+    assert dict(shape(data, BET + SHVA))["uni05B0"].x_advance == 0
+    assert cs.SHVA_NA in dict(shape(data, BET + SHVA, {"ss06": True}))
+    for letter in "\u05D4\u05EA\u05DD\u05E8\u05D3":
+        assert cs.wide_name(letter, 3) in dict(shape(data, letter, {"jalt": 3}))
