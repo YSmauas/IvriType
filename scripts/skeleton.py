@@ -2,12 +2,13 @@
 
 שלד = קווי אמצע. הסגנון קובע איך "מושכים" קו לאורכם:
   sans   קו אחיד עגול
-  serif  קולמוס ישר רחב (ניגודיות) עם קצוות חתוכים
+  serif  אותיות מקווי מתאר (data/serif_outlines.py); שאר התווים בקולמוס ישר
   rashi  קולמוס משופע וחד (ניגודיות חזקה וקצוות באלכסון)
 """
 
 import json
 import math
+import sys
 from pathlib import Path
 
 from shapely.affinity import rotate, translate
@@ -17,13 +18,15 @@ from shapely.ops import unary_union
 ROOT = Path(__file__).resolve().parent.parent
 SKEL = ROOT / "data" / "skeletons"
 TOP = 600
+sys.path.insert(0, str(ROOT))
+from data import serif_outlines  # noqa: E402
 MARK_SCALE = {"sans": 0.62, "serif": 0.95, "rashi": 0.85}
 EXTRA = {1: 55, 2: 110, 3: 185}
 
 # kind: round | nib.  nib = (אורך, עובי, זווית במעלות) של ישר־קולמוס
 STYLES = {
     "sans": dict(kind="round", pen=84, sb=70, files=["square"]),
-    "serif": dict(kind="nib", nib=(66, 92, 0), sb=60, files=["serif", "square"], serifs=True),
+    "serif": dict(kind="nib", nib=(66, 92, 0), sb=60, files=["square"]),
     "rashi": dict(kind="nib", nib=(120, 36, 64), sb=50, files=["rashi", "square"],
                   soft_nib=(84, 44, 80)),   # לגליפים שאין להם צורת רש״י (ספרות, פיסוק, סימנים)
 }
@@ -125,36 +128,6 @@ def half_height(style):
     return max(y for _, y in nib_polygon(cfg["nib"]).exterior.coords)
 
 
-def serif_extras(coords, hb, nib, scale):
-    """סריפים בקצות קווים פתוחים: מתרחבים בקצה אנכי, עוקץ בקצה אופקי."""
-    L, T = nib[0] * scale, nib[1] * scale
-    out = []
-    for e, nbr in ((coords[0], coords[1]), (coords[-1], coords[-2])):
-        k = 1
-        seq = coords[1:] if e is coords[0] else coords[-2::-1]
-        for q in seq:
-            if math.dist(q, e) > 8:
-                nbr = q
-                break
-        dx, dy = e[0] - nbr[0], e[1] - nbr[1]
-        n = math.hypot(dx, dy) or 1
-        dx, dy = dx / n, dy / n
-        x, y = e
-        if abs(dy) >= 0.85:
-            yo = y + (hb if dy > 0 else -hb)
-            s = -1 if dy > 0 else 1
-            out.append(Polygon([(x - L / 2, yo + s * 30), (x + L / 2, yo + s * 30), (x + L / 2 + 22, yo), (x - L / 2 - 22, yo)]))
-        elif abs(dx) >= 0.85:
-            ht = T / 2
-            if dx < 0:
-                xo = x - L / 2 if False else x - 4
-                out.append(Polygon([(xo, y - ht), (xo + 48, y - ht), (xo, y - ht - 40)]))
-            else:
-                xo = x + 4
-                out.append(Polygon([(xo - 48, y + ht), (xo, y + ht), (xo, y + ht + 30)]))
-    return out
-
-
 def pick(style, key, cache={}):
     """מחזיר (גליף שלד, האם נלקח מקובץ הגיבוי) או None."""
     for i, name in enumerate(STYLES[style]["files"]):
@@ -164,8 +137,49 @@ def pick(style, key, cache={}):
     return None, False
 
 
+def flatten(d, n=14):
+    """מפרק מחרוזת נתיב (M, L, C, Z) לרשימת נקודות."""
+    tok = d.split()
+    pts, i = [], 0
+    while i < len(tok):
+        cmd = tok[i]
+        i += 1
+        if cmd == "Z":
+            continue
+        count = 3 if cmd == "C" else 1
+        p = [(float(tok[i + 2 * k]), float(tok[i + 2 * k + 1])) for k in range(count)]
+        i += 2 * count
+        if cmd == "C":
+            a, (b, c, e) = pts[-1], p
+            for j in range(1, n + 1):
+                t = j / n
+                pts.append(tuple((1 - t) ** 3 * a[k] + 3 * t * (1 - t) ** 2 * b[k]
+                                 + 3 * t * t * (1 - t) * c[k] + t ** 3 * e[k] for k in (0, 1)))
+        else:
+            pts.append(p[0])
+    return pts
+
+
+def render_outline(key, level=0):
+    paths, stretch = serif_outlines.GLYPHS[key]
+    extra = EXTRA.get(level, 0)
+    shapes = []
+    for d in paths:
+        pts = flatten(d)
+        if extra and stretch:
+            side, thr = stretch
+            if side == "left":
+                pts = [(x - extra if x <= thr else x, y) for x, y in pts]
+            else:
+                pts = [(x + extra if x > thr else x, y) for x, y in pts]
+        shapes.append(Polygon(pts).buffer(0))
+    return unary_union(shapes).simplify(0.6)
+
+
 def render(style, key, level=0):
     """מחזיר (גאומטריה, שלד, האם_סימן). x של אותיות ממוקם כך שהקצה השמאלי ב־0."""
+    if style == "serif" and key in serif_outlines.GLYPHS:
+        return render_outline(key, level), {}, False
     skel, fallback = pick(style, key)
     if skel is None:
         return None, None, False
@@ -174,7 +188,6 @@ def render(style, key, level=0):
     pen = skel.get("pen", 1.0)
     if is_mark:
         pen = MARK_SCALE[style] * pen / 0.8
-    letter = key.startswith("uni05") and 0x05D0 <= int(key[3:7], 16) <= 0x05EA and "." not in key
     hb = half_height(style)
     s = (TOP - 2 * hb) / TOP
     extra = EXTRA.get(level, 0)
@@ -201,7 +214,5 @@ def render(style, key, level=0):
             coords = coords + [coords[0]]
         cap = skel.get("cap", "soft" if (fallback and cfg["kind"] == "nib") else "round")
         parts.append(stroke_geom(coords, style, MARK_SCALE[style] * path["pen"] / 0.8 if is_mark and "pen" in path else pen, cap))
-        if letter and cfg.get("serifs") and not closed and len(coords) > 1:
-            parts += serif_extras(coords, hb, cfg["nib"], pen)
     geom = unary_union(parts).simplify(0.7)
     return geom, skel, is_mark

@@ -141,8 +141,20 @@ def test_skeleton_marks_are_anchor_relative():
                 assert min(ys) >= 70, key
 
 
-def test_serif_skeleton_covers_all_letters():
-    import json
+def test_serif_outlines_cover_all_letters():
+    from data import serif_outlines
 
-    glyphs = json.loads((ROOT / "data" / "skeletons" / "serif.json").read_text(encoding="utf-8"))["glyphs"]
-    assert {f"uni{ord(c):04X}" for c in "אבגדהוזחטיכךלמםנןסעפףצץקרשת"} <= set(glyphs)
+    assert {f"uni{ord(c):04X}" for c in "אבגדהוזחטיכךלמםנןסעפףצץקרשת"} <= set(serif_outlines.GLYPHS)
+
+
+def test_serif_outlines_are_valid():
+    import skeleton
+
+    from data import serif_outlines
+
+    for key, (_, stretch) in serif_outlines.GLYPHS.items():
+        base = skeleton.render_outline(key)
+        assert not base.is_empty and base.is_valid, key
+        if stretch:
+            wide = skeleton.render_outline(key, 3)
+            assert wide.bounds[2] - wide.bounds[0] > base.bounds[2] - base.bounds[0], key
