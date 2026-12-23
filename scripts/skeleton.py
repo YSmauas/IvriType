@@ -200,7 +200,7 @@ def render(style, key, level=0):
         elif closed:
             coords = coords + [coords[0]]
         cap = skel.get("cap", "soft" if (fallback and cfg["kind"] == "nib") else "round")
-        parts.append(stroke_geom(coords, style, pen, cap))
+        parts.append(stroke_geom(coords, style, MARK_SCALE[style] * path["pen"] / 0.8 if is_mark and "pen" in path else pen, cap))
         if letter and cfg.get("serifs") and not closed and len(coords) > 1:
             parts += serif_extras(coords, hb, cfg["nib"], pen)
     geom = unary_union(parts).simplify(0.7)

@@ -70,11 +70,11 @@ function resample(p){const o=[p[0]];for(let i=1;i<p.length;i++){const d=Math.hyp
 function params(){const st=$("style").value,k=PRESET[st][3];return{st,k,L:+$("nibL").value,T:+$("nibT").value,A:+$("nibA").value}}
 function halfH(P){return P.k==="round"?P.L/2:Math.max(...nibPoly(P.L,P.T,P.A).map(p=>p[1]))}
 function chaikin(p,closed){let a=closed?p.slice(0,-1):p.slice();for(let n=0;n<3;n++){const o=closed?[]:[a[0]];const m=a.length;for(let i=0;i<(closed?m:m-1);i++){const u=a[i],v=a[(i+1)%m];o.push([.75*u[0]+.25*v[0],.75*u[1]+.25*v[1]],[.25*u[0]+.75*v[0],.25*u[1]+.75*v[1]])}if(!closed)o.push(a[m-1]);a=o}return closed?a.concat([a[0]]):a}
-function mapped(g,P,dx=0,dy=0){const isMark=!!g.anchor,hb=halfH(P),s=(600-2*hb)/600;return g.paths.map(p=>({closed:p.closed,smooth:p.smooth,pts:p.pts.map(([x,y,r])=>[x+dx,(isMark?y:hb+y*s)+dy,r])}))}
+function mapped(g,P,dx=0,dy=0){const isMark=!!g.anchor,hb=halfH(P),s=(600-2*hb)/600;return g.paths.map(p=>({closed:p.closed,smooth:p.smooth,pen:p.pen,pts:p.pts.map(([x,y,r])=>[x+dx,(isMark?y:hb+y*s)+dy,r])}))}
 function drawFill(g,P,dx=0,dy=0,col="rgba(31,42,90,.55)"){const pen=g.pen||1;ctx.fillStyle=col;
- for(const p of mapped(g,P,dx,dy)){let pts=p.smooth&&p.pts.length>3?chaikin(p.pts.map(q=>[q[0],q[1]]),p.closed):(p.pts.length>2?fillet(p.pts,p.closed):p.pts.map(q=>[q[0],q[1]]));if(p.closed&&p.pts.length<=2)pts=pts.concat([pts[0]]);
-  if(P.k==="round"){ctx.strokeStyle=col;ctx.lineWidth=P.L*pen*Wc/(VX1-VX0);ctx.lineCap=g.cap==="square"?"square":"round";ctx.lineJoin="round";ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(sx(q[0]),sy(q[1])):ctx.moveTo(sx(q[0]),sy(q[1])));if(pts.length===1)ctx.lineTo(sx(pts[0][0])+.1,sy(pts[0][1]));ctx.stroke();continue}
-  const nb=nibPoly(P.L*pen,P.T*pen,P.A),rs=pts.length>1?resample(pts):pts;
+ for(const p of mapped(g,P,dx,dy)){const w=g.anchor&&p.pen?pen*p.pen/(g.pen||1):pen;let pts=p.smooth&&p.pts.length>3?chaikin(p.pts.map(q=>[q[0],q[1]]),p.closed):(p.pts.length>2?fillet(p.pts,p.closed):p.pts.map(q=>[q[0],q[1]]));if(p.closed&&p.pts.length<=2)pts=pts.concat([pts[0]]);
+  if(P.k==="round"){ctx.strokeStyle=col;ctx.lineWidth=P.L*w*Wc/(VX1-VX0);ctx.lineCap=g.cap==="square"?"square":"round";ctx.lineJoin="round";ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(sx(q[0]),sy(q[1])):ctx.moveTo(sx(q[0]),sy(q[1])));if(pts.length===1)ctx.lineTo(sx(pts[0][0])+.1,sy(pts[0][1]));ctx.stroke();continue}
+  const nb=nibPoly(P.L*w,P.T*w,P.A),rs=pts.length>1?resample(pts):pts;
   for(let i=0;i<Math.max(1,rs.length-1);i++){const a=rs[i],b=rs[Math.min(i+1,rs.length-1)];const h=hull(nb.map(q=>[q[0]+a[0],q[1]+a[1]]).concat(nb.map(q=>[q[0]+b[0],q[1]+b[1]])));ctx.beginPath();h.forEach((q,j)=>j?ctx.lineTo(sx(q[0]),sy(q[1])):ctx.moveTo(sx(q[0]),sy(q[1])));ctx.closePath();ctx.fill()}}}
 function draw(){ctx.clearRect(0,0,Wc,Hc);
  ctx.strokeStyle="#aaa6";ctx.lineWidth=1;for(const y of [0,600]){ctx.beginPath();ctx.moveTo(0,sy(y));ctx.lineTo(Wc,sy(y));ctx.stroke()}
