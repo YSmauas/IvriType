@@ -5,12 +5,12 @@
   <anchor x="0" y="305" name="top"/>
   <outline>
     <contour>
-      <point x="-98" y="119" type="line"/>
-      <point x="18" y="119" type="line"/>
-      <point x="18" y="275" type="line"/>
-      <point x="74" y="275" type="line"/>
-      <point x="74" y="41" type="line"/>
-      <point x="-98" y="41" type="line"/>
+      <point x="-86" y="119" type="line"/>
+      <point x="30" y="119" type="line"/>
+      <point x="30" y="275" type="line"/>
+      <point x="86" y="275" type="line"/>
+      <point x="86" y="41" type="line"/>
+      <point x="-86" y="41" type="line"/>
     </contour>
   </outline>
 </glyph>
