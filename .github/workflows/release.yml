@@ -1,0 +1,29 @@
+name: פרסום גרסה
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/render_ufo.py --overwrite
+      - run: pytest -q
+      - run: for f in serif sans rashi; do python scripts/build.py $f; done
+      - name: אריזה ופרסום
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          zip -j "build/IvriType-$TAG.zip" build/*.ttf LICENSE
+          python scripts/release_notes.py "$TAG" > notes.md
+          pre=""; case "$TAG" in *alpha*|*beta*) pre="--prerelease";; esac
+          gh release create "$TAG" build/*.ttf "build/IvriType-$TAG.zip" --title "IvriType $TAG" --notes-file notes.md $pre
