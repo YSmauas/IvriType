@@ -1,25 +1,30 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni2019" format="2">
-  <advance width="203"/>
+  <advance width="202"/>
   <unicode hex="2019"/>
   <anchor x="101" y="0" name="bottom"/>
   <anchor x="101" y="679" name="top"/>
   <anchor x="101" y="300" name="dagesh"/>
-  <anchor x="73" y="679" name="holam"/>
-  <anchor x="141" y="679" name="shindot"/>
+  <anchor x="72" y="679" name="holam"/>
+  <anchor x="139" y="679" name="shindot"/>
   <anchor x="62" y="679" name="sindot"/>
   <outline>
     <contour>
       <point x="65" y="521" type="line"/>
-      <point x="94" y="557" type="line"/>
+      <point x="92" y="556" type="line"/>
+      <point x="89" y="572" type="line"/>
       <point x="81" y="597" type="line"/>
       <point x="96" y="679" type="line"/>
       <point x="139" y="672" type="line"/>
-      <point x="153" y="628" type="line"/>
-      <point x="151" y="581" type="line"/>
-      <point x="135" y="494" type="line"/>
-      <point x="132" y="483" type="line"/>
-      <point x="127" y="473" type="line"/>
+      <point x="147" y="647" type="line"/>
+      <point x="149" y="635" type="line"/>
+      <point x="152" y="615" type="line"/>
+      <point x="152" y="600" type="line"/>
+      <point x="150" y="585" type="line"/>
+      <point x="136" y="502" type="line"/>
+      <point x="132" y="487" type="line"/>
+      <point x="126" y="473" type="line"/>
+      <point x="117" y="459" type="line"/>
       <point x="93" y="430" type="line"/>
       <point x="50" y="438" type="line"/>
     </contour>

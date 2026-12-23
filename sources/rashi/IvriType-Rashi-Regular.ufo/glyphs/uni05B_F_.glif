@@ -2,15 +2,15 @@
 <glyph name="uni05BF" format="2">
   <unicode hex="05BF"/>
   <anchor x="0" y="0" name="_top"/>
-  <anchor x="0" y="150" name="top"/>
+  <anchor x="0" y="149" name="top"/>
   <outline>
     <contour>
-      <point x="-90" y="118" type="line"/>
-      <point x="66" y="120" type="line"/>
-      <point x="103" y="114" type="line"/>
-      <point x="90" y="44" type="line"/>
-      <point x="-66" y="42" type="line"/>
-      <point x="-103" y="48" type="line"/>
+      <point x="-83" y="119" type="line"/>
+      <point x="61" y="119" type="line"/>
+      <point x="94" y="113" type="line"/>
+      <point x="83" y="49" type="line"/>
+      <point x="-61" y="49" type="line"/>
+      <point x="-94" y="55" type="line"/>
     </contour>
   </outline>
 </glyph>

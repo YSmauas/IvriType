@@ -2,20 +2,20 @@
 <glyph name="uni05C7" format="2">
   <unicode hex="05C7"/>
   <anchor x="0" y="0" name="_bottom"/>
-  <anchor x="0" y="-249" name="bottom"/>
+  <anchor x="0" y="-309" name="bottom"/>
   <outline>
     <contour>
-      <point x="-29" y="-213" type="line"/>
-      <point x="-27" y="-143" type="line"/>
-      <point x="-38" y="-142" type="line"/>
-      <point x="-75" y="-136" type="line"/>
-      <point x="-62" y="-66" type="line"/>
-      <point x="38" y="-67" type="line"/>
-      <point x="75" y="-73" type="line"/>
-      <point x="62" y="-143" type="line"/>
-      <point x="21" y="-143" type="line"/>
-      <point x="21" y="-149" type="line"/>
-      <point x="8" y="-219" type="line"/>
+      <point x="-22" y="-273" type="line"/>
+      <point x="-22" y="-135" type="line"/>
+      <point x="-51" y="-135" type="line"/>
+      <point x="-84" y="-129" type="line"/>
+      <point x="-73" y="-65" type="line"/>
+      <point x="51" y="-65" type="line"/>
+      <point x="84" y="-71" type="line"/>
+      <point x="73" y="-135" type="line"/>
+      <point x="22" y="-135" type="line"/>
+      <point x="22" y="-215" type="line"/>
+      <point x="11" y="-279" type="line"/>
     </contour>
   </outline>
 </glyph>

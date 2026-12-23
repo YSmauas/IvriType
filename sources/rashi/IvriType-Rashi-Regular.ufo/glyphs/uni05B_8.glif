@@ -2,21 +2,20 @@
 <glyph name="uni05B8" format="2">
   <unicode hex="05B8"/>
   <anchor x="0" y="0" name="_bottom"/>
-  <anchor x="0" y="-282" name="bottom"/>
+  <anchor x="0" y="-249" name="bottom"/>
   <outline>
     <contour>
-      <point x="-15" y="-246" type="line"/>
-      <point x="-15" y="-159" type="line"/>
-      <point x="-13" y="-148" type="line"/>
-      <point x="-50" y="-148" type="line"/>
-      <point x="-87" y="-142" type="line"/>
-      <point x="-74" y="-72" type="line"/>
-      <point x="50" y="-72" type="line"/>
-      <point x="87" y="-78" type="line"/>
-      <point x="74" y="-148" type="line"/>
-      <point x="35" y="-148" type="line"/>
-      <point x="35" y="-182" type="line"/>
-      <point x="22" y="-252" type="line"/>
+      <point x="-22" y="-213" type="line"/>
+      <point x="-22" y="-139" type="line"/>
+      <point x="-51" y="-139" type="line"/>
+      <point x="-84" y="-133" type="line"/>
+      <point x="-73" y="-69" type="line"/>
+      <point x="51" y="-69" type="line"/>
+      <point x="84" y="-75" type="line"/>
+      <point x="73" y="-139" type="line"/>
+      <point x="22" y="-139" type="line"/>
+      <point x="22" y="-155" type="line"/>
+      <point x="11" y="-219" type="line"/>
     </contour>
   </outline>
 </glyph>
