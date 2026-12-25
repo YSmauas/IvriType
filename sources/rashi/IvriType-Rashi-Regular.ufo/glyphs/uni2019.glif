@@ -4,8 +4,8 @@
   <unicode hex="2019"/>
   <anchor x="101" y="0" name="bottom"/>
   <anchor x="101" y="679" name="top"/>
-  <anchor x="101" y="300" name="dagesh"/>
   <anchor x="72" y="679" name="holam"/>
+  <anchor x="98" y="302" name="dagesh"/>
   <anchor x="139" y="679" name="shindot"/>
   <anchor x="62" y="679" name="sindot"/>
   <outline>

@@ -2,37 +2,97 @@
 <glyph name="uni05B1" format="2">
   <unicode hex="05B1"/>
   <anchor x="0" y="0" name="_bottom"/>
-  <anchor x="0" y="-250" name="bottom"/>
+  <anchor x="-162" y="0" name="side"/>
   <outline>
     <contour>
-      <point x="128" y="-194" type="line"/>
-      <point x="102" y="-220" type="line"/>
+      <point x="127" y="-202" type="line"/>
+      <point x="120" y="-212" type="line"/>
+      <point x="114" y="-217" type="line"/>
+      <point x="106" y="-220" type="line"/>
+      <point x="94" y="-219" type="line"/>
+      <point x="84" y="-212" type="line"/>
+      <point x="79" y="-206" type="line"/>
       <point x="76" y="-194" type="line"/>
-      <point x="102" y="-168" type="line"/>
+      <point x="77" y="-186" type="line"/>
+      <point x="84" y="-176" type="line"/>
+      <point x="90" y="-171" type="line"/>
+      <point x="98" y="-168" type="line"/>
+      <point x="110" y="-169" type="line"/>
+      <point x="120" y="-176" type="line"/>
+      <point x="125" y="-182" type="line"/>
+      <point x="128" y="-194" type="line"/>
     </contour>
     <contour>
-      <point x="-30" y="-184" type="line"/>
-      <point x="-56" y="-210" type="line"/>
+      <point x="-31" y="-192" type="line"/>
+      <point x="-38" y="-202" type="line"/>
+      <point x="-44" y="-207" type="line"/>
+      <point x="-52" y="-210" type="line"/>
+      <point x="-64" y="-209" type="line"/>
+      <point x="-74" y="-202" type="line"/>
+      <point x="-79" y="-196" type="line"/>
       <point x="-82" y="-184" type="line"/>
-      <point x="-56" y="-158" type="line"/>
+      <point x="-81" y="-176" type="line"/>
+      <point x="-74" y="-166" type="line"/>
+      <point x="-68" y="-161" type="line"/>
+      <point x="-60" y="-158" type="line"/>
+      <point x="-48" y="-159" type="line"/>
+      <point x="-38" y="-166" type="line"/>
+      <point x="-33" y="-172" type="line"/>
+      <point x="-30" y="-184" type="line"/>
     </contour>
     <contour>
-      <point x="-76" y="-102" type="line"/>
-      <point x="-102" y="-128" type="line"/>
+      <point x="-77" y="-110" type="line"/>
+      <point x="-84" y="-120" type="line"/>
+      <point x="-90" y="-125" type="line"/>
+      <point x="-98" y="-128" type="line"/>
+      <point x="-110" y="-127" type="line"/>
+      <point x="-120" y="-120" type="line"/>
+      <point x="-125" y="-114" type="line"/>
       <point x="-128" y="-102" type="line"/>
+      <point x="-127" y="-94" type="line"/>
+      <point x="-120" y="-84" type="line"/>
+      <point x="-114" y="-79" type="line"/>
       <point x="-102" y="-76" type="line"/>
+      <point x="-94" y="-77" type="line"/>
+      <point x="-84" y="-84" type="line"/>
+      <point x="-79" y="-90" type="line"/>
+      <point x="-76" y="-102" type="line"/>
     </contour>
     <contour>
-      <point x="-10" y="-128" type="line"/>
-      <point x="-36" y="-102" type="line"/>
-      <point x="-10" y="-76" type="line"/>
-      <point x="16" y="-102" type="line"/>
+      <point x="13" y="-114" type="line"/>
+      <point x="8" y="-120" type="line"/>
+      <point x="-2" y="-127" type="line"/>
+      <point x="-14" y="-128" type="line"/>
+      <point x="-22" y="-125" type="line"/>
+      <point x="-28" y="-120" type="line"/>
+      <point x="-35" y="-110" type="line"/>
+      <point x="-36" y="-98" type="line"/>
+      <point x="-33" y="-90" type="line"/>
+      <point x="-28" y="-84" type="line"/>
+      <point x="-18" y="-77" type="line"/>
+      <point x="-6" y="-76" type="line"/>
+      <point x="2" y="-79" type="line"/>
+      <point x="8" y="-84" type="line"/>
+      <point x="15" y="-94" type="line"/>
+      <point x="16" y="-106" type="line"/>
     </contour>
     <contour>
-      <point x="102" y="-128" type="line"/>
-      <point x="76" y="-102" type="line"/>
-      <point x="102" y="-76" type="line"/>
-      <point x="128" y="-102" type="line"/>
+      <point x="125" y="-114" type="line"/>
+      <point x="120" y="-120" type="line"/>
+      <point x="110" y="-127" type="line"/>
+      <point x="98" y="-128" type="line"/>
+      <point x="90" y="-125" type="line"/>
+      <point x="84" y="-120" type="line"/>
+      <point x="77" y="-110" type="line"/>
+      <point x="76" y="-98" type="line"/>
+      <point x="79" y="-90" type="line"/>
+      <point x="84" y="-84" type="line"/>
+      <point x="94" y="-77" type="line"/>
+      <point x="106" y="-76" type="line"/>
+      <point x="114" y="-79" type="line"/>
+      <point x="120" y="-84" type="line"/>
+      <point x="127" y="-94" type="line"/>
+      <point x="128" y="-106" type="line"/>
     </contour>
   </outline>
 </glyph>

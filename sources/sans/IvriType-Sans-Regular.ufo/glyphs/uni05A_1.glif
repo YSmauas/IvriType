@@ -2,6 +2,7 @@
 <glyph name="uni05A1" format="2">
   <unicode hex="05A1"/>
   <anchor x="0" y="0" name="_top"/>
+  <anchor x="-71" y="0" name="_sidetop"/>
   <anchor x="0" y="293" name="top"/>
   <outline>
     <contour>

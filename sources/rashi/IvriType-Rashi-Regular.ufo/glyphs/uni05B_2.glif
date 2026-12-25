@@ -2,27 +2,64 @@
 <glyph name="uni05B2" format="2">
   <unicode hex="05B2"/>
   <anchor x="0" y="0" name="_bottom"/>
-  <anchor x="0" y="-254" name="bottom"/>
+  <anchor x="-159" y="0" name="side"/>
   <outline>
     <contour>
-      <point x="102" y="-164" type="line"/>
-      <point x="132" y="-194" type="line"/>
-      <point x="102" y="-224" type="line"/>
-      <point x="72" y="-194" type="line"/>
+      <point x="128" y="-198" type="line"/>
+      <point x="125" y="-206" type="line"/>
+      <point x="117" y="-215" type="line"/>
+      <point x="106" y="-220" type="line"/>
+      <point x="98" y="-220" type="line"/>
+      <point x="90" y="-217" type="line"/>
+      <point x="81" y="-209" type="line"/>
+      <point x="77" y="-202" type="line"/>
+      <point x="76" y="-190" type="line"/>
+      <point x="79" y="-182" type="line"/>
+      <point x="87" y="-173" type="line"/>
+      <point x="98" y="-168" type="line"/>
+      <point x="106" y="-168" type="line"/>
+      <point x="114" y="-171" type="line"/>
+      <point x="123" y="-179" type="line"/>
+      <point x="127" y="-186" type="line"/>
     </contour>
     <contour>
-      <point x="-113" y="-67" type="line"/>
-      <point x="-5" y="-67" type="line"/>
-      <point x="28" y="-73" type="line"/>
-      <point x="17" y="-137" type="line"/>
-      <point x="-91" y="-137" type="line"/>
-      <point x="-124" y="-131" type="line"/>
+      <point x="13" y="-80" type="line"/>
+      <point x="20" y="-83" type="line"/>
+      <point x="25" y="-88" type="line"/>
+      <point x="29" y="-98" type="line"/>
+      <point x="29" y="-106" type="line"/>
+      <point x="27" y="-113" type="line"/>
+      <point x="23" y="-119" type="line"/>
+      <point x="17" y="-123" type="line"/>
+      <point x="10" y="-125" type="line"/>
+      <point x="-106" y="-125" type="line"/>
+      <point x="-113" y="-123" type="line"/>
+      <point x="-119" y="-119" type="line"/>
+      <point x="-123" y="-113" type="line"/>
+      <point x="-125" y="-106" type="line"/>
+      <point x="-124" y="-95" type="line"/>
+      <point x="-121" y="-88" type="line"/>
+      <point x="-116" y="-83" type="line"/>
+      <point x="-106" y="-79" type="line"/>
+      <point x="6" y="-79" type="line"/>
     </contour>
     <contour>
-      <point x="132" y="-102" type="line"/>
-      <point x="102" y="-132" type="line"/>
-      <point x="72" y="-102" type="line"/>
-      <point x="102" y="-72" type="line"/>
+      <point x="127" y="-110" type="line"/>
+      <point x="120" y="-120" type="line"/>
+      <point x="114" y="-125" type="line"/>
+      <point x="106" y="-128" type="line"/>
+      <point x="94" y="-127" type="line"/>
+      <point x="84" y="-120" type="line"/>
+      <point x="79" y="-114" type="line"/>
+      <point x="76" y="-102" type="line"/>
+      <point x="77" y="-94" type="line"/>
+      <point x="84" y="-84" type="line"/>
+      <point x="90" y="-79" type="line"/>
+      <point x="102" y="-76" type="line"/>
+      <point x="110" y="-77" type="line"/>
+      <point x="120" y="-84" type="line"/>
+      <point x="125" y="-90" type="line"/>
+      <point x="128" y="-102" type="line"/>
     </contour>
   </outline>
 </glyph>

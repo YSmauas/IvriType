@@ -2,12 +2,25 @@
 <glyph name="uni05BA" format="2">
   <unicode hex="05BA"/>
   <anchor x="0" y="0" name="_holam"/>
+  <anchor x="60" y="0" name="sidetop"/>
   <outline>
     <contour>
-      <point x="-30" y="99" type="line"/>
-      <point x="0" y="129" type="line"/>
-      <point x="30" y="99" type="line"/>
-      <point x="0" y="69" type="line"/>
+      <point x="26" y="99" type="line"/>
+      <point x="25" y="91" type="line"/>
+      <point x="18" y="81" type="line"/>
+      <point x="8" y="74" type="line"/>
+      <point x="0" y="73" type="line"/>
+      <point x="-8" y="74" type="line"/>
+      <point x="-18" y="81" type="line"/>
+      <point x="-23" y="87" type="line"/>
+      <point x="-26" y="99" type="line"/>
+      <point x="-25" y="107" type="line"/>
+      <point x="-18" y="117" type="line"/>
+      <point x="-8" y="124" type="line"/>
+      <point x="0" y="125" type="line"/>
+      <point x="12" y="122" type="line"/>
+      <point x="18" y="117" type="line"/>
+      <point x="23" y="111" type="line"/>
     </contour>
   </outline>
 </glyph>

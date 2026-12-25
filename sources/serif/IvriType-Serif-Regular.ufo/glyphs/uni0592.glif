@@ -2,25 +2,62 @@
 <glyph name="uni0592" format="2">
   <unicode hex="0592"/>
   <anchor x="0" y="0" name="_top"/>
+  <anchor x="-86" y="0" name="_sidetop"/>
   <anchor x="0" y="232" name="top"/>
   <outline>
     <contour>
-      <point x="60" y="105" type="line"/>
-      <point x="86" y="79" type="line"/>
-      <point x="60" y="53" type="line"/>
-      <point x="34" y="79" type="line"/>
+      <point x="86" y="75" type="line"/>
+      <point x="83" y="67" type="line"/>
+      <point x="75" y="58" type="line"/>
+      <point x="68" y="54" type="line"/>
+      <point x="56" y="53" type="line"/>
+      <point x="48" y="56" type="line"/>
+      <point x="39" y="64" type="line"/>
+      <point x="35" y="71" type="line"/>
+      <point x="34" y="83" type="line"/>
+      <point x="39" y="94" type="line"/>
+      <point x="45" y="100" type="line"/>
+      <point x="52" y="104" type="line"/>
+      <point x="64" y="105" type="line"/>
+      <point x="72" y="102" type="line"/>
+      <point x="81" y="94" type="line"/>
+      <point x="85" y="87" type="line"/>
     </contour>
     <contour>
-      <point x="-34" y="85" type="line"/>
-      <point x="-60" y="59" type="line"/>
+      <point x="-35" y="77" type="line"/>
+      <point x="-42" y="67" type="line"/>
+      <point x="-48" y="62" type="line"/>
+      <point x="-56" y="59" type="line"/>
+      <point x="-68" y="60" type="line"/>
+      <point x="-78" y="67" type="line"/>
+      <point x="-83" y="73" type="line"/>
       <point x="-86" y="85" type="line"/>
+      <point x="-85" y="93" type="line"/>
+      <point x="-78" y="103" type="line"/>
+      <point x="-72" y="108" type="line"/>
       <point x="-60" y="111" type="line"/>
+      <point x="-52" y="110" type="line"/>
+      <point x="-42" y="103" type="line"/>
+      <point x="-37" y="97" type="line"/>
+      <point x="-34" y="89" type="line"/>
     </contour>
     <contour>
+      <point x="27" y="168" type="line"/>
+      <point x="23" y="161" type="line"/>
+      <point x="14" y="153" type="line"/>
+      <point x="6" y="150" type="line"/>
+      <point x="-6" y="151" type="line"/>
+      <point x="-16" y="158" type="line"/>
+      <point x="-21" y="164" type="line"/>
+      <point x="-24" y="172" type="line"/>
+      <point x="-23" y="184" type="line"/>
+      <point x="-19" y="191" type="line"/>
+      <point x="-10" y="199" type="line"/>
+      <point x="-2" y="202" type="line"/>
+      <point x="10" y="201" type="line"/>
+      <point x="20" y="194" type="line"/>
+      <point x="25" y="188" type="line"/>
       <point x="28" y="176" type="line"/>
-      <point x="2" y="150" type="line"/>
-      <point x="-24" y="176" type="line"/>
-      <point x="2" y="202" type="line"/>
     </contour>
   </outline>
 </glyph>

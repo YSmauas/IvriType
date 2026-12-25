@@ -4,8 +4,8 @@
   <unicode hex="0032"/>
   <anchor x="285" y="0" name="bottom"/>
   <anchor x="285" y="672" name="top"/>
-  <anchor x="285" y="300" name="dagesh"/>
   <anchor x="165" y="672" name="holam"/>
+  <anchor x="230" y="350" name="dagesh"/>
   <anchor x="449" y="672" name="shindot"/>
   <anchor x="122" y="672" name="sindot"/>
   <outline>

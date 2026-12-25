@@ -1,19 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05B0.na" format="2">
   <anchor x="0" y="0" name="_bottom"/>
-  <anchor x="0" y="-264" name="bottom"/>
+  <anchor x="-69" y="0" name="side"/>
   <outline>
     <contour>
-      <point x="-28" y="-234" type="line"/>
-      <point x="-28" y="-182" type="line"/>
-      <point x="24" y="-182" type="line"/>
-      <point x="24" y="-234" type="line"/>
+      <point x="-35" y="-241" type="line"/>
+      <point x="-35" y="-175" type="line"/>
+      <point x="31" y="-175" type="line"/>
+      <point x="31" y="-241" type="line"/>
     </contour>
     <contour>
-      <point x="-24" y="-113" type="line"/>
-      <point x="-24" y="-61" type="line"/>
-      <point x="28" y="-61" type="line"/>
-      <point x="28" y="-113" type="line"/>
+      <point x="-31" y="-120" type="line"/>
+      <point x="-31" y="-54" type="line"/>
+      <point x="35" y="-54" type="line"/>
+      <point x="35" y="-120" type="line"/>
     </contour>
   </outline>
 </glyph>

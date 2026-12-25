@@ -2,7 +2,7 @@
 <glyph name="uni05B8" format="2">
   <unicode hex="05B8"/>
   <anchor x="0" y="0" name="_bottom"/>
-  <anchor x="0" y="-237" name="bottom"/>
+  <anchor x="-119" y="0" name="side"/>
   <outline>
     <contour>
       <point x="23" y="-188" type="line"/>

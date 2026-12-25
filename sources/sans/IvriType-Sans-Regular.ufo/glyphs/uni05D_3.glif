@@ -2,10 +2,10 @@
 <glyph name="uni05D3" format="2">
   <advance width="616"/>
   <unicode hex="05D3"/>
-  <anchor x="308" y="0" name="bottom"/>
+  <anchor x="348" y="0" name="bottom"/>
   <anchor x="308" y="600" name="top"/>
-  <anchor x="308" y="300" name="dagesh"/>
   <anchor x="175" y="600" name="holam"/>
+  <anchor x="238" y="254" name="dagesh"/>
   <anchor x="489" y="600" name="shindot"/>
   <anchor x="127" y="600" name="sindot"/>
   <outline>
