@@ -83,7 +83,7 @@
   "uni05B9": {"w":0,"paths":[{"pts":[[0,105,0]],"closed":false}],"pen":0.8,"anchor":"_holam"},
   "uni05BA": {"w":0,"paths":[{"pts":[[0,99,0]],"closed":false}],"pen":0.8,"anchor":"_holam"},
   "uni05BB": {"w":0,"paths":[{"pts":[[-62,-94,0]],"closed":false},{"pts":[[0,-170,0]],"closed":false},{"pts":[[62,-241,0]],"closed":false}],"pen":0.8,"anchor":"_bottom"},
-  "uni05BC": {"w":0,"paths":[{"pts":[[-77,-2,0]],"closed":false}],"pen":0.8,"anchor":"_dagesh"},
+  "uni05BC":{"w":0,"paths":[{"pts":[[0,0,0]],"closed":false}],"pen":0.8,"anchor":"_dagesh"},
   "uni05BD": {"w":0,"paths":[{"pts":[[0,-74,0],[0,-214,0]],"closed":false,"pen":0.72}],"pen":0.8,"anchor":"_bottom"},
   "uni05BF": {"w":0,"paths":[{"pts":[[-72,84,0],[72,84,0]],"closed":false,"pen":0.72}],"pen":0.8,"anchor":"_top"},
   "uni05C1": {"w":0,"paths":[{"pts":[[0,98,0]],"closed":false}],"pen":0.8,"anchor":"_shindot"},
