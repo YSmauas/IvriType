@@ -7,9 +7,11 @@
 import argparse
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import ufoLib2
 from shapely.affinity import translate
+from shapely.geometry import Point, box
 from shapely.geometry.polygon import orient
 from ufoLib2.objects import Anchor
 
@@ -41,10 +43,131 @@ def draw_contours(glyph, geom):
             pen.closePath()
 
 
+GAP = 34          # רווח בין טעם לניקוד שלצדו
+KERN_GAP = 62     # הרווח הקטן ביותר שנשאר בזוג מקורבן
+KERN_MAX = 150
+KERN_PAIRS = ("לב", "ני", "נד", "נז", "רב", "זב", "דב")
+# מקום הדגש הרצוי באות, כשבר מהרוחב ומגובה 600
+DAGESH = {"א": (.5, .5), "ב": (.48, .47), "ג": (.12, .45), "ד": (.35, .42), "ה": (.45, .4),
+          "ז": (.05, .42), "ח": (.5, .45), "ט": (.5, .5), "י": (-.3, .62), "כ": (.45, .47),
+          "ך": (.35, .48), "ל": (.48, .55), "מ": (.52, .42), "ם": (.5, .5), "נ": (.2, .45),
+          "ס": (.5, .5), "ע": (.5, .55), "פ": (.45, .35), "ף": (.45, .35), "צ": (.5, .62),
+          "ק": (.55, .52), "ר": (.38, .42), "ש": (.36, .55), "ת": (.5, .45)}
+OUTSIDE = "וןי"   # הדגש משמאל לאות
+DOT = 27          # רדיוס נקודת הדגש
+
+
+def letter_of(name):
+    stem = name.split(".")[0]
+    if not stem.startswith("uni05"):
+        return None
+    cp = int(stem[3:], 16)
+    return chr(cp) if 0x05D0 <= cp <= 0x05EA else None
+
+
+def band(geom, lo, hi):
+    part = geom.intersection(box(-3000, lo, 3000, hi))
+    return None if part.is_empty else part.bounds
+
+
+def dagesh_point(geom, ch):
+    minx, _, maxx, _ = geom.bounds
+    w = maxx - minx
+    if ch and ch in OUTSIDE:
+        row = band(geom, 280, 320) or geom.bounds
+        return round(row[0] - 52), 310
+    fx, fy = DAGESH.get(ch, (.5, .5))
+    target = (minx + fx * w, fy * 600)
+    grid = [(x, y) for x in range(int(minx), int(maxx), 8) for y in range(150, 470, 8)]
+    for clear in (DOT + 26, DOT + 18, DOT + 10, DOT + 4):
+        free = [p for p in grid if geom.distance(Point(p)) >= clear]
+        if free:
+            return min(free, key=lambda p: (p[0] - target[0]) ** 2 + (p[1] - target[1]) ** 2)
+    return round(target[0]), round(target[1])
+
+
+def letter_anchors(geom, ch):
+    minx, miny, maxx, maxy = geom.bounds
+    cx = (minx + maxx) / 2
+    top = max(sk.TOP, maxy)
+    bx, by = cx, min(0, miny)
+    if ch and ch in "דרך":  # הניקוד תחת הרגל
+        row = band(geom, 80, 260)
+        bx = (cx + (row[0] + row[2]) / 2) / 2 if row else cx
+    if ch == "ל":
+        row = band(geom, 0, 140)
+        bx = (row[0] + row[2]) / 2 if row else cx
+    if ch == "ך":
+        by = 320           # הניקוד בתוך האות
+    if ch == "ק":
+        by, bx = 0, cx + 0.1 * (maxx - minx)
+    holam = (minx + 0.22 * (maxx - minx), top)
+    if ch == "ל":
+        neck = band(geom, 660, 800)
+        if neck:
+            holam = (neck[0] - 50, sk.TOP + 10)
+    points = {
+        "bottom": (bx, by), "top": (cx, top), "holam": holam,
+        "dagesh": dagesh_point(geom, ch),
+        "shindot": (maxx - 0.12 * (maxx - minx), top),
+        "sindot": (minx + 0.12 * (maxx - minx), top),
+    }
+    return [Anchor(x=round(x), y=round(y), name=n) for n, (x, y) in points.items()]
+
+
+def mark_anchors(name, kind, geom):
+    """ניקוד וטעמים. טעם נצמד לצד הניקוד (side) ולא מתחתיו."""
+    minx, miny, maxx, maxy = geom.bounds
+    cp = int(name.split(".")[0][3:], 16)
+    out = [Anchor(x=0, y=0, name=kind)]
+    accent = 0x0591 <= cp <= 0x05AF or cp == 0x05BD
+    if kind == "_bottom":
+        if accent:
+            out.append(Anchor(x=round(maxx), y=0, name="_side"))
+        if not accent or cp == 0x05BD:
+            out.append(Anchor(x=round(minx - GAP), y=0, name="side"))
+    elif cp in (0x05B9, 0x05BA):
+        out.append(Anchor(x=round(maxx + GAP), y=0, name="sidetop"))
+    elif kind == "_top":
+        out.append(Anchor(x=round(minx), y=0, name="_sidetop"))
+        out.append(Anchor(x=0, y=round(maxy + 30), name="top"))
+    return out
+
+
+def kern_value(first, second):
+    """קרנינג לזוג (first ימני, second שמאלי) לפי המרחק בפועל בין הצורות."""
+    a, b = first.geom, second.geom
+    gaps = []
+    for y in range(-60, 700, 15):
+        r, l = band(a, y, y + 15), band(b, y - 35, y + 50)
+        if r and l:
+            gaps.append(second.width + r[0] - l[2])
+    if not gaps:
+        return 0
+    return -max(0, min(KERN_MAX, round(min(gaps) - KERN_GAP)))
+
+
+def variants(font, ch):
+    base = cs.glyph_name(ord(ch))
+    return [n for n in [base, *(f"{base}.wide{i}" for i in cs.STRETCH_LEVELS)] if n in font]
+
+
+def apply_kerning(font, shapes):
+    font.kerning.clear()
+    for pair in KERN_PAIRS:
+        for a in variants(font, pair[0]):
+            for b in variants(font, pair[1]):
+                if a in shapes and b in shapes:
+                    value = kern_value(shapes[a], shapes[b])
+                    if value:
+                        font.kerning[(a, b)] = value
+
+
 def fill(font, family, overwrite):
     style = STYLE_OF[family]
     sb = sk.STYLES[style]["sb"]
     count = 0
+    shapes = {}
     names = [cs.glyph_name(cp) for cp in cs.codepoints()] + cs.unencoded_glyphs()
     for name in names:
         glyph = font[name]
@@ -60,30 +183,18 @@ def fill(font, family, overwrite):
         glyph.clearContours()
         glyph.clearAnchors()
         minx, miny, maxx, maxy = geom.bounds
-        anchors = []
         if is_mark:
             glyph.width = 0
-            anchors.append(Anchor(x=0, y=0, name=skel["anchor"]))
-            if skel["anchor"] == "_bottom":
-                anchors.append(Anchor(x=0, y=round(miny - 30), name="bottom"))
-            elif skel["anchor"] == "_top":
-                anchors.append(Anchor(x=0, y=round(maxy + 30), name="top"))
+            anchors = mark_anchors(name, skel["anchor"], geom)
         else:
             geom = translate(geom, xoff=sb - minx)
-            minx, _, maxx, _ = geom.bounds
-            glyph.width = round(maxx + sb)
-            cx, wd = round((minx + maxx) / 2), maxx - minx
-            anchors += [
-                Anchor(x=cx, y=round(min(0, miny)), name="bottom"),
-                Anchor(x=cx, y=round(max(sk.TOP, maxy)), name="top"),
-                Anchor(x=cx, y=300, name="dagesh"),
-                Anchor(x=round(minx + 0.22 * wd), y=round(max(sk.TOP, maxy)), name="holam"),
-                Anchor(x=round(maxx - 0.12 * wd), y=round(max(sk.TOP, maxy)), name="shindot"),
-                Anchor(x=round(minx + 0.12 * wd), y=round(max(sk.TOP, maxy)), name="sindot"),
-            ]
+            glyph.width = round(geom.bounds[2] + sb)
+            anchors = letter_anchors(geom, letter_of(name))
+            shapes[name] = SimpleNamespace(geom=geom, width=glyph.width)
         draw_contours(glyph, geom)
         glyph.anchors = anchors
         count += 1
+    apply_kerning(font, shapes)
     notdef = font[".notdef"]
     if overwrite or not notdef.contours:
         notdef.clearContours()
