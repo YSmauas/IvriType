@@ -3,8 +3,13 @@
     python scripts/release_notes.py v0.1.0-alpha
 """
 
+import os
 import subprocess
 import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REPO = os.environ.get("GITHUB_REPOSITORY", "YSmauas/IvriType")
 
 
 def git(*args):
@@ -19,31 +24,42 @@ def main():
     changes = git("log", "--reverse", "--format=- %s", span)
     stage = "גרסת אלפא: לבדיקה בלבד, עדיין לא לשימוש בפרסום" if "alpha" in tag else (
         "גרסת בטא: להגהה ולניסוי" if "beta" in tag else "גרסה יציבה")
-    print(f"""# IvriType {tag}
+    extra = ROOT / "docs" / "releases" / f"{tag}.md"
+    highlights = extra.read_text(encoding="utf-8") if extra.exists() else ""
+    previous = earlier[-1] if earlier else None
+    compare = f"**כל השינויים:** https://github.com/{REPO}/compare/{previous}...{tag}" if previous else ""
+    print(f"""<div dir="rtl">
 
-**{stage}.**
+> **{stage}.**
 
-גופן עברי פתוח בשלושה סגנונות, עם ניקוד, טעמים ואותיות מתוחות (אהלתר״ם וד, ך).
+![דוגמאות](https://github.com/{REPO}/releases/download/{tag}/specimen.png)
 
-## הקבצים
-- `IvriType-Serif-Regular.ttf`: סריף קלאסי
-- `IvriType-Sans-Regular.ttf`: ללא תגים (סנס)
-- `IvriType-Rashi-Regular.ttf`: כתב רש״י
-- `IvriType-{tag}.zip`: שלושת הגופנים יחד
+{highlights}
+## הורדה
+
+| קובץ | סגנון |
+|---|---|
+| `IvriType-Serif-Regular.ttf` | סריף קולמוסי |
+| `IvriType-Sans-Regular.ttf` | ללא תגים |
+| `IvriType-Rashi-Regular.ttf` | כתב רש״י |
+| `IvriType-{tag}.zip` | שלושתם והרישיון |
 
 ## התקנה
-מורידים קובץ TTF, לוחצים עליו לחיצה כפולה ובוחרים "התקן".
+מורידים קובץ TTF, לוחצים עליו לחיצה כפולה ובוחרים "התקן". בהחלפת גרסה קודמת מסירים אותה תחילה.
 
 ## תכונות
-- מתיחת אותיות: `jalt` (שלוש דרגות)
+- מתיחת אותיות אהלתר״ם וד ך: `jalt` בדרגות 1 עד 3
 - שווא נע: `ss06`
 
-## ידוע וחסר
-הריווח בין זוגות אותיות (קרנינג) טרם כוונן, ומיקום הניקוד והטעמים טרם נבדק על כל הצירופים.
+<details><summary>רשימת הקומיטים</summary>
 
-## שינויים בגרסה זו
 {changes}
-""")
+
+</details>
+
+{compare}
+
+</div>""")
 
 
 if __name__ == "__main__":

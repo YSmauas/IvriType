@@ -26,4 +26,4 @@ jobs:
           zip -j "build/IvriType-$TAG.zip" build/*.ttf LICENSE
           python scripts/release_notes.py "$TAG" > notes.md
           pre=""; case "$TAG" in *alpha*|*beta*) pre="--prerelease";; esac
-          gh release create "$TAG" build/*.ttf "build/IvriType-$TAG.zip" --title "IvriType $TAG" --notes-file notes.md $pre
+          gh release create "$TAG" build/*.ttf "build/IvriType-$TAG.zip" docs/images/specimen.png --title "IvriType $TAG" --notes-file notes.md $pre
