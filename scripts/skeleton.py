@@ -2,13 +2,12 @@
 
 שלד = קווי אמצע. הסגנון קובע איך "מושכים" קו לאורכם:
   sans   קו אחיד עגול
-  serif  אותיות מקווי מתאר (data/serif_outlines.py); שאר התווים בקולמוס ישר
+  serif  אותיות שנגזרו מתמונת הייחוס (data/serif_outlines.json); שאר התווים בקולמוס ישר
   rashi  קולמוס משופע וחד (ניגודיות חזקה וקצוות באלכסון)
 """
 
 import json
 import math
-import sys
 from pathlib import Path
 
 from shapely.affinity import rotate, translate
@@ -18,10 +17,9 @@ from shapely.ops import unary_union
 ROOT = Path(__file__).resolve().parent.parent
 SKEL = ROOT / "data" / "skeletons"
 TOP = 600
-sys.path.insert(0, str(ROOT))
-from data import serif_outlines  # noqa: E402
+SERIF = json.loads((ROOT / "data" / "serif_outlines.json").read_text(encoding="utf-8"))
 MARK_SCALE = {"sans": 0.62, "serif": 0.95, "rashi": 0.85}
-EXTRA = {1: 55, 2: 110, 3: 185}
+EXTRA = {1: 55, 2: 110, 3: 185}  # תוספת הרוחב בכל דרגת מתיחה
 
 # kind: round | nib.  nib = (אורך, עובי, זווית במעלות) של ישר־קולמוס
 STYLES = {
@@ -137,52 +135,51 @@ def pick(style, key, cache={}):
     return None, False
 
 
-def flatten(d, n=14):
-    """מפרק מחרוזת נתיב (M, L, C, Z) לרשימת נקודות."""
-    tok = d.split()
-    pts, i = [], 0
-    while i < len(tok):
-        cmd = tok[i]
-        i += 1
-        if cmd == "Z":
-            continue
-        count = 3 if cmd == "C" else 1
-        p = [(float(tok[i + 2 * k]), float(tok[i + 2 * k + 1])) for k in range(count)]
-        i += 2 * count
-        if cmd == "C":
-            a, (b, c, e) = pts[-1], p
-            for j in range(1, n + 1):
-                t = j / n
-                pts.append(tuple((1 - t) ** 3 * a[k] + 3 * t * (1 - t) ** 2 * b[k]
-                                 + 3 * t * t * (1 - t) * c[k] + t ** 3 * e[k] for k in (0, 1)))
-        else:
-            pts.append(p[0])
-    return pts
+def section(geom, x):
+    """חתך אנכי ב־x: רשימת מקטעי (תחתון, עליון)."""
+    cut = geom.intersection(box(x - 0.5, -1000, x + 0.5, 2000))
+    return sorted((p.bounds[1], p.bounds[3]) for p in getattr(cut, "geoms", [cut]) if p.area > 0)
 
 
-def render_outline(key, level=0):
-    paths, stretch = serif_outlines.GLYPHS[key]
-    extra = EXTRA.get(level, 0)
-    shapes = []
-    for d in paths:
-        pts = flatten(d)
-        if extra and stretch:
-            side, thr = stretch
-            if side == "left":
-                pts = [(x - extra if x <= thr else x, y) for x, y in pts]
-            else:
-                pts = [(x + extra if x > thr else x, y) for x, y in pts]
-        shapes.append(Polygon(pts).buffer(0))
-    return unary_union(shapes).simplify(0.6)
+def cut_point(geom):
+    """המקום הנוח ביותר למתוח בו: חתך נמוך ושטוח (בדרך כלל אמצע הגג)."""
+    minx, _, maxx, _ = geom.bounds
+    w = maxx - minx
+
+    def score(x):
+        here, a, b = section(geom, x), section(geom, x - 10), section(geom, x + 10)
+        if not here or len(a) != len(b) or len(a) != len(here):
+            return float("inf")
+        slope = sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(a, b))
+        return sum(t - u for u, t in here) + 4 * slope + 0.1 * abs(x - (minx + w / 2))
+
+    return min((minx + w * i / 100 for i in range(22, 79, 2)), key=score)
+
+
+def stretch(geom, extra):
+    """מותח לרוחב בלי לעבות רגליים: חותך, מזיז את החלק השמאלי וממלא את החתך."""
+    x = cut_point(geom)
+    left = translate(geom.intersection(box(-2000, -1000, x, 2000)), xoff=-extra)
+    right = geom.intersection(box(x, -1000, 3000, 2000))
+    bars = [box(x - extra - 1, lo, x + 1, hi) for lo, hi in section(geom, x)]
+    return unary_union([left, right, *bars])
+
+
+def render_serif(key):
+    return unary_union([Polygon(rings[0], rings[1:]).buffer(0) for rings in SERIF[key]])
 
 
 def render(style, key, level=0):
     """מחזיר (גאומטריה, שלד, האם_סימן). x של אותיות ממוקם כך שהקצה השמאלי ב־0."""
-    if style == "serif" and key in serif_outlines.GLYPHS:
-        return render_outline(key, level), {}, False
+    if style == "serif" and key in SERIF:
+        geom = render_serif(key)
+        return (stretch(geom, EXTRA[level]) if level else geom), {}, False
     skel, fallback = pick(style, key)
     if skel is None:
         return None, None, False
+    if "anchor" in skel:  # ניקוד וטעמים זהים בשלוש המשפחות: צורות הסנס
+        style, fallback = "sans", False
+        skel = pick(style, key)[0]
     cfg = STYLES[style]
     is_mark = "anchor" in skel
     pen = skel.get("pen", 1.0)
@@ -190,18 +187,9 @@ def render(style, key, level=0):
         pen = MARK_SCALE[style] * pen / 0.8
     hb = half_height(style)
     s = (TOP - 2 * hb) / TOP
-    extra = EXTRA.get(level, 0)
-    st = skel.get("stretch")
     parts = []
     for path in skel["paths"]:
-        pts = []
-        for x, y, r in path["pts"]:
-            if extra and st:
-                if st["dir"] == "left" and x <= st["thr"]:
-                    x -= extra
-                elif st["dir"] == "right" and x > st["thr"]:
-                    x += extra
-            pts.append((x, y if is_mark else hb + y * s, r))
+        pts = [(x, y if is_mark else hb + y * s, r) for x, y, r in path["pts"]]
         closed = path.get("closed", False)
         if closed and pts[0][:2] == pts[-1][:2]:
             pts = pts[:-1]
@@ -215,4 +203,6 @@ def render(style, key, level=0):
         cap = skel.get("cap", "soft" if (fallback and cfg["kind"] == "nib") else "round")
         parts.append(stroke_geom(coords, style, MARK_SCALE[style] * path["pen"] / 0.8 if is_mark and "pen" in path else pen, cap))
     geom = unary_union(parts).simplify(0.7)
+    if level:
+        geom = stretch(geom, EXTRA[level])
     return geom, skel, is_mark
