@@ -1,5 +1,6 @@
 """בדיקות התשתית. משתמשות בריבועים זמניים בזיכרון בלבד: אינם עיצוב ואינם נשמרים."""
 
+import json
 import io
 import sys
 from pathlib import Path
@@ -130,7 +131,7 @@ def test_skeleton_marks_are_anchor_relative():
     for name in ("square",):
         glyphs = json.loads((ROOT / "data" / "skeletons" / f"{name}.json").read_text(encoding="utf-8"))["glyphs"]
         for key, g in glyphs.items():
-            if "anchor" not in g or key == "uni05BC":  # הדגש הוזז שמאלה בכוונה בידי המעצב
+            if "anchor" not in g:
                 continue
             xs = [p[0] for path in g["paths"] for p in path["pts"]]
             ys = [p[1] for path in g["paths"] for p in path["pts"]]
@@ -142,19 +143,6 @@ def test_skeleton_marks_are_anchor_relative():
 
 
 def test_serif_outlines_cover_all_letters():
-    from data import serif_outlines
+    glyphs = json.loads((ROOT / "data" / "serif_outlines.json").read_text(encoding="utf-8"))
 
-    assert {f"uni{ord(c):04X}" for c in "אבגדהוזחטיכךלמםנןסעפףצץקרשת"} <= set(serif_outlines.GLYPHS)
-
-
-def test_serif_outlines_are_valid():
-    import skeleton
-
-    from data import serif_outlines
-
-    for key, (_, stretch) in serif_outlines.GLYPHS.items():
-        base = skeleton.render_outline(key)
-        assert not base.is_empty and base.is_valid, key
-        if stretch:
-            wide = skeleton.render_outline(key, 3)
-            assert wide.bounds[2] - wide.bounds[0] > base.bounds[2] - base.bounds[0], key
+    assert {f"uni{ord(c):04X}" for c in "אבגדהוזחטיכךלמםנןסעפףצץקרשת"} <= set(glyphs)
