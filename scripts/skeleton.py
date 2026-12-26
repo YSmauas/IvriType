@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 
+from shapely import transform
 from shapely.affinity import rotate, translate
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
@@ -165,6 +166,42 @@ def stretch(geom, extra):
     return unary_union([left, right, *bars])
 
 
+# קו האלכסון של א׳: x = a - b*y, וחצי עוביו
+ALEF_DIAGONAL = {"serif": (560, 0.93, 105), "sans": (478, 0.766, 55)}
+ALEF_REACH = 220
+
+
+def stretch_alef(geom, extra, style):
+    """מאריך את האלכסון של א׳ כשהוא נשאר ישר ונטוי.
+
+    הקצה העליון של האלכסון זז שמאלה והתחתון נשאר; הזרוע הימנית והרגל השמאלית
+    הולכות איתו. ההזזה רציפה, ולכן שום חלק אינו ניתק.
+    """
+    top, slope, half = ALEF_DIAGONAL[style]
+
+    def move(xy):
+        out = xy.copy()
+        for row in out:
+            x, y = row
+            band = -extra * min(1.0, max(0.0, y / TOP))
+            off = x - (top - slope * min(TOP, max(0.0, y)))
+            if off > half:
+                row[0] = x + band * max(0.0, 1 - (off - half) / ALEF_REACH)
+            elif off < -half:
+                row[0] = x + band + (-extra - band) * min(1.0, (-off - half) / ALEF_REACH)
+            else:
+                row[0] = x + band
+        return out
+
+    return transform(geom.segmentize(8), move).simplify(0.6)
+
+
+def widen(geom, extra, style, key):
+    if key == "uni05D0" and style in ALEF_DIAGONAL:
+        return stretch_alef(geom, extra, style)
+    return stretch(geom, extra)
+
+
 def render_serif(key):
     return unary_union([Polygon(rings[0], rings[1:]).buffer(0) for rings in SERIF[key]])
 
@@ -173,7 +210,7 @@ def render(style, key, level=0):
     """מחזיר (גאומטריה, שלד, האם_סימן). x של אותיות ממוקם כך שהקצה השמאלי ב־0."""
     if style == "serif" and key in SERIF:
         geom = render_serif(key)
-        return (stretch(geom, EXTRA[level]) if level else geom), {}, False
+        return (widen(geom, EXTRA[level], style, key) if level else geom), {}, False
     skel, fallback = pick(style, key)
     if skel is None:
         return None, None, False
@@ -204,5 +241,5 @@ def render(style, key, level=0):
         parts.append(stroke_geom(coords, style, MARK_SCALE[style] * path["pen"] / 0.8 if is_mark and "pen" in path else pen, cap))
     geom = unary_union(parts).simplify(0.7)
     if level:
-        geom = stretch(geom, EXTRA[level])
+        geom = widen(geom, EXTRA[level], style, key)
     return geom, skel, is_mark

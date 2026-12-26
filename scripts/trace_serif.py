@@ -8,11 +8,13 @@
 """
 
 import json
+import math
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
+from shapely.affinity import affine_transform
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 from skimage import filters, measure
@@ -61,67 +63,129 @@ def trace():
     return out
 
 
-def lengthen(geom, drop, below=300):
-    """מאריך את הרגל כלפי מטה (לסופיות ולק׳)."""
-    def move(ring):
-        return [(x - (below - y) * 0.06 if y < below else x,
-                 y - drop * (below - y) / below if y < below else y) for x, y in ring.coords]
-    parts = getattr(geom, "geoms", [geom])
-    return unary_union([Polygon(move(p.exterior), [move(i) for i in p.interiors]).buffer(0)
-                        for p in parts])
+SLANT = 0.2   # נטיית הכתב בתמונה; מבטלים אותה כדי שהאותיות יעמדו זקופות
 
 
-def compose(g):
-    g["ק"] = lengthen(g["ק"], 130, below=60)
-    g["ן"] = lengthen(g["ו"], 230)
-    g["ך"] = lengthen(g["ר"], 230)
-    x0, _, x1, _ = g["ח"].bounds
-    w = x1 - x0
-    bar = Polygon([(x0 + 8, 0), (x1 - w * 0.2, 0), (x1 - w * 0.14, 110), (x0 + 40, 122)])
-    g["ם"] = unary_union([g["ח"], bar])
-    g["ף"] = descend(g["פ"], 215)
-    g["ץ"] = descend(g["צ"], 215)
-    return g
+def upright(geom):
+    return affine_transform(geom, [1, -SLANT, 0, 1, 0, 0])
 
 
-def bezier(p0, p1, p2, p3, n=24):
+def bezier(p0, p1, p2, p3, n=20):
     return [tuple((1 - t) ** 3 * p0[i] + 3 * t * (1 - t) ** 2 * p1[i]
                   + 3 * t * t * (1 - t) * p2[i] + t ** 3 * p3[i] for i in (0, 1))
             for t in (k / n for k in range(n + 1))]
 
 
+def outline(start, *segments):
+    """מתאר סגור מקטעי בזייה: כל קטע הוא (בקרה1, בקרה2, סוף)."""
+    points, here = [start], start
+    for c1, c2, end in segments:
+        points += bezier(here, c1, c2, end)[1:]
+        here = end
+    return Polygon(points).buffer(0)
+
+
+def descender(left, right, top, bottom=-255):
+    """רגל של סופית: ישרה, נעשית צרה מעט, ומסתיימת בחיתוך קולמוס אלכסוני."""
+    w = right - left
+    return outline(
+        (left, top), ((left + w / 3, top), (right - w / 3, top), (right, top)),
+        ((right, top - 170), (right - w * .12, bottom + 180), (right - w * .14, bottom + 62)),
+        ((right - w * .3, bottom + 34), (right - w * .52, bottom + 10), (right - w * .72, bottom)),
+        ((right - w * .9, bottom + 22), (left + w * .1, bottom + 50), (left + w * .08, bottom + 76)),
+        ((left + w * .06, bottom + 220), (left, top - 160), (left, top)),
+    )
+
+
 def right_span(shape, y):
-    cut = shape.intersection(box(-300, y - 1, 1500, y + 1))
+    cut = shape.intersection(box(-400, y - 1, 1500, y + 1))
     part = max(getattr(cut, "geoms", [cut]), key=lambda p: p.bounds[2])
     return part.bounds[0], part.bounds[2]
 
 
-def descend(source, cut, tip_y=-255):
-    """סופית: ראש האות המקורית, ומקצה הקו הימני רגל שממשיכה את כיוונו.
-
-    הרגל מתחילה בדיוק ברוחב החתך ובאותו שיפוע, כדי שלא יישאר סימן לחיבור.
-    """
-    head = source.intersection(box(-300, cut, 1500, 1200))
+def head_with_leg(source, cut=345):
+    """ראש האות (מעל cut) ומתחתיו רגל חדשה ברוחב הקו שבמקום החיבור."""
+    head = source.intersection(box(-400, cut, 1500, 1200))
     head = max(getattr(head, "geoms", [head]), key=lambda p: p.area)
-    left, right = right_span(source, cut + 1)
-    up_left, up_right = right_span(source, cut + 61)
-    dl = max(-1.2, min(1.2, (left - up_left) / 60))     # שינוי x לכל יחידת ירידה
-    dr = max(-1.2, min(1.2, (right - up_right) / 60))
-    width = right - left
-    tip = (right - width * 0.62 + dr * 30, tip_y)
-    edge_right = bezier((right, cut + 1), (right + dr * 110, cut - 110),
-                        (tip[0] + width * 0.55, tip_y + 190), tip)
-    edge_left = bezier(tip, (tip[0] - width * 0.02, tip_y + 210),
-                       (left + dl * 90, cut - 90), (left, cut + 1))
-    leg = Polygon(edge_right + edge_left[1:]).buffer(0)
-    return unary_union([head, leg]).buffer(3).buffer(-3)
+    left, right = right_span(source, cut + 2)
+    return unary_union([head, descender(left, right, cut + 1)]).buffer(4).buffer(-4)
+
+
+def compose(g):
+    g = {k: upright(v) for k, v in g.items()}
+    g["ן"] = head_with_leg(g["ו"])
+    g["ך"] = head_with_leg(g["ר"])
+
+    # ק: הגג מהתמונה, ורגל שמאלית חדשה עם תג קטן בראשה
+    parts = sorted(getattr(g["ק"], "geoms", [g["ק"]]), key=lambda p: p.area, reverse=True)
+    roof, old = parts[0], parts[1]
+    x0 = old.bounds[0]
+    cap = outline((x0 + 4, 300), ((x0 + 30, 322), (x0 + 58, 345), (x0 + 74, 368)),
+                  ((x0 + 84, 342), (x0 + 96, 340), (x0 + 106, 330)),
+                  ((x0 + 106, 310), (x0 + 104, 300), (x0 + 102, 282)),
+                  ((x0 + 70, 282), (x0 + 30, 282), (x0 + 10, 282)))
+    g["ק"] = unary_union([roof, cap, descender(x0 + 10, x0 + 102, 290)]).buffer(3).buffer(-3)
+
+    # ף: כמו ך, ובתוכה הלשון המתעגלת מקצה הגג השמאלי
+    minx, _, _, maxy = g["ך"].bounds
+    x = minx + 40
+    tongue = outline(
+        (x - 8, 540), ((x - 34, 450), (x - 36, 330), (x + 40, 292)),
+        ((x + 110, 270), (x + 180, 290), (x + 204, 338)),
+        ((x + 196, 366), (x + 188, 372), (x + 176, 392)),
+        ((x + 130, 366), (x + 74, 362), (x + 58, 408)),
+        ((x + 46, 448), (x + 54, 500), (x + 66, 540)),
+    )
+    g["ף"] = unary_union([g["ך"], tongue]).buffer(3).buffer(-3)
+
+    # ץ: ראש שמאלי ואלכסון היורד אל רגל ישרה, ויו״ד מימין
+    main = outline(
+        (20, 640), ((40, 612), (80, 606), (112, 590)), ((140, 574), (150, 544), (142, 510)),
+        ((180, 450), (260, 400), (300, 345)), ((330, 300), (335, 240), (335, 150)),
+        ((335, 20), (325, -100), (322, -195)), ((300, -225), (275, -245), (262, -255)),
+        ((245, -235), (232, -215), (230, -185)), ((232, -60), (240, 60), (232, 170)),
+        ((222, 290), (120, 390), (66, 478)), ((40, 488), (10, 494), (-6, 506)),
+        ((-14, 540), (8, 590), (20, 640)),
+    )
+    yod = outline(
+        (440, 645), ((452, 612), (480, 600), (496, 575)), ((506, 540), (478, 480), (432, 432)),
+        ((390, 390), (340, 350), (290, 320)), ((272, 340), (262, 356), (252, 374)),
+        ((300, 396), (350, 432), (372, 470)), ((352, 478), (340, 486), (336, 504)),
+        ((362, 560), (400, 610), (440, 645)),
+    )
+    g["ץ"] = unary_union([main, yod]).buffer(3).buffer(-3)
+
+    x0, _, x1, _ = g["ח"].bounds
+    w = x1 - x0
+    bar = Polygon([(x0 + 8, 0), (x1 - w * 0.2, 0), (x1 - w * 0.14, 110), (x0 + 40, 122)])
+    g["ם"] = unary_union([g["ח"], bar])
+    return g
+
+
+def smooth(ring, rounds=2):
+    """מעגל שברירים קטנים מהגזירה, ומשאיר פינות חדות."""
+    pts = list(ring.coords)[:-1]
+    for _ in range(rounds):
+        out = []
+        for i, p in enumerate(pts):
+            a, b = pts[i - 1], pts[(i + 1) % len(pts)]
+            u, v = (p[0] - a[0], p[1] - a[1]), (b[0] - p[0], b[1] - p[1])
+            turn = abs(math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]))
+            if turn > 0.75:
+                out.append(p)
+            else:
+                out += [(p[0] - u[0] * .25, p[1] - u[1] * .25), (p[0] + v[0] * .25, p[1] + v[1] * .25)]
+        pts = out
+    return pts
 
 
 def main():
     letters = compose(trace())
     data = {}
     for letter, geom in letters.items():
-        geom = geom.buffer(2).buffer(-2).simplify(1.2)
+        geom = geom.buffer(2).buffer(-2)
+        geom = unary_union([Polygon(smooth(p.exterior), [smooth(i) for i in p.interiors]).buffer(0)
+                            for p in getattr(geom, "geoms", [geom])]).simplify(0.8)
         parts = [p for p in getattr(geom, "geoms", [geom]) if p.area > 1500]
         data[f"uni{ord(letter):04X}"] = [
             [[[round(x), round(y)] for x, y in ring.coords] for ring in [p.exterior, *p.interiors]]
