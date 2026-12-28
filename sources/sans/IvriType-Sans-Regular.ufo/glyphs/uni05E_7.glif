@@ -12,27 +12,27 @@
     <contour>
       <point x="178" y="-171" type="line"/>
       <point x="174" y="-184" type="line"/>
-      <point x="166" y="-194" type="line"/>
-      <point x="156" y="-202" type="line"/>
+      <point x="171" y="-189" type="line"/>
+      <point x="162" y="-198" type="line"/>
       <point x="150" y="-204" type="line"/>
       <point x="137" y="-206" type="line"/>
       <point x="124" y="-204" type="line"/>
       <point x="112" y="-198" type="line"/>
       <point x="103" y="-189" type="line"/>
-      <point x="99" y="-183" type="line"/>
+      <point x="97" y="-177" type="line"/>
       <point x="95" y="-171" type="line"/>
-      <point x="100" y="339" type="line"/>
-      <point x="102" y="352" type="line"/>
-      <point x="108" y="364" type="line"/>
-      <point x="118" y="373" type="line"/>
-      <point x="123" y="376" type="line"/>
-      <point x="136" y="380" type="line"/>
-      <point x="149" y="380" type="line"/>
-      <point x="161" y="376" type="line"/>
-      <point x="167" y="372" type="line"/>
-      <point x="172" y="368" type="line"/>
-      <point x="180" y="357" type="line"/>
-      <point x="184" y="345" type="line"/>
+      <point x="96" y="335" type="line"/>
+      <point x="97" y="342" type="line"/>
+      <point x="101" y="354" type="line"/>
+      <point x="108" y="365" type="line"/>
+      <point x="119" y="373" type="line"/>
+      <point x="132" y="377" type="line"/>
+      <point x="145" y="377" type="line"/>
+      <point x="151" y="375" type="line"/>
+      <point x="163" y="369" type="line"/>
+      <point x="168" y="365" type="line"/>
+      <point x="175" y="354" type="line"/>
+      <point x="179" y="342" type="line"/>
     </contour>
     <contour>
       <point x="426" y="595" type="line"/>

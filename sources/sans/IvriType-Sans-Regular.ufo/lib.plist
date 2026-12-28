@@ -444,5 +444,13 @@
       <key>uni25CC</key>
       <string>base</string>
     </dict>
+    <key>public.unicodeVariationSequences</key>
+    <dict>
+      <key>FE00</key>
+      <dict>
+        <key>05B0</key>
+        <string>uni05B0.na</string>
+      </dict>
+    </dict>
   </dict>
 </plist>
