@@ -26,7 +26,7 @@ EXTRA = {1: 55, 2: 110, 3: 185}  # תוספת הרוחב בכל דרגת מתי�
 STYLES = {
     "sans": dict(kind="round", pen=84, sb=70, files=["square"]),
     "serif": dict(kind="nib", nib=(66, 92, 0), sb=60, files=["square"]),
-    "rashi": dict(kind="nib", nib=(120, 36, 64), sb=50, files=["rashi", "square"],
+    "rashi": dict(kind="nib", nib=(106, 34, 64), sb=58, files=["rashi", "square"],
                   soft_nib=(84, 44, 80)),   # לגליפים שאין להם צורת רש״י (ספרות, פיסוק, סימנים)
 }
 
@@ -167,30 +167,36 @@ def stretch(geom, extra):
 
 
 # קו האלכסון של א׳: x = a - b*y, וחצי עוביו
-ALEF_DIAGONAL = {"serif": (560, 0.93, 105), "sans": (478, 0.766, 55)}
-ALEF_REACH = 220
+# אחריו: גובה החיבור של הזרוע הימנית ושל הרגל השמאלית לאלכסון
+ALEF_DIAGONAL = {"serif": (560, 0.93, 115, 370, 330, 200, 495), "sans": (478, 0.766, 55, 272, 403, 45, 555)}
 
 
 def stretch_alef(geom, extra, style):
     """מאריך את האלכסון של א׳ כשהוא נשאר ישר ונטוי.
 
-    הקצה העליון של האלכסון זז שמאלה והתחתון נשאר; הזרוע הימנית והרגל השמאלית
-    הולכות איתו. ההזזה רציפה, ולכן שום חלק אינו ניתק.
+    הקצה העליון של האלכסון זז שמאלה והתחתון נשאר. הזרוע הימנית והרגל השמאלית
+    זזות כל אחת כגוש אחד, יחד עם נקודת החיבור שלה, ולכן אינן מתעבות.
     """
-    top, slope, half = ALEF_DIAGONAL[style]
+    top, slope, half, arm_y, leg_y, foot_y, head_y = ALEF_DIAGONAL[style]
+
+    def shear(y):
+        return -extra * min(1.0, max(0.0, (y - foot_y) / (head_y - foot_y)))
 
     def move(xy):
         out = xy.copy()
         for row in out:
             x, y = row
-            band = -extra * min(1.0, max(0.0, y / TOP))
             off = x - (top - slope * min(TOP, max(0.0, y)))
-            if off > half:
-                row[0] = x + band * max(0.0, 1 - (off - half) / ALEF_REACH)
-            elif off < -half:
-                row[0] = x + band + (-extra - band) * min(1.0, (-off - half) / ALEF_REACH)
-            else:
-                row[0] = x + band
+            shift = shear(y)
+            limb = None
+            if off > half and y > arm_y - 90:
+                limb = shear(arm_y)
+            elif off < -half and y < 430:
+                limb = shear(leg_y)
+            if limb is not None:
+                w = min(1.0, (abs(off) - half) / 30)
+                shift += (limb - shift) * w
+            row[0] = x + shift
         return out
 
     return transform(geom.segmentize(8), move).simplify(0.6)
