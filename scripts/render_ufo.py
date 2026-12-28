@@ -44,9 +44,9 @@ def draw_contours(glyph, geom):
 
 
 GAP = 34          # רווח בין טעם לניקוד שלצדו
-KERN_GAP = 62     # הרווח הקטן ביותר שנשאר בזוג מקורבן
-KERN_MAX = 150
-KERN_PAIRS = ("לב", "ני", "נד", "נז", "רב", "זב", "דב")
+KERN_GAP = 75     # הרווח הקטן ביותר שנשאר בזוג מקורבן
+KERN_MAX = 120
+KERN_PAIRS = ("לב", "ני", "נד", "נז", "נל", "רב", "זב", "דב", "ךב", "ףב", "ץב")
 # מקום הדגש הרצוי באות, כשבר מהרוחב ומגובה 600
 DAGESH = {"א": (.5, .5), "ב": (.48, .47), "ג": (.12, .45), "ד": (.35, .42), "ה": (.45, .4),
           "ז": (.05, .42), "ח": (.5, .45), "ט": (.5, .5), "י": (-.3, .62), "כ": (.45, .47),
@@ -163,6 +163,22 @@ def apply_kerning(font, shapes):
                         font.kerning[(a, b)] = value
 
 
+SERIF_SIDE = 52   # מרווח צד בסריף לצלע ישרה; צלע שקועה מקבלת פחות
+
+
+def side_bearings(geom, family, default):
+    """מרווחי צד (שמאל, ימין). בסריף המרווח אופטי: חלל בתוך צורת האות מקרב את השכנה."""
+    if family != "serif":
+        return default, default
+    minx, _, maxx, _ = geom.bounds
+    depths = ([], [])
+    for y in range(20, 600, 40):
+        row = band(geom, y, y + 40)
+        depths[0].append(min(200, row[0] - minx) if row else 200)
+        depths[1].append(min(200, maxx - row[2]) if row else 200)
+    return tuple(round(max(26, SERIF_SIDE - 0.3 * sum(d) / len(d))) for d in depths)
+
+
 def fill(font, family, overwrite):
     style = STYLE_OF[family]
     sb = sk.STYLES[style]["sb"]
@@ -187,14 +203,17 @@ def fill(font, family, overwrite):
             glyph.width = 0
             anchors = mark_anchors(name, skel["anchor"], geom)
         else:
-            geom = translate(geom, xoff=sb - minx)
-            glyph.width = round(geom.bounds[2] + sb)
+            left, right = side_bearings(geom, family, sb) if letter_of(name) else (sb, sb)
+            geom = translate(geom, xoff=left - minx)
+            glyph.width = round(geom.bounds[2] + right)
             anchors = letter_anchors(geom, letter_of(name))
             shapes[name] = SimpleNamespace(geom=geom, width=glyph.width)
         draw_contours(glyph, geom)
         glyph.anchors = anchors
         count += 1
     apply_kerning(font, shapes)
+    # שווא נע שנשמר בטקסט עצמו: שווא ואחריו U+FE00
+    font.lib["public.unicodeVariationSequences"] = {"FE00": {"05B0": cs.SHVA_NA}}
     notdef = font[".notdef"]
     if overwrite or not notdef.contours:
         notdef.clearContours()
