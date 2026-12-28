@@ -19,7 +19,7 @@ LETTERS = "אבגדהוזחטיכךלמםנןסעפףצץקרשת"
 STRETCHY = "אהלתרםדך"  # הרשימה שבחלונית היישור של TypesetOK
 VOWELS = "\u05b0\u05b1\u05b2\u05b3\u05b4\u05b5\u05b6\u05b7\u05b8\u05bb\u05c7"
 LOW_ACCENTS = "\u0591\u0596\u059a\u059b\u05a2\u05a3\u05a4\u05a5\u05a6\u05a7\u05aa\u05ad\u05bd"
-PAIRS = ("לב", "ני", "נד", "נז", "רב", "זב", "דב")
+PAIRS = ("לב", "ני", "נד", "נז", "נל", "רב", "זב", "דב", "ךב", "ףב", "ץב")
 
 
 class Font:
@@ -80,7 +80,8 @@ def test_stretched_letter_does_not_fall_apart(family, ch, level):
     assert wide.is_valid
     assert topology(wide) == topology(base)
     grown = (wide.bounds[2] - wide.bounds[0]) - (base.bounds[2] - base.bounds[0])
-    assert grown == pytest.approx(sk.EXTRA[level], abs=3)
+    slack = 22 if ch == "א" else 3   # בא׳ הקצה השמאלי עובר מן הרגל אל ראש האלכסון
+    assert grown == pytest.approx(sk.EXTRA[level], abs=slack)
 
 
 @pytest.mark.parametrize("ch", STRETCHY)
@@ -162,3 +163,18 @@ def test_marks_are_identical_in_all_families():
 @pytest.mark.parametrize("family", FAMILIES)
 def test_embedding_is_allowed(fonts, family):
     assert fonts[family].tt["OS/2"].fsType == 0
+
+
+@pytest.mark.parametrize("family", FAMILIES)
+def test_shva_na_travels_with_the_text(fonts, family):
+    """שווא ואחריו U+FE00 מוצג כשווא נע, בלי שום הגדרה בתוכנה."""
+    plain = [g[0] for g in fonts[family].shape("ב\u05b0")]
+    marked = [g[0] for g in fonts[family].shape("ב\u05b0\ufe00\u05bc")]
+    assert "uni05B0" in plain and "uni05B0.na" not in plain
+    assert "uni05B0.na" in marked
+
+
+@pytest.mark.parametrize("ch", "בגדהוזחטכמנסעפרשת")
+def test_rashi_letters_share_a_height(ch):
+    _, bottom, _, top = sk.render("rashi", name(ch))[0].bounds
+    assert 590 <= top <= 630 and -30 <= bottom <= 20
