@@ -178,3 +178,20 @@ def test_shva_na_travels_with_the_text(fonts, family):
 def test_rashi_letters_share_a_height(ch):
     _, bottom, _, top = sk.render("rashi", name(ch))[0].bounds
     assert 590 <= top <= 630 and -30 <= bottom <= 20
+
+
+@pytest.mark.parametrize("vowel", ["\u05b0", "\u05b3", "\u05b8"])
+@pytest.mark.parametrize("family", FAMILIES)
+def test_vowel_inside_final_kaf_does_not_touch(fonts, family, vowel):
+    f = fonts[family]
+    boxes = f.boxes("ך" + vowel)
+    mark = boxes[name(vowel)]
+    letter = sk.render(family, name("ך"))[0]
+    shifted = sk.translate(letter, xoff=boxes[name("ך")].bounds[0] - letter.bounds[0])
+    assert shifted.distance(mark) > 5
+
+
+@pytest.mark.parametrize("cp", [0x05C8, 0x05C9, ord("?"), ord("1"), 0x2026])
+@pytest.mark.parametrize("family", FAMILIES)
+def test_extended_coverage(fonts, family, cp):
+    assert cp in fonts[family].tt.getBestCmap()
