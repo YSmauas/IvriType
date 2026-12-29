@@ -5,6 +5,7 @@
 """
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -21,6 +22,7 @@ import skeleton as sk  # noqa: E402
 from data import charset as cs  # noqa: E402
 
 FAMILIES = ("serif", "sans", "rashi")
+DEFAULTS = json.loads((ROOT / "data/default_glyphs.json").read_text(encoding="utf-8"))
 STYLE_OF = {"serif": "serif", "sans": "sans", "rashi": "rashi"}
 
 
@@ -46,6 +48,10 @@ def draw_contours(glyph, geom):
 GAP = 34          # רווח בין טעם לניקוד שלצדו
 KERN_GAP = 75     # הרווח הקטן ביותר שנשאר בזוג מקורבן
 KERN_MAX = 120
+KHAF_CLEAR = 142  # מרחק עוגן הניקוד מרגל הך׳: חצי רוחב הסימן הרחב ביותר ועוד אוויר
+TIGHT_GAP = 45    # זוגות שנראים מרווחים גם אחרי הקרנינג הרגיל
+TIGHT_PAIRS = {"sans": ("כל", "נע", "נס"),
+               "rashi": ("עפ", "גד", "למ", "עי", "עז", "עצ", "עט", "עד")}
 KERN_PAIRS = ("לב", "ני", "נד", "נז", "נל", "רב", "זב", "דב", "ךב", "ףב", "ץב")
 # מקום הדגש הרצוי באות, כשבר מהרוחב ומגובה 600
 DAGESH = {"א": (.5, .5), "ב": (.48, .47), "ג": (.12, .45), "ד": (.35, .42), "ה": (.45, .4),
@@ -55,6 +61,7 @@ DAGESH = {"א": (.5, .5), "ב": (.48, .47), "ג": (.12, .45), "ד": (.35, .42), 
           "ק": (.55, .52), "ר": (.38, .42), "ש": (.36, .55), "ת": (.5, .45)}
 OUTSIDE = "וןי"   # הדגש משמאל לאות
 DOT = 27          # רדיוס נקודת הדגש
+ALIASES = {"uni05C8": "uni05B0.na", "uni05C9": "uni05BC"}  # הצורה של סימן קיים
 
 
 def letter_of(name):
@@ -98,7 +105,11 @@ def letter_anchors(geom, ch):
         row = band(geom, 0, 140)
         bx = (row[0] + row[2]) / 2 if row else cx
     if ch == "ך":
-        by = 320           # הניקוד בתוך האות
+        # הניקוד בתוך האות, משמאל לרגל במרווח שאינו נוגע בה
+        leg = band(geom, 220, 370)
+        bx, by = (leg[0] if leg else maxx) - KHAF_CLEAR, 320
+    if ch == "ף":
+        bx = cx - 0.1 * (maxx - minx)
     if ch == "ק":
         by, bx = 0, cx + 0.1 * (maxx - minx)
     holam = (minx + 0.22 * (maxx - minx), top)
@@ -134,7 +145,7 @@ def mark_anchors(name, kind, geom):
     return out
 
 
-def kern_value(first, second):
+def kern_value(first, second, gap=KERN_GAP):
     """קרנינג לזוג (first ימני, second שמאלי) לפי המרחק בפועל בין הצורות."""
     a, b = first.geom, second.geom
     gaps = []
@@ -144,7 +155,7 @@ def kern_value(first, second):
             gaps.append(second.width + r[0] - l[2])
     if not gaps:
         return 0
-    return -max(0, min(KERN_MAX, round(min(gaps) - KERN_GAP)))
+    return -max(0, min(KERN_MAX, round(min(gaps) - gap)))
 
 
 def variants(font, ch):
@@ -152,13 +163,14 @@ def variants(font, ch):
     return [n for n in [base, *(f"{base}.wide{i}" for i in cs.STRETCH_LEVELS)] if n in font]
 
 
-def apply_kerning(font, shapes):
+def apply_kerning(font, shapes, family):
     font.kerning.clear()
-    for pair in KERN_PAIRS:
+    tight = TIGHT_PAIRS.get(family, ())
+    for pair in KERN_PAIRS + tight:
         for a in variants(font, pair[0]):
             for b in variants(font, pair[1]):
                 if a in shapes and b in shapes:
-                    value = kern_value(shapes[a], shapes[b])
+                    value = kern_value(shapes[a], shapes[b], TIGHT_GAP if pair in tight else KERN_GAP)
                     if value:
                         font.kerning[(a, b)] = value
 
@@ -179,6 +191,16 @@ def side_bearings(geom, family, default):
     return tuple(round(max(26, SERIF_SIDE - 0.3 * sum(d) / len(d))) for d in depths)
 
 
+def fill_default(glyph, data):
+    """תו ברירת מחדל: מועתק עם העקומות המקוריות, בלי עיבוד."""
+    glyph.clearContours()
+    glyph.clearAnchors()
+    glyph.width = data["width"]
+    pen = glyph.getPen()
+    for op, points in data["path"]:
+        getattr(pen, op)(*[tuple(p) for p in points])
+
+
 def fill(font, family, overwrite):
     style = STYLE_OF[family]
     sb = sk.STYLES[style]["sb"]
@@ -189,11 +211,16 @@ def fill(font, family, overwrite):
         glyph = font[name]
         if (glyph.contours or glyph.components) and not overwrite:
             continue
+        default = DEFAULTS["sans" if family == "sans" else "serif"].get(name)
+        if default:
+            fill_default(glyph, default)
+            count += 1
+            continue
         level = 0
         key = key_of(name)
         if ".wide" in name:
             key, level = name.split(".wide")[0], int(name[-1])
-        geom, skel, is_mark = sk.render(style, key, level)
+        geom, skel, is_mark = sk.render(style, ALIASES.get(key, key), level)
         if geom is None or geom.is_empty:
             continue
         glyph.clearContours()
@@ -211,7 +238,7 @@ def fill(font, family, overwrite):
         draw_contours(glyph, geom)
         glyph.anchors = anchors
         count += 1
-    apply_kerning(font, shapes)
+    apply_kerning(font, shapes, family)
     # שווא נע שנשמר בטקסט עצמו: שווא ואחריו U+FE00
     font.lib["public.unicodeVariationSequences"] = {"FE00": {"05B0": cs.SHVA_NA}}
     notdef = font[".notdef"]

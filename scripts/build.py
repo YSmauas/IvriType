@@ -64,7 +64,7 @@ def side_by_side(names):
     low = {0x0591, 0x0596, 0x059A, 0x059B, 0x05A2, 0x05A3, 0x05A4, 0x05A5, 0x05A6, 0x05A7,
            0x05AA, 0x05AD, 0x05BD}
     accents = [n for n in accents if n in names and int(n[3:], 16) in low]
-    vowels = [f"uni{cp:04X}" for cp in (*range(0x05B0, 0x05B9), 0x05BB, 0x05C7)]
+    vowels = [f"uni{cp:04X}" for cp in (*range(0x05B0, 0x05B9), 0x05BB, 0x05C7, 0x05C8)]
     vowels = [n for n in [*vowels, cs.SHVA_NA] if n in names]
     if not accents or not vowels:
         return []
