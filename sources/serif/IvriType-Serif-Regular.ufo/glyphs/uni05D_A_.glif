@@ -2,7 +2,7 @@
 <glyph name="uni05DA" format="2">
   <advance width="503"/>
   <unicode hex="05DA"/>
-  <anchor x="325" y="320" name="bottom"/>
+  <anchor x="158" y="320" name="bottom"/>
   <anchor x="244" y="600" name="top"/>
   <anchor x="122" y="600" name="holam"/>
   <anchor x="178" y="286" name="dagesh"/>

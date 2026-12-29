@@ -47,6 +47,17 @@
       <key>uni05D1</key>
       <integer>-120</integer>
     </dict>
+    <key>uni05DB</key>
+    <dict>
+      <key>uni05DC</key>
+      <integer>-100</integer>
+      <key>uni05DC.wide1</key>
+      <integer>-100</integer>
+      <key>uni05DC.wide2</key>
+      <integer>-100</integer>
+      <key>uni05DC.wide3</key>
+      <integer>-100</integer>
+    </dict>
     <key>uni05DC</key>
     <dict>
       <key>uni05D1</key>
@@ -88,6 +99,10 @@
       <key>uni05DC.wide2</key>
       <integer>-120</integer>
       <key>uni05DC.wide3</key>
+      <integer>-120</integer>
+      <key>uni05E1</key>
+      <integer>-120</integer>
+      <key>uni05E2</key>
       <integer>-120</integer>
     </dict>
     <key>uni05E3</key>

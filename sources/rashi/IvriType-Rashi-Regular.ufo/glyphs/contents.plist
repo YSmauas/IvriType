@@ -10,18 +10,32 @@
     <string>uni0021.glif</string>
     <key>uni0022</key>
     <string>uni0022.glif</string>
+    <key>uni0023</key>
+    <string>uni0023.glif</string>
+    <key>uni0024</key>
+    <string>uni0024.glif</string>
+    <key>uni0025</key>
+    <string>uni0025.glif</string>
+    <key>uni0026</key>
+    <string>uni0026.glif</string>
     <key>uni0027</key>
     <string>uni0027.glif</string>
     <key>uni0028</key>
     <string>uni0028.glif</string>
     <key>uni0029</key>
     <string>uni0029.glif</string>
+    <key>uni002A</key>
+    <string>uni002A_.glif</string>
+    <key>uni002B</key>
+    <string>uni002B_.glif</string>
     <key>uni002C</key>
     <string>uni002C_.glif</string>
     <key>uni002D</key>
     <string>uni002D_.glif</string>
     <key>uni002E</key>
     <string>uni002E_.glif</string>
+    <key>uni002F</key>
+    <string>uni002F_.glif</string>
     <key>uni0030</key>
     <string>uni0030.glif</string>
     <key>uni0031</key>
@@ -46,14 +60,48 @@
     <string>uni003A_.glif</string>
     <key>uni003B</key>
     <string>uni003B_.glif</string>
+    <key>uni003C</key>
+    <string>uni003C_.glif</string>
+    <key>uni003D</key>
+    <string>uni003D_.glif</string>
+    <key>uni003E</key>
+    <string>uni003E_.glif</string>
     <key>uni003F</key>
     <string>uni003F_.glif</string>
+    <key>uni0040</key>
+    <string>uni0040.glif</string>
     <key>uni005B</key>
     <string>uni005B_.glif</string>
+    <key>uni005C</key>
+    <string>uni005C_.glif</string>
     <key>uni005D</key>
     <string>uni005D_.glif</string>
+    <key>uni005E</key>
+    <string>uni005E_.glif</string>
+    <key>uni005F</key>
+    <string>uni005F_.glif</string>
+    <key>uni0060</key>
+    <string>uni0060.glif</string>
+    <key>uni007B</key>
+    <string>uni007B_.glif</string>
+    <key>uni007C</key>
+    <string>uni007C_.glif</string>
+    <key>uni007D</key>
+    <string>uni007D_.glif</string>
+    <key>uni007E</key>
+    <string>uni007E_.glif</string>
     <key>uni00A0</key>
     <string>uni00A_0.glif</string>
+    <key>uni00AB</key>
+    <string>uni00A_B_.glif</string>
+    <key>uni00B0</key>
+    <string>uni00B_0.glif</string>
+    <key>uni00B7</key>
+    <string>uni00B_7.glif</string>
+    <key>uni00BB</key>
+    <string>uni00B_B_.glif</string>
+    <key>uni00D7</key>
+    <string>uni00D_7.glif</string>
     <key>uni0591</key>
     <string>uni0591.glif</string>
     <key>uni0592</key>
@@ -166,6 +214,10 @@
     <string>uni05C_6.glif</string>
     <key>uni05C7</key>
     <string>uni05C_7.glif</string>
+    <key>uni05C8</key>
+    <string>uni05C_8.glif</string>
+    <key>uni05C9</key>
+    <string>uni05C_9.glif</string>
     <key>uni05D0</key>
     <string>uni05D_0.glif</string>
     <key>uni05D0.wide1</key>
@@ -288,10 +340,22 @@
     <string>uni2018.glif</string>
     <key>uni2019</key>
     <string>uni2019.glif</string>
+    <key>uni201A</key>
+    <string>uni201A_.glif</string>
     <key>uni201C</key>
     <string>uni201C_.glif</string>
     <key>uni201D</key>
     <string>uni201D_.glif</string>
+    <key>uni201E</key>
+    <string>uni201E_.glif</string>
+    <key>uni2022</key>
+    <string>uni2022.glif</string>
+    <key>uni2026</key>
+    <string>uni2026.glif</string>
+    <key>uni20AA</key>
+    <string>uni20A_A_.glif</string>
+    <key>uni20AC</key>
+    <string>uni20A_C_.glif</string>
     <key>uni25CC</key>
     <string>uni25C_C_.glif</string>
   </dict>

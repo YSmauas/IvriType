@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05DA.wide2" format="2">
   <advance width="616"/>
-  <anchor x="405" y="320" name="bottom"/>
+  <anchor x="316" y="320" name="bottom"/>
   <anchor x="308" y="600" name="top"/>
   <anchor x="175" y="600" name="holam"/>
   <anchor x="238" y="286" name="dagesh"/>

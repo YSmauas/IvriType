@@ -150,6 +150,38 @@
       <string>uni05DA.wide1</string>
       <string>uni05DA.wide2</string>
       <string>uni05DA.wide3</string>
+      <string>uni0023</string>
+      <string>uni0024</string>
+      <string>uni0025</string>
+      <string>uni0026</string>
+      <string>uni002A</string>
+      <string>uni002B</string>
+      <string>uni002F</string>
+      <string>uni003C</string>
+      <string>uni003D</string>
+      <string>uni003E</string>
+      <string>uni0040</string>
+      <string>uni005C</string>
+      <string>uni005E</string>
+      <string>uni005F</string>
+      <string>uni0060</string>
+      <string>uni007B</string>
+      <string>uni007C</string>
+      <string>uni007D</string>
+      <string>uni007E</string>
+      <string>uni00AB</string>
+      <string>uni00B0</string>
+      <string>uni00B7</string>
+      <string>uni00BB</string>
+      <string>uni00D7</string>
+      <string>uni201A</string>
+      <string>uni201E</string>
+      <string>uni2022</string>
+      <string>uni2026</string>
+      <string>uni20AA</string>
+      <string>uni20AC</string>
+      <string>uni05C8</string>
+      <string>uni05C9</string>
     </array>
     <key>public.openTypeCategories</key>
     <dict>
@@ -159,17 +191,31 @@
       <string>base</string>
       <key>uni0022</key>
       <string>base</string>
+      <key>uni0023</key>
+      <string>base</string>
+      <key>uni0024</key>
+      <string>base</string>
+      <key>uni0025</key>
+      <string>base</string>
+      <key>uni0026</key>
+      <string>base</string>
       <key>uni0027</key>
       <string>base</string>
       <key>uni0028</key>
       <string>base</string>
       <key>uni0029</key>
       <string>base</string>
+      <key>uni002A</key>
+      <string>base</string>
+      <key>uni002B</key>
+      <string>base</string>
       <key>uni002C</key>
       <string>base</string>
       <key>uni002D</key>
       <string>base</string>
       <key>uni002E</key>
+      <string>base</string>
+      <key>uni002F</key>
       <string>base</string>
       <key>uni0030</key>
       <string>base</string>
@@ -195,13 +241,47 @@
       <string>base</string>
       <key>uni003B</key>
       <string>base</string>
+      <key>uni003C</key>
+      <string>base</string>
+      <key>uni003D</key>
+      <string>base</string>
+      <key>uni003E</key>
+      <string>base</string>
       <key>uni003F</key>
+      <string>base</string>
+      <key>uni0040</key>
       <string>base</string>
       <key>uni005B</key>
       <string>base</string>
+      <key>uni005C</key>
+      <string>base</string>
       <key>uni005D</key>
       <string>base</string>
+      <key>uni005E</key>
+      <string>base</string>
+      <key>uni005F</key>
+      <string>base</string>
+      <key>uni0060</key>
+      <string>base</string>
+      <key>uni007B</key>
+      <string>base</string>
+      <key>uni007C</key>
+      <string>base</string>
+      <key>uni007D</key>
+      <string>base</string>
+      <key>uni007E</key>
+      <string>base</string>
       <key>uni00A0</key>
+      <string>base</string>
+      <key>uni00AB</key>
+      <string>base</string>
+      <key>uni00B0</key>
+      <string>base</string>
+      <key>uni00B7</key>
+      <string>base</string>
+      <key>uni00BB</key>
+      <string>base</string>
+      <key>uni00D7</key>
       <string>base</string>
       <key>uni0591</key>
       <string>mark</string>
@@ -314,6 +394,10 @@
       <key>uni05C6</key>
       <string>base</string>
       <key>uni05C7</key>
+      <string>mark</string>
+      <key>uni05C8</key>
+      <string>mark</string>
+      <key>uni05C9</key>
       <string>mark</string>
       <key>uni05D0</key>
       <string>base</string>
@@ -437,9 +521,21 @@
       <string>base</string>
       <key>uni2019</key>
       <string>base</string>
+      <key>uni201A</key>
+      <string>base</string>
       <key>uni201C</key>
       <string>base</string>
       <key>uni201D</key>
+      <string>base</string>
+      <key>uni201E</key>
+      <string>base</string>
+      <key>uni2022</key>
+      <string>base</string>
+      <key>uni2026</key>
+      <string>base</string>
+      <key>uni20AA</key>
+      <string>base</string>
+      <key>uni20AC</key>
       <string>base</string>
       <key>uni25CC</key>
       <string>base</string>
