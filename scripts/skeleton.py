@@ -26,7 +26,7 @@ EXTRA = {1: 55, 2: 110, 3: 185}  # תוספת הרוחב בכל דרגת מתי�
 STYLES = {
     "sans": dict(kind="round", pen=84, sb=70, files=["square"]),
     "serif": dict(kind="nib", nib=(66, 92, 0), sb=60, files=["square"]),
-    "rashi": dict(kind="nib", nib=(106, 34, 64), sb=58, files=["rashi", "square"],
+    "rashi": dict(kind="nib", nib=(110, 47, 64), sb=58, files=["rashi", "square"],
                   soft_nib=(84, 44, 80)),   # לגליפים שאין להם צורת רש״י (ספרות, פיסוק, סימנים)
 }
 
@@ -246,6 +246,11 @@ def render(style, key, level=0):
         cap = skel.get("cap", "soft" if (fallback and cfg["kind"] == "nib") else "round")
         parts.append(stroke_geom(coords, style, MARK_SCALE[style] * path["pen"] / 0.8 if is_mark and "pen" in path else pen, cap))
     geom = unary_union(parts).simplify(0.7)
-    if level:
+    if level and style == "rashi" and key == "uni05D0":
+        # מותחים את הגוף בלבד; הראש המסתלסל נשאר שלם וזז עם חיבורו
+        body, head = parts[0], unary_union(parts[1:])
+        shift = -EXTRA[level] if head.bounds[0] < cut_point(body) else 0
+        geom = unary_union([stretch(body, EXTRA[level]), translate(head, xoff=shift)]).simplify(0.7)
+    elif level:
         geom = widen(geom, EXTRA[level], style, key)
     return geom, skel, is_mark
