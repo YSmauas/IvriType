@@ -182,6 +182,58 @@
       <string>uni20AC</string>
       <string>uni05C8</string>
       <string>uni05C9</string>
+      <string>uni0041</string>
+      <string>uni0042</string>
+      <string>uni0043</string>
+      <string>uni0044</string>
+      <string>uni0045</string>
+      <string>uni0046</string>
+      <string>uni0047</string>
+      <string>uni0048</string>
+      <string>uni0049</string>
+      <string>uni004A</string>
+      <string>uni004B</string>
+      <string>uni004C</string>
+      <string>uni004D</string>
+      <string>uni004E</string>
+      <string>uni004F</string>
+      <string>uni0050</string>
+      <string>uni0051</string>
+      <string>uni0052</string>
+      <string>uni0053</string>
+      <string>uni0054</string>
+      <string>uni0055</string>
+      <string>uni0056</string>
+      <string>uni0057</string>
+      <string>uni0058</string>
+      <string>uni0059</string>
+      <string>uni005A</string>
+      <string>uni0061</string>
+      <string>uni0062</string>
+      <string>uni0063</string>
+      <string>uni0064</string>
+      <string>uni0065</string>
+      <string>uni0066</string>
+      <string>uni0067</string>
+      <string>uni0068</string>
+      <string>uni0069</string>
+      <string>uni006A</string>
+      <string>uni006B</string>
+      <string>uni006C</string>
+      <string>uni006D</string>
+      <string>uni006E</string>
+      <string>uni006F</string>
+      <string>uni0070</string>
+      <string>uni0071</string>
+      <string>uni0072</string>
+      <string>uni0073</string>
+      <string>uni0074</string>
+      <string>uni0075</string>
+      <string>uni0076</string>
+      <string>uni0077</string>
+      <string>uni0078</string>
+      <string>uni0079</string>
+      <string>uni007A</string>
     </array>
     <key>public.openTypeCategories</key>
     <dict>
@@ -251,6 +303,58 @@
       <string>base</string>
       <key>uni0040</key>
       <string>base</string>
+      <key>uni0041</key>
+      <string>base</string>
+      <key>uni0042</key>
+      <string>base</string>
+      <key>uni0043</key>
+      <string>base</string>
+      <key>uni0044</key>
+      <string>base</string>
+      <key>uni0045</key>
+      <string>base</string>
+      <key>uni0046</key>
+      <string>base</string>
+      <key>uni0047</key>
+      <string>base</string>
+      <key>uni0048</key>
+      <string>base</string>
+      <key>uni0049</key>
+      <string>base</string>
+      <key>uni004A</key>
+      <string>base</string>
+      <key>uni004B</key>
+      <string>base</string>
+      <key>uni004C</key>
+      <string>base</string>
+      <key>uni004D</key>
+      <string>base</string>
+      <key>uni004E</key>
+      <string>base</string>
+      <key>uni004F</key>
+      <string>base</string>
+      <key>uni0050</key>
+      <string>base</string>
+      <key>uni0051</key>
+      <string>base</string>
+      <key>uni0052</key>
+      <string>base</string>
+      <key>uni0053</key>
+      <string>base</string>
+      <key>uni0054</key>
+      <string>base</string>
+      <key>uni0055</key>
+      <string>base</string>
+      <key>uni0056</key>
+      <string>base</string>
+      <key>uni0057</key>
+      <string>base</string>
+      <key>uni0058</key>
+      <string>base</string>
+      <key>uni0059</key>
+      <string>base</string>
+      <key>uni005A</key>
+      <string>base</string>
       <key>uni005B</key>
       <string>base</string>
       <key>uni005C</key>
@@ -262,6 +366,58 @@
       <key>uni005F</key>
       <string>base</string>
       <key>uni0060</key>
+      <string>base</string>
+      <key>uni0061</key>
+      <string>base</string>
+      <key>uni0062</key>
+      <string>base</string>
+      <key>uni0063</key>
+      <string>base</string>
+      <key>uni0064</key>
+      <string>base</string>
+      <key>uni0065</key>
+      <string>base</string>
+      <key>uni0066</key>
+      <string>base</string>
+      <key>uni0067</key>
+      <string>base</string>
+      <key>uni0068</key>
+      <string>base</string>
+      <key>uni0069</key>
+      <string>base</string>
+      <key>uni006A</key>
+      <string>base</string>
+      <key>uni006B</key>
+      <string>base</string>
+      <key>uni006C</key>
+      <string>base</string>
+      <key>uni006D</key>
+      <string>base</string>
+      <key>uni006E</key>
+      <string>base</string>
+      <key>uni006F</key>
+      <string>base</string>
+      <key>uni0070</key>
+      <string>base</string>
+      <key>uni0071</key>
+      <string>base</string>
+      <key>uni0072</key>
+      <string>base</string>
+      <key>uni0073</key>
+      <string>base</string>
+      <key>uni0074</key>
+      <string>base</string>
+      <key>uni0075</key>
+      <string>base</string>
+      <key>uni0076</key>
+      <string>base</string>
+      <key>uni0077</key>
+      <string>base</string>
+      <key>uni0078</key>
+      <string>base</string>
+      <key>uni0079</key>
+      <string>base</string>
+      <key>uni007A</key>
       <string>base</string>
       <key>uni007B</key>
       <string>base</string>

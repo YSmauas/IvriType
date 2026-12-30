@@ -1,29 +1,29 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni05F4" format="2">
-  <advance width="356"/>
+  <advance width="320"/>
   <unicode hex="05F4"/>
-  <anchor x="178" y="0" name="bottom"/>
-  <anchor x="178" y="639" name="top"/>
-  <anchor x="112" y="639" name="holam"/>
-  <anchor x="180" y="302" name="dagesh"/>
-  <anchor x="268" y="639" name="shindot"/>
-  <anchor x="88" y="639" name="sindot"/>
+  <anchor x="160" y="0" name="bottom"/>
+  <anchor x="160" y="639" name="top"/>
+  <anchor x="94" y="639" name="holam"/>
+  <anchor x="162" y="302" name="dagesh"/>
+  <anchor x="250" y="639" name="shindot"/>
+  <anchor x="70" y="639" name="sindot"/>
   <outline>
     <contour>
-      <point x="60" y="484" type="line"/>
-      <point x="118" y="639" type="line"/>
-      <point x="184" y="639" type="line"/>
-      <point x="184" y="547" type="line"/>
-      <point x="126" y="392" type="line"/>
-      <point x="60" y="392" type="line"/>
+      <point x="42" y="484" type="line"/>
+      <point x="100" y="639" type="line"/>
+      <point x="166" y="639" type="line"/>
+      <point x="166" y="547" type="line"/>
+      <point x="108" y="392" type="line"/>
+      <point x="42" y="392" type="line"/>
     </contour>
     <contour>
-      <point x="178" y="493" type="line"/>
-      <point x="230" y="630" type="line"/>
-      <point x="296" y="630" type="line"/>
-      <point x="296" y="538" type="line"/>
-      <point x="244" y="401" type="line"/>
-      <point x="178" y="401" type="line"/>
+      <point x="160" y="493" type="line"/>
+      <point x="212" y="630" type="line"/>
+      <point x="278" y="630" type="line"/>
+      <point x="278" y="538" type="line"/>
+      <point x="226" y="401" type="line"/>
+      <point x="160" y="401" type="line"/>
     </contour>
   </outline>
 </glyph>

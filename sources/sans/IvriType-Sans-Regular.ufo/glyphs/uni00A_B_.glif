@@ -1,25 +1,85 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni00AB" format="2">
-  <advance width="504"/>
+  <advance width="484"/>
   <unicode hex="00AB"/>
+  <anchor x="242" y="0" name="bottom"/>
+  <anchor x="242" y="600" name="top"/>
+  <anchor x="130" y="600" name="holam"/>
+  <anchor x="314" y="430" name="dagesh"/>
+  <anchor x="394" y="600" name="shindot"/>
+  <anchor x="90" y="600" name="sindot"/>
   <outline>
     <contour>
-      <point x="426" y="426" type="line"/>
-      <point x="426" y="349" type="line"/>
-      <point x="305" y="241" type="line"/>
-      <point x="426" y="133" type="line"/>
-      <point x="426" y="57" type="line"/>
-      <point x="238" y="225" type="line"/>
-      <point x="238" y="258" type="line"/>
+      <point x="257" y="166" type="line"/>
+      <point x="265" y="157" type="line"/>
+      <point x="271" y="146" type="line"/>
+      <point x="272" y="133" type="line"/>
+      <point x="271" y="127" type="line"/>
+      <point x="267" y="115" type="line"/>
+      <point x="259" y="106" type="line"/>
+      <point x="254" y="102" type="line"/>
+      <point x="242" y="97" type="line"/>
+      <point x="230" y="95" type="line"/>
+      <point x="218" y="98" type="line"/>
+      <point x="207" y="104" type="line"/>
+      <point x="57" y="226" type="line"/>
+      <point x="48" y="235" type="line"/>
+      <point x="45" y="241" type="line"/>
+      <point x="42" y="253" type="line"/>
+      <point x="42" y="260" type="line"/>
+      <point x="45" y="272" type="line"/>
+      <point x="52" y="283" type="line"/>
+      <point x="57" y="288" type="line"/>
+      <point x="207" y="409" type="line"/>
+      <point x="218" y="415" type="line"/>
+      <point x="230" y="418" type="line"/>
+      <point x="236" y="418" type="line"/>
+      <point x="248" y="415" type="line"/>
+      <point x="254" y="412" type="line"/>
+      <point x="263" y="403" type="line"/>
+      <point x="269" y="392" type="line"/>
+      <point x="271" y="386" type="line"/>
+      <point x="272" y="374" type="line"/>
+      <point x="268" y="362" type="line"/>
+      <point x="262" y="351" type="line"/>
+      <point x="257" y="347" type="line"/>
+      <point x="145" y="257" type="line"/>
     </contour>
     <contour>
-      <point x="252" y="426" type="line"/>
-      <point x="252" y="349" type="line"/>
-      <point x="131" y="241" type="line"/>
-      <point x="252" y="133" type="line"/>
-      <point x="252" y="57" type="line"/>
-      <point x="63" y="225" type="line"/>
-      <point x="63" y="258" type="line"/>
+      <point x="427" y="166" type="line"/>
+      <point x="435" y="157" type="line"/>
+      <point x="438" y="152" type="line"/>
+      <point x="442" y="140" type="line"/>
+      <point x="441" y="127" type="line"/>
+      <point x="437" y="115" type="line"/>
+      <point x="429" y="106" type="line"/>
+      <point x="424" y="102" type="line"/>
+      <point x="412" y="97" type="line"/>
+      <point x="400" y="95" type="line"/>
+      <point x="388" y="98" type="line"/>
+      <point x="377" y="104" type="line"/>
+      <point x="227" y="226" type="line"/>
+      <point x="222" y="230" type="line"/>
+      <point x="215" y="241" type="line"/>
+      <point x="212" y="253" type="line"/>
+      <point x="212" y="260" type="line"/>
+      <point x="215" y="272" type="line"/>
+      <point x="222" y="283" type="line"/>
+      <point x="227" y="288" type="line"/>
+      <point x="377" y="409" type="line"/>
+      <point x="388" y="415" type="line"/>
+      <point x="400" y="418" type="line"/>
+      <point x="406" y="418" type="line"/>
+      <point x="418" y="415" type="line"/>
+      <point x="429" y="408" type="line"/>
+      <point x="437" y="398" type="line"/>
+      <point x="441" y="386" type="line"/>
+      <point x="442" y="380" type="line"/>
+      <point x="441" y="368" type="line"/>
+      <point x="438" y="362" type="line"/>
+      <point x="432" y="351" type="line"/>
+      <point x="427" y="347" type="line"/>
+      <point x="315" y="257" type="line"/>
     </contour>
   </outline>
 </glyph>

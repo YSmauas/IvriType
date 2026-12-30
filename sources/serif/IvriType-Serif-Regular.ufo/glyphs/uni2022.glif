@@ -1,21 +1,38 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni2022" format="2">
-  <advance width="485"/>
+  <advance width="232"/>
   <unicode hex="2022"/>
+  <anchor x="116" y="0" name="bottom"/>
+  <anchor x="116" y="600" name="top"/>
+  <anchor x="75" y="600" name="holam"/>
+  <anchor x="114" y="366" name="dagesh"/>
+  <anchor x="172" y="600" name="shindot"/>
+  <anchor x="60" y="600" name="sindot"/>
   <outline>
     <contour>
-      <point x="123" y="306" type="qcurve" smooth="yes"/>
-      <point x="123" y="356"/>
-      <point x="193" y="425"/>
-      <point x="244" y="425" type="qcurve" smooth="yes"/>
-      <point x="293" y="425"/>
-      <point x="362" y="356"/>
-      <point x="362" y="306" type="qcurve" smooth="yes"/>
-      <point x="362" y="256"/>
-      <point x="293" y="187"/>
-      <point x="243" y="187" type="qcurve" smooth="yes"/>
-      <point x="192" y="187"/>
-      <point x="123" y="256"/>
+      <point x="44" y="232" type="line"/>
+      <point x="42" y="244" type="line"/>
+      <point x="42" y="288" type="line"/>
+      <point x="45" y="295" type="line"/>
+      <point x="50" y="301" type="line"/>
+      <point x="60" y="308" type="line"/>
+      <point x="72" y="311" type="line"/>
+      <point x="164" y="310" type="line"/>
+      <point x="172" y="308" type="line"/>
+      <point x="179" y="304" type="line"/>
+      <point x="185" y="298" type="line"/>
+      <point x="189" y="291" type="line"/>
+      <point x="190" y="284" type="line"/>
+      <point x="190" y="244" type="line"/>
+      <point x="189" y="236" type="line"/>
+      <point x="186" y="229" type="line"/>
+      <point x="181" y="223" type="line"/>
+      <point x="170" y="216" type="line"/>
+      <point x="162" y="215" type="line"/>
+      <point x="70" y="215" type="line"/>
+      <point x="62" y="216" type="line"/>
+      <point x="54" y="220" type="line"/>
+      <point x="48" y="225" type="line"/>
     </contour>
   </outline>
 </glyph>

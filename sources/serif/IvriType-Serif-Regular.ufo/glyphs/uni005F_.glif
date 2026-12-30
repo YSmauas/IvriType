@@ -1,13 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni005F" format="2">
-  <advance width="412"/>
+  <advance width="532"/>
   <unicode hex="005F"/>
+  <anchor x="266" y="-84" name="bottom"/>
+  <anchor x="266" y="600" name="top"/>
+  <anchor x="141" y="600" name="holam"/>
+  <anchor x="266" y="302" name="dagesh"/>
+  <anchor x="436" y="600" name="shindot"/>
+  <anchor x="96" y="600" name="sindot"/>
   <outline>
     <contour>
-      <point x="412" y="-162" type="line"/>
-      <point x="412" y="-194" type="line"/>
-      <point x="0" y="-194" type="line"/>
-      <point x="0" y="-162" type="line"/>
+      <point x="42" y="-44" type="line"/>
+      <point x="490" y="-44" type="line"/>
+      <point x="490" y="-84" type="line"/>
+      <point x="42" y="-84" type="line"/>
     </contour>
   </outline>
 </glyph>

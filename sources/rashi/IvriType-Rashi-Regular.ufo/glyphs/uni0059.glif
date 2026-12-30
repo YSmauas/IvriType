@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0059" format="2">
+  <advance width="531"/>
+  <unicode hex="0059"/>
+  <anchor x="265" y="0" name="bottom"/>
+  <anchor x="265" y="600" name="top"/>
+  <anchor x="140" y="600" name="holam"/>
+  <anchor x="354" y="294" name="dagesh"/>
+  <anchor x="435" y="600" name="shindot"/>
+  <anchor x="96" y="600" name="sindot"/>
+  <outline>
+    <contour>
+      <point x="232" y="274" type="line"/>
+      <point x="43" y="538" type="line"/>
+      <point x="42" y="547" type="line"/>
+      <point x="46" y="559" type="line"/>
+      <point x="54" y="572" type="line"/>
+      <point x="70" y="588" type="line"/>
+      <point x="83" y="596" type="line"/>
+      <point x="91" y="599" type="line"/>
+      <point x="101" y="600" type="line"/>
+      <point x="106" y="597" type="line"/>
+      <point x="279" y="355" type="line"/>
+      <point x="437" y="577" type="line"/>
+      <point x="450" y="588" type="line"/>
+      <point x="458" y="594" type="line"/>
+      <point x="467" y="598" type="line"/>
+      <point x="475" y="600" type="line"/>
+      <point x="481" y="600" type="line"/>
+      <point x="486" y="597" type="line"/>
+      <point x="487" y="595" type="line"/>
+      <point x="489" y="589" type="line"/>
+      <point x="488" y="582" type="line"/>
+      <point x="485" y="574" type="line"/>
+      <point x="480" y="565" type="line"/>
+      <point x="299" y="311" type="line"/>
+      <point x="299" y="53" type="line"/>
+      <point x="297" y="45" type="line"/>
+      <point x="293" y="36" type="line"/>
+      <point x="287" y="28" type="line"/>
+      <point x="280" y="19" type="line"/>
+      <point x="271" y="12" type="line"/>
+      <point x="262" y="6" type="line"/>
+      <point x="250" y="1" type="line"/>
+      <point x="243" y="0" type="line"/>
+      <point x="237" y="2" type="line"/>
+      <point x="233" y="5" type="line"/>
+      <point x="232" y="11" type="line"/>
+    </contour>
+  </outline>
+</glyph>
