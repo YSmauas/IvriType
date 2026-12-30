@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 from shapely.affinity import affine_transform
-from shapely.geometry import Polygon, box
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 from skimage import filters, measure
 
@@ -126,33 +126,28 @@ def compose(g):
                   ((x0 + 70, 282), (x0 + 30, 282), (x0 + 10, 282)))
     g["ק"] = unary_union([roof, cap, descender(x0 + 10, x0 + 102, 290)]).buffer(3).buffer(-3)
 
-    # ף: כמו ך, והלשון ממשיכה את הדופן השמאלית של הגג ומתעגלת פנימה
+    # ף: כמו ך, ואף פתוח: קו שיורד מקצה הגג, מתעגל ומסתיים בעיגול, עם חלל רחב בתוכו
     x = g["ך"].bounds[0]
-    tongue = outline(
-        (x + 6, 420), ((x + 2, 320), (x + 40, 262), (x + 118, 262)),
-        ((x + 164, 262), (x + 204, 280), (x + 222, 308)),
-        ((x + 214, 322), (x + 204, 334), (x + 190, 346)),
-        ((x + 168, 326), (x + 142, 318), (x + 120, 320)),
-        ((x + 86, 324), (x + 74, 356), (x + 76, 420)),
-    )
-    g["ף"] = unary_union([g["ך"], tongue]).buffer(3).buffer(-3)
+    nose = bezier((x + 40, 430), (x + 24, 290), (x + 30, 196), (x + 108, 196), 24) \
+        + bezier((x + 108, 196), (x + 150, 196), (x + 176, 204), (x + 204, 226), 10)[1:]
+    dots = [Point(p).buffer(36 - 9 * i / len(nose)) for i, p in enumerate(nose)]
+    stroke = unary_union([unary_union([a, b]).convex_hull for a, b in zip(dots, dots[1:])])
+    g["ף"] = unary_union([g["ך"], stroke]).buffer(3).buffer(-3)
 
-    # ץ: ראשים בגובה שאר האותיות, זרוע ימין זורמת אל הרגל
-    main = outline(
-        (44, 602), ((62, 578), (104, 574), (134, 556)), ((160, 540), (166, 512), (158, 484)),
-        ((200, 420), (262, 366), (300, 310)), ((328, 265), (336, 200), (335, 110)),
-        ((334, 20), (325, -100), (322, -195)), ((300, -225), (275, -245), (262, -255)),
-        ((245, -235), (232, -215), (230, -185)), ((232, -60), (240, 40), (234, 140)),
-        ((224, 260), (140, 372), (78, 466)), ((56, 476), (32, 484), (18, 496)),
-        ((14, 530), (28, 572), (44, 602)),
+    # ץ: ראשי הצד״י מהתמונה, ומתחת לאלכסון רגל ישרה אחת
+    head = g["צ"].intersection(box(-400, 215, 1500, 1200))
+    head = max(getattr(head, "geoms", [head]), key=lambda p: p.area)
+    left, right = right_span(g["צ"], 218)
+    leg = outline(
+        (left, 216), ((left + 40, 180), (left + 46, 120), (left + 46, 40)),
+        ((left + 46, -60), (left + 40, -140), (left + 42, -196)),
+        ((left + 52, -226), (left + 66, -244), (left + 78, -255)),
+        ((left + 100, -240), (left + 124, -218), (left + 142, -194)),
+        ((left + 144, -80), (left + 150, 40), (left + 152, 80)),
+        ((left + 156, 150), (right - 10, 180), (right, 216)),
+        ((right - 40, 217), (left + 40, 217), (left, 216)),
     )
-    yod = outline(
-        (420, 602), ((434, 576), (466, 560), (486, 536)), ((500, 500), (470, 446), (426, 404)),
-        ((388, 368), (340, 326), (296, 296)), ((276, 310), (264, 330), (256, 348)),
-        ((300, 372), (352, 408), (374, 444)), ((352, 452), (338, 462), (334, 480)),
-        ((352, 528), (384, 574), (420, 602)),
-    )
-    g["ץ"] = unary_union([main, yod]).buffer(4).buffer(-4)
+    g["ץ"] = unary_union([head, leg]).buffer(4).buffer(-4)
 
     # ם: ראש הח״ית ורגליה, ובסיס אחד רציף בפינות עגולות, בלי שאריות מתחתיו
     het = g["ח"].intersection(box(-400, 100, 1500, 1200))

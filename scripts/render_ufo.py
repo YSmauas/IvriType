@@ -5,7 +5,6 @@
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -22,7 +21,6 @@ import skeleton as sk  # noqa: E402
 from data import charset as cs  # noqa: E402
 
 FAMILIES = ("serif", "sans", "rashi")
-DEFAULTS = json.loads((ROOT / "data/default_glyphs.json").read_text(encoding="utf-8"))
 STYLE_OF = {"serif": "serif", "sans": "sans", "rashi": "rashi"}
 
 
@@ -50,8 +48,9 @@ KERN_GAP = 75     # הרווח הקטן ביותר שנשאר בזוג מקור�
 KERN_MAX = 120
 KHAF_CLEAR = 142  # מרחק עוגן הניקוד מרגל הך׳: חצי רוחב הסימן הרחב ביותר ועוד אוויר
 TIGHT_GAP = 45    # זוגות שנראים מרווחים גם אחרי הקרנינג הרגיל
-TIGHT_PAIRS = {"sans": ("כל", "נע", "נס"),
-               "rashi": ("עפ", "גד", "למ", "עי", "עז", "עצ", "עט", "עד")}
+TIGHT_PAIRS = {"sans": ("כל", "נע", "נס", "יב"),
+               "rashi": ("עפ", "גד", "למ", "עי", "עז", "עצ", "עט", "עד",
+                         "בז", "גב", "נב", "עב", "נה", "בה")}
 KERN_PAIRS = ("לב", "ני", "נד", "נז", "נל", "רב", "זב", "דב", "ךב", "ףב", "ץב")
 # מקום הדגש הרצוי באות, כשבר מהרוחב ומגובה 600
 DAGESH = {"א": (.5, .5), "ב": (.48, .47), "ג": (.12, .45), "ד": (.35, .42), "ה": (.45, .4),
@@ -61,6 +60,9 @@ DAGESH = {"א": (.5, .5), "ב": (.48, .47), "ג": (.12, .45), "ד": (.35, .42), 
           "ק": (.55, .52), "ר": (.38, .42), "ש": (.36, .55), "ת": (.5, .45)}
 OUTSIDE = "וןי"   # הדגש משמאל לאות
 DOT = 27          # רדיוס נקודת הדגש
+DIGITS = {cs.glyph_name(c) for c in range(0x30, 0x3A)}
+DIGIT_WIDTH = 500
+PUNCT_SIDE = 42
 ALIASES = {"uni05C8": "uni05B0.na", "uni05C9": "uni05BC"}  # הצורה של סימן קיים
 
 
@@ -175,12 +177,13 @@ def apply_kerning(font, shapes, family):
                         font.kerning[(a, b)] = value
 
 
+RASHI_SIDE = 46
 SERIF_SIDE = 52   # מרווח צד בסריף לצלע ישרה; צלע שקועה מקבלת פחות
 
 
 def side_bearings(geom, family, default):
     """מרווחי צד (שמאל, ימין). בסריף המרווח אופטי: חלל בתוך צורת האות מקרב את השכנה."""
-    if family != "serif":
+    if family == "sans":
         return default, default
     minx, _, maxx, _ = geom.bounds
     depths = ([], [])
@@ -188,17 +191,8 @@ def side_bearings(geom, family, default):
         row = band(geom, y, y + 40)
         depths[0].append(min(200, row[0] - minx) if row else 200)
         depths[1].append(min(200, maxx - row[2]) if row else 200)
-    return tuple(round(max(26, SERIF_SIDE - 0.3 * sum(d) / len(d))) for d in depths)
-
-
-def fill_default(glyph, data):
-    """תו ברירת מחדל: מועתק עם העקומות המקוריות, בלי עיבוד."""
-    glyph.clearContours()
-    glyph.clearAnchors()
-    glyph.width = data["width"]
-    pen = glyph.getPen()
-    for op, points in data["path"]:
-        getattr(pen, op)(*[tuple(p) for p in points])
+    base = SERIF_SIDE if family == "serif" else RASHI_SIDE
+    return tuple(round(max(26, base - 0.3 * sum(d) / len(d))) for d in depths)
 
 
 def fill(font, family, overwrite):
@@ -210,11 +204,6 @@ def fill(font, family, overwrite):
     for name in names:
         glyph = font[name]
         if (glyph.contours or glyph.components) and not overwrite:
-            continue
-        default = DEFAULTS["sans" if family == "sans" else "serif"].get(name)
-        if default:
-            fill_default(glyph, default)
-            count += 1
             continue
         level = 0
         key = key_of(name)
@@ -230,9 +219,12 @@ def fill(font, family, overwrite):
             glyph.width = 0
             anchors = mark_anchors(name, skel["anchor"], geom)
         else:
-            left, right = side_bearings(geom, family, sb) if letter_of(name) else (sb, sb)
+            left, right = side_bearings(geom, family, sb) if letter_of(name) else (PUNCT_SIDE, PUNCT_SIDE)
             geom = translate(geom, xoff=left - minx)
             glyph.width = round(geom.bounds[2] + right)
+            if name in DIGITS:   # ספרות ברוחב אחיד, לטורים ישרים
+                geom = translate(geom, xoff=(DIGIT_WIDTH - glyph.width) / 2)
+                glyph.width = DIGIT_WIDTH
             anchors = letter_anchors(geom, letter_of(name))
             shapes[name] = SimpleNamespace(geom=geom, width=glyph.width)
         draw_contours(glyph, geom)

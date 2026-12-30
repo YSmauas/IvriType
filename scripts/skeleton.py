@@ -8,14 +8,17 @@
 
 import json
 import math
+import sys
 from pathlib import Path
 
 from shapely import transform
-from shapely.affinity import rotate, translate
+from shapely.affinity import rotate, scale as scaled, translate
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from data.latin import GLYPHS as LATIN  # noqa: E402
 SKEL = ROOT / "data" / "skeletons"
 TOP = 600
 SERIF = json.loads((ROOT / "data" / "serif_outlines.json").read_text(encoding="utf-8"))
@@ -26,7 +29,7 @@ EXTRA = {1: 55, 2: 110, 3: 185}  # תוספת הרוחב בכל דרגת מתי�
 STYLES = {
     "sans": dict(kind="round", pen=84, sb=70, files=["square"]),
     "serif": dict(kind="nib", nib=(66, 92, 0), sb=60, files=["square"]),
-    "rashi": dict(kind="nib", nib=(110, 47, 64), sb=58, files=["rashi", "square"],
+    "rashi": dict(kind="nib", nib=(100, 48, 58), oval=True, sb=58, files=["rashi", "square"],
                   soft_nib=(84, 44, 80)),   # לגליפים שאין להם צורת רש״י (ספרות, פיסוק, סימנים)
 }
 
@@ -35,9 +38,12 @@ def load(name):
     return json.loads((SKEL / f"{name}.json").read_text(encoding="utf-8"))["glyphs"]
 
 
-def nib_polygon(nib, scale=1.0):
+def nib_polygon(nib, scale=1.0, oval=False):
     length, thick, angle = nib
-    poly = box(-length * scale / 2, -thick * scale / 2, length * scale / 2, thick * scale / 2)
+    if oval:   # קולמוס אליפטי: קצוות רכים וזורמים
+        poly = scaled(Point(0, 0).buffer(0.5, quad_segs=12), length * scale, thick * scale)
+    else:
+        poly = box(-length * scale / 2, -thick * scale / 2, length * scale / 2, thick * scale / 2)
     return rotate(poly, angle, origin=(0, 0))
 
 
@@ -94,6 +100,69 @@ def chaikin(points, closed=False, n=3):
     return pts + [pts[0]] if closed else pts
 
 
+def spline(points, closed=False, n=12):
+    """עקומת Catmull-Rom צנטריפטלית: עוברת בנקודות ובלי פינות."""
+    pts = list(points)
+    if closed:
+        pts = [pts[-1], *pts, pts[0], pts[1]]
+    else:
+        pts = [(2 * pts[0][0] - pts[1][0], 2 * pts[0][1] - pts[1][1]), *pts,
+               (2 * pts[-1][0] - pts[-2][0], 2 * pts[-1][1] - pts[-2][1])]
+    out = []
+    for p0, p1, p2, p3 in zip(pts, pts[1:], pts[2:], pts[3:]):
+        t = [0.0]
+        for a, b in ((p0, p1), (p1, p2), (p2, p3)):
+            t.append(t[-1] + max(math.dist(a, b), 1e-3) ** 0.5)
+
+        def mix(a, b, ta, tb, u):
+            return tuple(a[i] + (b[i] - a[i]) * (u - ta) / (tb - ta) for i in (0, 1))
+
+        for k in range(n):
+            u = t[1] + (t[2] - t[1]) * k / n
+            a1, a2, a3 = mix(p0, p1, t[0], t[1], u), mix(p1, p2, t[1], t[2], u), mix(p2, p3, t[2], t[3], u)
+            b1, b2 = mix(a1, a2, t[0], t[2], u), mix(a2, a3, t[1], t[3], u)
+            out.append(mix(b1, b2, t[1], t[2], u))
+    out.append(out[0] if closed else tuple(points[-1]))
+    return out
+
+
+# ספרות ולטינית: קולמוס לכל סגנון. בסריף אנכי עבה ואופקי דק, עם תגי בסיס
+LATIN_PEN = {"sans": dict(r=40), "serif": dict(nib=(88, 40, 0)), "rashi": dict(nib=(86, 40, 45))}
+SERIF_FEET = (0, 420, 600, 700, -200)
+
+
+def render_latin(style, ch):
+    cfg = LATIN_PEN[style]
+    if "r" in cfg:
+        hx = hy = cfg["r"]
+        nib = None
+    else:
+        nib = nib_polygon(cfg["nib"], oval=style == "rashi")
+        hx, hy = nib.bounds[2], nib.bounds[3]
+    lift = lambda p: (p[0], hy + p[1] * (TOP - 2 * hy) / TOP)
+    parts = []
+    for path in LATIN[ch]:
+        pts = [lift(p) for p in path]
+        if len(pts) == 1:
+            parts.append(Point(pts[0]).buffer(max(hx, hy) * 1.15, quad_segs=10))
+            continue
+        if nib is None:
+            parts.append(LineString(pts).buffer(cfg["r"], quad_segs=10))
+            continue
+        dense = resample(pts)
+        stamps = [translate(nib, x, y) for x, y in dense]
+        parts += [unary_union([a, b]).convex_hull for a, b in zip(stamps, stamps[1:])]
+        if style == "serif" and ch.isalnum() and math.dist(path[0], path[-1]) > 1:
+            for i, j in ((0, 1), (-1, -2)):
+                (x, y), (u, v) = path[i], path[j]
+                if round(y) in SERIF_FEET and abs(v - y) > 2 * abs(u - x):
+                    cy = lift((x, y))[1]
+                    cy += -hy + 17 if v > y else hy - 17
+                    parts.append(LineString([(x - 72, cy), (x + 72, cy)]).buffer(17, quad_segs=6))
+    geom = unary_union(parts).simplify(0.7)
+    return translate(geom, xoff=-geom.bounds[0])
+
+
 def stroke_geom(points, style, scale, cap):
     cfg = STYLES[style]
     if cfg["kind"] == "round":
@@ -111,7 +180,7 @@ def stroke_geom(points, style, scale, cap):
         x, y = points[0]
         return box(x - d * 0.8, y - d * 0.8, x + d * 0.8, y + d * 0.8) if cap == "square" else \
             Polygon([(x - d, y), (x, y + d), (x + d, y), (x, y - d)])
-    base = nib_polygon(nib, scale)
+    base = nib_polygon(nib, scale, cfg.get("oval", False) and cap != "soft")
     pts = resample(points) if len(points) > 1 else points
     stamps = [translate(base, x, y) for x, y in pts]
     if len(stamps) == 1:
@@ -140,6 +209,27 @@ def section(geom, x):
     """חתך אנכי ב־x: רשימת מקטעי (תחתון, עליון)."""
     cut = geom.intersection(box(x - 0.5, -1000, x + 0.5, 2000))
     return sorted((p.bounds[1], p.bounds[3]) for p in getattr(cut, "geoms", [cut]) if p.area > 0)
+
+
+# אותיות רש״י שגובהן מיושר; בא׳, בל׳ וביו״ד הגובה שונה בכוונה
+EVEN_HEIGHT = {f"uni{ord(c):04X}" for c in "בגדהוזחטכךמםנןסעפףצץקרשת"}
+
+
+def even_height(geom, key):
+    """גג אחיד ב־605, ובאות בלי רגל יורדת גם תחתית אחידה ב־0."""
+    _, miny, _, maxy = geom.bounds
+    low = 0 if miny < -100 else miny
+
+    def fit(xy):
+        out = xy.copy()
+        for row in out:
+            if row[1] > low:
+                row[1] = (row[1] - low) * 605 / (maxy - low)
+            else:
+                row[1] -= low
+        return out
+
+    return transform(geom, fit)
 
 
 def cut_point(geom):
@@ -214,6 +304,9 @@ def render_serif(key):
 
 def render(style, key, level=0):
     """מחזיר (גאומטריה, שלד, האם_סימן). x של אותיות ממוקם כך שהקצה השמאלי ב־0."""
+    ch = chr(int(key[3:], 16)) if key.startswith("uni") and len(key) == 7 else None
+    if ch in LATIN:
+        return render_latin(style, ch), {}, False
     if style == "serif" and key in SERIF:
         geom = render_serif(key)
         return (widen(geom, EXTRA[level], style, key) if level else geom), {}, False
@@ -237,7 +330,9 @@ def render(style, key, level=0):
         if closed and pts[0][:2] == pts[-1][:2]:
             pts = pts[:-1]
         coords = [(p[0], p[1]) for p in pts]
-        if path.get("smooth") and len(coords) > 3:
+        if path.get("spline") and len(coords) > 2:
+            coords = spline(coords[:-1] if closed and coords[0] == coords[-1] else coords, closed)
+        elif path.get("smooth") and len(coords) > 3:
             coords = chaikin(coords, closed)
         elif len(coords) > 2 and any(p[2] for p in pts):
             coords = fillet(coords, [p[2] for p in pts], closed)
@@ -246,6 +341,8 @@ def render(style, key, level=0):
         cap = skel.get("cap", "soft" if (fallback and cfg["kind"] == "nib") else "round")
         parts.append(stroke_geom(coords, style, MARK_SCALE[style] * path["pen"] / 0.8 if is_mark and "pen" in path else pen, cap))
     geom = unary_union(parts).simplify(0.7)
+    if style == "rashi" and key in EVEN_HEIGHT:
+        geom = even_height(geom, key)
     if level and style == "rashi" and key == "uni05D0":
         # מותחים את הגוף בלבד; הראש המסתלסל נשאר שלם וזז עם חיבורו
         body, head = parts[0], unary_union(parts[1:])
