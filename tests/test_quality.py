@@ -191,7 +191,7 @@ def test_vowel_inside_final_kaf_does_not_touch(fonts, family, vowel):
     assert shifted.distance(mark) > 5
 
 
-@pytest.mark.parametrize("cp", [0x05C8, 0x05C9, ord("?"), ord("1"), 0x2026])
+@pytest.mark.parametrize("cp", [0x05C8, 0x05C9, ord("?"), ord("1"), ord("A"), ord("z"), 0x20AA, 0x2026])
 @pytest.mark.parametrize("family", FAMILIES)
 def test_extended_coverage(fonts, family, cp):
     assert cp in fonts[family].tt.getBestCmap()
