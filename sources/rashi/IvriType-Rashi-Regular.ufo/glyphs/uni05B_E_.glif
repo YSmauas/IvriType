@@ -10,12 +10,12 @@
   <anchor x="66" y="600" name="sindot"/>
   <outline>
     <contour>
-      <point x="57" y="573" type="line"/>
-      <point x="203" y="574" type="line"/>
-      <point x="246" y="566" type="line"/>
-      <point x="231" y="483" type="line"/>
-      <point x="85" y="483" type="line"/>
-      <point x="42" y="490" type="line"/>
+      <point x="57" y="563" type="line"/>
+      <point x="203" y="564" type="line"/>
+      <point x="246" y="556" type="line"/>
+      <point x="231" y="474" type="line"/>
+      <point x="85" y="473" type="line"/>
+      <point x="42" y="481" type="line"/>
     </contour>
   </outline>
 </glyph>

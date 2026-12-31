@@ -3,19 +3,19 @@
   <advance width="196"/>
   <unicode hex="05F3"/>
   <anchor x="98" y="0" name="bottom"/>
-  <anchor x="98" y="615" name="top"/>
-  <anchor x="67" y="615" name="holam"/>
+  <anchor x="98" y="604" name="top"/>
+  <anchor x="67" y="604" name="holam"/>
   <anchor x="98" y="302" name="dagesh"/>
-  <anchor x="140" y="615" name="shindot"/>
-  <anchor x="55" y="615" name="sindot"/>
+  <anchor x="140" y="604" name="shindot"/>
+  <anchor x="55" y="604" name="sindot"/>
   <outline>
     <contour>
-      <point x="57" y="490" type="line"/>
-      <point x="111" y="615" type="line"/>
-      <point x="154" y="608" type="line"/>
-      <point x="139" y="525" type="line"/>
-      <point x="85" y="399" type="line"/>
-      <point x="42" y="407" type="line"/>
+      <point x="57" y="484" type="line"/>
+      <point x="111" y="604" type="line"/>
+      <point x="154" y="596" type="line"/>
+      <point x="139" y="514" type="line"/>
+      <point x="85" y="393" type="line"/>
+      <point x="42" y="401" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -5,94 +5,139 @@
     <key>uni05D1</key>
     <dict>
       <key>uni05D4</key>
-      <integer>-61</integer>
+      <integer>-58</integer>
       <key>uni05D4.wide1</key>
-      <integer>-61</integer>
+      <integer>-58</integer>
       <key>uni05D4.wide2</key>
-      <integer>-61</integer>
+      <integer>-58</integer>
       <key>uni05D4.wide3</key>
-      <integer>-61</integer>
+      <integer>-58</integer>
       <key>uni05D6</key>
-      <integer>-60</integer>
+      <integer>-57</integer>
     </dict>
     <key>uni05D2</key>
     <dict>
       <key>uni05D1</key>
-      <integer>-97</integer>
+      <integer>-89</integer>
       <key>uni05D3</key>
-      <integer>-83</integer>
+      <integer>-82</integer>
       <key>uni05D3.wide1</key>
-      <integer>-83</integer>
+      <integer>-82</integer>
       <key>uni05D3.wide2</key>
-      <integer>-83</integer>
+      <integer>-82</integer>
       <key>uni05D3.wide3</key>
-      <integer>-83</integer>
+      <integer>-82</integer>
+    </dict>
+    <key>uni05D3</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-47</integer>
+    </dict>
+    <key>uni05D3.wide1</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-47</integer>
+    </dict>
+    <key>uni05D3.wide2</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-47</integer>
+    </dict>
+    <key>uni05D3.wide3</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-47</integer>
+    </dict>
+    <key>uni05D6</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-44</integer>
+    </dict>
+    <key>uni05DA</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-51</integer>
+    </dict>
+    <key>uni05DA.wide1</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-51</integer>
+    </dict>
+    <key>uni05DA.wide2</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-51</integer>
+    </dict>
+    <key>uni05DA.wide3</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-51</integer>
     </dict>
     <key>uni05DC</key>
     <dict>
       <key>uni05D1</key>
       <integer>-48</integer>
       <key>uni05DE</key>
-      <integer>-72</integer>
+      <integer>-15</integer>
     </dict>
     <key>uni05DC.wide1</key>
     <dict>
       <key>uni05D1</key>
       <integer>-48</integer>
       <key>uni05DE</key>
-      <integer>-72</integer>
+      <integer>-15</integer>
     </dict>
     <key>uni05DC.wide2</key>
     <dict>
       <key>uni05D1</key>
       <integer>-48</integer>
       <key>uni05DE</key>
-      <integer>-72</integer>
+      <integer>-15</integer>
     </dict>
     <key>uni05DC.wide3</key>
     <dict>
       <key>uni05D1</key>
       <integer>-48</integer>
       <key>uni05DE</key>
-      <integer>-72</integer>
+      <integer>-15</integer>
     </dict>
     <key>uni05E0</key>
     <dict>
       <key>uni05D1</key>
-      <integer>-80</integer>
+      <integer>-94</integer>
       <key>uni05D3</key>
-      <integer>-36</integer>
+      <integer>-35</integer>
       <key>uni05D3.wide1</key>
-      <integer>-36</integer>
+      <integer>-35</integer>
       <key>uni05D3.wide2</key>
-      <integer>-36</integer>
+      <integer>-35</integer>
       <key>uni05D3.wide3</key>
-      <integer>-36</integer>
+      <integer>-35</integer>
       <key>uni05D4</key>
-      <integer>-78</integer>
+      <integer>-72</integer>
       <key>uni05D4.wide1</key>
-      <integer>-78</integer>
+      <integer>-72</integer>
       <key>uni05D4.wide2</key>
-      <integer>-78</integer>
+      <integer>-72</integer>
       <key>uni05D4.wide3</key>
-      <integer>-78</integer>
+      <integer>-72</integer>
       <key>uni05D6</key>
       <integer>-36</integer>
       <key>uni05D9</key>
-      <integer>-36</integer>
+      <integer>-37</integer>
       <key>uni05DC</key>
-      <integer>-53</integer>
+      <integer>-48</integer>
       <key>uni05DC.wide1</key>
-      <integer>-53</integer>
+      <integer>-48</integer>
       <key>uni05DC.wide2</key>
-      <integer>-53</integer>
+      <integer>-48</integer>
       <key>uni05DC.wide3</key>
-      <integer>-53</integer>
+      <integer>-48</integer>
     </dict>
     <key>uni05E2</key>
     <dict>
       <key>uni05D1</key>
-      <integer>-92</integer>
+      <integer>-90</integer>
       <key>uni05D3</key>
       <integer>-82</integer>
       <key>uni05D3.wide1</key>
@@ -104,13 +149,38 @@
       <key>uni05D6</key>
       <integer>-84</integer>
       <key>uni05D8</key>
-      <integer>-104</integer>
+      <integer>-96</integer>
       <key>uni05D9</key>
-      <integer>-81</integer>
+      <integer>-83</integer>
       <key>uni05E4</key>
       <integer>-100</integer>
       <key>uni05E6</key>
-      <integer>-85</integer>
+      <integer>-89</integer>
+    </dict>
+    <key>uni05E5</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-57</integer>
+    </dict>
+    <key>uni05E8</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-44</integer>
+    </dict>
+    <key>uni05E8.wide1</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-44</integer>
+    </dict>
+    <key>uni05E8.wide2</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-44</integer>
+    </dict>
+    <key>uni05E8.wide3</key>
+    <dict>
+      <key>uni05D1</key>
+      <integer>-44</integer>
     </dict>
   </dict>
 </plist>

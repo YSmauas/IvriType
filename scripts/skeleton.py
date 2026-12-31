@@ -27,9 +27,9 @@ EXTRA = {1: 55, 2: 110, 3: 185}  # תוספת הרוחב בכל דרגת מתי�
 
 # kind: round | nib.  nib = (אורך, עובי, זווית במעלות) של ישר־קולמוס
 STYLES = {
-    "sans": dict(kind="round", pen=84, sb=70, files=["square"]),
+    "sans": dict(kind="round", pen=96, sb=70, files=["square"]),
     "serif": dict(kind="nib", nib=(66, 92, 0), sb=60, files=["square"]),
-    "rashi": dict(kind="nib", nib=(100, 48, 58), oval=True, sb=58, files=["rashi", "square"],
+    "rashi": dict(kind="nib", nib=(112, 68, 58), oval=True, sb=58, files=["rashi", "square"],
                   soft_nib=(84, 44, 80)),   # לגליפים שאין להם צורת רש״י (ספרות, פיסוק, סימנים)
 }
 
@@ -127,7 +127,7 @@ def spline(points, closed=False, n=12):
 
 
 # ספרות ולטינית: קולמוס לכל סגנון. בסריף אנכי עבה ואופקי דק, עם תגי בסיס
-LATIN_PEN = {"sans": dict(r=40), "serif": dict(nib=(88, 40, 0)), "rashi": dict(nib=(86, 40, 45))}
+LATIN_PEN = {"sans": dict(r=47), "serif": dict(nib=(88, 40, 0)), "rashi": dict(nib=(102, 70, 50))}
 SERIF_FEET = (0, 420, 600, 700, -200)
 
 
@@ -258,7 +258,7 @@ def stretch(geom, extra):
 
 # קו האלכסון של א׳: x = a - b*y, וחצי עוביו
 # אחריו: גובה החיבור של הזרוע הימנית ושל הרגל השמאלית לאלכסון
-ALEF_DIAGONAL = {"serif": (560, 0.93, 115, 370, 330, 200, 495), "sans": (478, 0.766, 55, 272, 403, 45, 555)}
+ALEF_DIAGONAL = {"serif": (560, 0.93, 115, 370, 330, 0, 600), "sans": (478, 0.766, 60, 272, 403, 45, 555)}
 
 
 def stretch_alef(geom, extra, style):
@@ -268,9 +268,15 @@ def stretch_alef(geom, extra, style):
     זזות כל אחת כגוש אחד, יחד עם נקודת החיבור שלה, ולכן אינן מתעבות.
     """
     top, slope, half, arm_y, leg_y, foot_y, head_y = ALEF_DIAGONAL[style]
+    if style == "serif":   # ההטיה נפרסת על כל הגובה, ולכן נדרשת תוספת גדולה יותר
+        extra *= 1.3
 
     def shear(y):
         return -extra * min(1.0, max(0.0, (y - foot_y) / (head_y - foot_y)))
+
+    # אלכסון שטוח יותר נראה דק יותר; מרחיבים אותו אופקית ביחס ההפוך
+    flat = slope + extra / (head_y - foot_y)
+    thicken = math.hypot(1, flat) / math.hypot(1, slope) - 1 if style == "serif" else 0
 
     def move(xy):
         out = xy.copy()
@@ -286,6 +292,8 @@ def stretch_alef(geom, extra, style):
             if limb is not None:
                 w = min(1.0, (abs(off) - half) / 30)
                 shift += (limb - shift) * w
+            if thicken:
+                shift += max(-half, min(half, off)) * thicken
             row[0] = x + shift
         return out
 
