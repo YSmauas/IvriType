@@ -20,7 +20,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="רישיון MIT" src="https://img.shields.io/badge/license-MIT-blue.svg" /></a>
   <a href="https://github.com/YSmauas/IvriType/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/YSmauas/IvriType/actions/workflows/ci.yml/badge.svg" /></a>
-  <img alt="שלב: אלפא" src="https://img.shields.io/badge/status-alpha-orange.svg" />
+  <img alt="שלב: בטא" src="https://img.shields.io/badge/status-beta-yellow.svg" />
 </p>
 
 ---
@@ -58,7 +58,7 @@
 
 ## מצב הפרויקט
 
-**אלפא.** הגופנים מתאימים לבדיקה ולהגהה, ועדיין לא לדפוס. חסרים קרנינג מלא לכל הזוגות ובדיקה בתוכנות עימוד שונות. הורדה: [Releases](../../releases).
+**בטא.** הגופנים מתאימים לניסוי ולהגהה. לפני הדפסה מומלץ להגיה דף לדוגמה. עדיין חסרים קרנינג מלא ומשקלים נוספים. הורדה: [Releases](../../releases).
 
 ## התחלה מהירה
 

@@ -20,8 +20,6 @@ def main():
     tag = sys.argv[1]
     tags = git("tag", "--sort=creatordate", "--merged", tag).splitlines()
     earlier = [t for t in tags if t != tag]
-    span = f"{earlier[-1]}..{tag}" if earlier else tag
-    changes = git("log", "--reverse", "--format=- %s", span)
     stage = "גרסת אלפא: לבדיקה בלבד, עדיין לא לשימוש בפרסום" if "alpha" in tag else (
         "גרסת בטא: להגהה ולניסוי" if "beta" in tag else "גרסה יציבה")
     extra = ROOT / "docs" / "releases" / f"{tag}.md"
@@ -46,16 +44,6 @@ def main():
 
 ## התקנה
 מורידים קובץ TTF, לוחצים עליו לחיצה כפולה ובוחרים "התקן". בהחלפת גרסה קודמת מסירים אותה תחילה.
-
-## תכונות
-- מתיחת אותיות אהלתר״ם וד ך: `jalt` בדרגות 1 עד 3
-- שווא נע: `ss06`
-
-<details><summary>רשימת הקומיטים</summary>
-
-{changes}
-
-</details>
 
 {compare}
 
