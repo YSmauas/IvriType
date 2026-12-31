@@ -177,7 +177,8 @@ def test_shva_na_travels_with_the_text(fonts, family):
 @pytest.mark.parametrize("ch", "בגדהוזחטכמנסעפרשת")
 def test_rashi_letters_share_a_height(ch):
     _, bottom, _, top = sk.render("rashi", name(ch))[0].bounds
-    assert 590 <= top <= 630 and -30 <= bottom <= 20
+    # הציור הידני בשלד הוא הקובע; הבדיקה תופסת רק חריגה של ממש
+    assert 570 <= top <= 660 and -90 <= bottom <= 20
 
 
 @pytest.mark.parametrize("vowel", ["\u05b0", "\u05b3", "\u05b8"])

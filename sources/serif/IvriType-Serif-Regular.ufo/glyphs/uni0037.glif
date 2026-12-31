@@ -4,10 +4,10 @@
   <unicode hex="0037"/>
   <anchor x="250" y="0" name="bottom"/>
   <anchor x="250" y="600" name="top"/>
-  <anchor x="130" y="600" name="holam"/>
-  <anchor x="204" y="310" name="dagesh"/>
-  <anchor x="413" y="600" name="shindot"/>
-  <anchor x="87" y="600" name="sindot"/>
+  <anchor x="132" y="600" name="holam"/>
+  <anchor x="215" y="326" name="dagesh"/>
+  <anchor x="410" y="600" name="shindot"/>
+  <anchor x="90" y="600" name="sindot"/>
   <outline>
     <contour>
       <point x="289" y="17" type="line"/>
@@ -23,14 +23,14 @@
       <point x="113" y="26" type="line"/>
       <point x="116" y="29" type="line"/>
       <point x="124" y="33" type="line"/>
-      <point x="156" y="34" type="line"/>
-      <point x="156" y="40" type="line"/>
-      <point x="360" y="560" type="line"/>
-      <point x="36" y="560" type="line"/>
-      <point x="36" y="600" type="line"/>
-      <point x="464" y="600" type="line"/>
-      <point x="464" y="560" type="line"/>
-      <point x="257" y="34" type="line"/>
+      <point x="159" y="34" type="line"/>
+      <point x="159" y="37" type="line"/>
+      <point x="365" y="563" type="line"/>
+      <point x="39" y="563" type="line"/>
+      <point x="39" y="600" type="line"/>
+      <point x="461" y="600" type="line"/>
+      <point x="461" y="563" type="line"/>
+      <point x="254" y="34" type="line"/>
       <point x="272" y="34" type="line"/>
       <point x="280" y="32" type="line"/>
       <point x="287" y="26" type="line"/>

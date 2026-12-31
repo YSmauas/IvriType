@@ -5,13 +5,13 @@
   <anchor x="131" y="0" name="bottom"/>
   <anchor x="131" y="600" name="top"/>
   <anchor x="81" y="600" name="holam"/>
-  <anchor x="42" y="302" name="dagesh"/>
+  <anchor x="218" y="302" name="dagesh"/>
   <anchor x="199" y="600" name="shindot"/>
   <anchor x="63" y="600" name="sindot"/>
   <outline>
     <contour>
-      <point x="87" y="34" type="line"/>
-      <point x="87" y="566" type="line"/>
+      <point x="90" y="34" type="line"/>
+      <point x="90" y="566" type="line"/>
       <point x="59" y="566" type="line"/>
       <point x="50" y="568" type="line"/>
       <point x="44" y="574" type="line"/>
@@ -27,8 +27,8 @@
       <point x="215" y="571" type="line"/>
       <point x="212" y="568" type="line"/>
       <point x="203" y="566" type="line"/>
-      <point x="175" y="566" type="line"/>
-      <point x="175" y="34" type="line"/>
+      <point x="172" y="566" type="line"/>
+      <point x="172" y="34" type="line"/>
       <point x="203" y="34" type="line"/>
       <point x="212" y="32" type="line"/>
       <point x="218" y="26" type="line"/>

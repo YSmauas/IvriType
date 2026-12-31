@@ -57,7 +57,7 @@ const $=id=>document.getElementById(id),cv=$("cv"),ctx=cv.getContext("2d");
 let doc=null,cur=null,selP=0,selI=-1,drag=false,refFace=null;
 let VX0=-260,VX1=1040,VY0=-360,VY1=900;const Wc=cv.width,Hc=cv.height;
 const sx=x=>(x-VX0)/(VX1-VX0)*Wc,sy=y=>Hc-(y-VY0)/(VY1-VY0)*Hc,ix=px=>px/Wc*(VX1-VX0)+VX0,iy=py=>VY0+(Hc-py)/Hc*(VY1-VY0);
-const PRESET={serif:[66,92,0,"nib"],sans:[84,84,0,"round"],rashi:[120,36,64,"nib"]};
+const PRESET={serif:[66,92,0,"nib"],sans:[96,96,0,"round"],rashi:[120,36,64,"nib"]};
 function nibPoly(L,T,A){const a=A*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [[-L/2,-T/2],[L/2,-T/2],[L/2,T/2],[-L/2,T/2]].map(([x,y])=>[x*c-y*s,x*s+y*c])}
 function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[];for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}const up=[];for(const q of p.reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}return lo.slice(0,-1).concat(up.slice(0,-1))}
 function fillet(pts,closed){const n=pts.length,out=[];const rng=closed?[...Array(n).keys()]:[...Array(Math.max(0,n-2)).keys()].map(i=>i+1);if(!closed)out.push(pts[0]);
@@ -108,7 +108,7 @@ $("rad").oninput=e=>{const g=cur&&doc.glyphs[cur];if(g&&selI>=0){g.paths[selP].p
 $("gw").onchange=e=>{if(cur)doc.glyphs[cur].w=+e.target.value};
 $("style").onchange=()=>{const p=PRESET[$("style").value];$("nibL").value=p[0];$("nibT").value=p[1];$("nibA").value=p[2];draw()};
 ["nibL","nibT","nibA","showfill","showref","refx","refy","refs"].forEach(i=>$(i).oninput=draw);
-$("fskel").onchange=async e=>{const f=e.target.files[0];if(!f)return;doc=JSON.parse(await f.text());window._name=f.name;buildList();$("msg").innerHTML="<small>נטען: "+f.name+" ("+Object.keys(doc.glyphs).length+" גליפים)</small>";pick(Object.keys(doc.glyphs).find(k=>k==="uni05D0")||Object.keys(doc.glyphs)[0])};
+$("fskel").onchange=async e=>{const f=e.target.files[0];if(!f)return;doc=JSON.parse(await f.text());window._name=f.name;$("style").value=f.name.includes("rashi")?"rashi":"sans";$("style").onchange();buildList();$("msg").innerHTML="<small>נטען: "+f.name+" ("+Object.keys(doc.glyphs).length+" גליפים)</small>";pick(Object.keys(doc.glyphs).find(k=>k==="uni05D0")||Object.keys(doc.glyphs)[0])};
 $("fref").onchange=async e=>{const f=e.target.files[0];if(!f)return;const face=new FontFace("RefFont",await f.arrayBuffer());await face.load();document.fonts.add(face);refFace=face;draw()};
 $("save").onclick=()=>{if(!doc)return;const b=new Blob([JSON.stringify(doc,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=window._name||"skeleton.json";a.click()};
 draw();

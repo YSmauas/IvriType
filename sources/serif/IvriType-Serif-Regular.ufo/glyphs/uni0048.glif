@@ -22,8 +22,8 @@
       <point x="44" y="26" type="line"/>
       <point x="50" y="32" type="line"/>
       <point x="58" y="34" type="line"/>
-      <point x="86" y="34" type="line"/>
-      <point x="86" y="566" type="line"/>
+      <point x="89" y="34" type="line"/>
+      <point x="89" y="566" type="line"/>
       <point x="58" y="566" type="line"/>
       <point x="50" y="568" type="line"/>
       <point x="44" y="574" type="line"/>
@@ -40,10 +40,10 @@
       <point x="217" y="574" type="line"/>
       <point x="211" y="568" type="line"/>
       <point x="202" y="566" type="line"/>
-      <point x="174" y="566" type="line"/>
-      <point x="174" y="329" type="line"/>
-      <point x="466" y="329" type="line"/>
-      <point x="466" y="566" type="line"/>
+      <point x="171" y="566" type="line"/>
+      <point x="171" y="328" type="line"/>
+      <point x="469" y="328" type="line"/>
+      <point x="469" y="566" type="line"/>
       <point x="438" y="566" type="line"/>
       <point x="430" y="568" type="line"/>
       <point x="424" y="574" type="line"/>
@@ -60,8 +60,8 @@
       <point x="594" y="571" type="line"/>
       <point x="591" y="568" type="line"/>
       <point x="582" y="566" type="line"/>
-      <point x="554" y="566" type="line"/>
-      <point x="554" y="34" type="line"/>
+      <point x="551" y="566" type="line"/>
+      <point x="551" y="34" type="line"/>
       <point x="582" y="34" type="line"/>
       <point x="591" y="32" type="line"/>
       <point x="597" y="26" type="line"/>
@@ -78,10 +78,10 @@
       <point x="424" y="26" type="line"/>
       <point x="430" y="32" type="line"/>
       <point x="438" y="34" type="line"/>
-      <point x="466" y="34" type="line"/>
-      <point x="466" y="289" type="line"/>
-      <point x="174" y="289" type="line"/>
-      <point x="174" y="34" type="line"/>
+      <point x="469" y="34" type="line"/>
+      <point x="469" y="291" type="line"/>
+      <point x="171" y="291" type="line"/>
+      <point x="171" y="34" type="line"/>
       <point x="202" y="34" type="line"/>
       <point x="211" y="32" type="line"/>
       <point x="217" y="26" type="line"/>

@@ -1,33 +1,33 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni002C" format="2">
-  <advance width="186"/>
+  <advance width="180"/>
   <unicode hex="002C"/>
-  <anchor x="93" y="-75" name="bottom"/>
-  <anchor x="93" y="600" name="top"/>
-  <anchor x="64" y="600" name="holam"/>
+  <anchor x="90" y="-75" name="bottom"/>
+  <anchor x="90" y="600" name="top"/>
+  <anchor x="63" y="600" name="holam"/>
   <anchor x="90" y="302" name="dagesh"/>
-  <anchor x="132" y="600" name="shindot"/>
+  <anchor x="126" y="600" name="shindot"/>
   <anchor x="54" y="600" name="sindot"/>
   <outline>
     <contour>
-      <point x="42" y="-35" type="line"/>
-      <point x="49" y="15" type="line"/>
+      <point x="42" y="-38" type="line"/>
+      <point x="50" y="14" type="line"/>
       <point x="46" y="23" type="line"/>
-      <point x="44" y="31" type="line"/>
-      <point x="44" y="47" type="line"/>
-      <point x="46" y="54" type="line"/>
-      <point x="53" y="68" type="line"/>
-      <point x="64" y="80" type="line"/>
-      <point x="71" y="84" type="line"/>
-      <point x="86" y="89" type="line"/>
-      <point x="94" y="89" type="line"/>
-      <point x="110" y="87" type="line"/>
-      <point x="124" y="80" type="line"/>
-      <point x="135" y="68" type="line"/>
-      <point x="140" y="59" type="line"/>
-      <point x="144" y="59" type="line"/>
-      <point x="144" y="19" type="line"/>
-      <point x="130" y="-75" type="line"/>
+      <point x="44" y="30" type="line"/>
+      <point x="44" y="45" type="line"/>
+      <point x="46" y="52" type="line"/>
+      <point x="53" y="65" type="line"/>
+      <point x="63" y="75" type="line"/>
+      <point x="76" y="82" type="line"/>
+      <point x="84" y="84" type="line"/>
+      <point x="98" y="84" type="line"/>
+      <point x="112" y="79" type="line"/>
+      <point x="119" y="75" type="line"/>
+      <point x="129" y="65" type="line"/>
+      <point x="134" y="56" type="line"/>
+      <point x="138" y="56" type="line"/>
+      <point x="138" y="19" type="line"/>
+      <point x="124" y="-75" type="line"/>
       <point x="42" y="-75" type="line"/>
     </contour>
   </outline>

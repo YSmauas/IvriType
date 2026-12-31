@@ -5,7 +5,7 @@
   <anchor x="321" y="0" name="bottom"/>
   <anchor x="321" y="600" name="top"/>
   <anchor x="165" y="600" name="holam"/>
-  <anchor x="234" y="246" name="dagesh"/>
+  <anchor x="234" y="254" name="dagesh"/>
   <anchor x="533" y="600" name="shindot"/>
   <anchor x="109" y="600" name="sindot"/>
   <outline>
@@ -22,11 +22,11 @@
       <point x="44" y="26" type="line"/>
       <point x="50" y="32" type="line"/>
       <point x="58" y="34" type="line"/>
-      <point x="86" y="34" type="line"/>
-      <point x="86" y="600" type="line"/>
-      <point x="174" y="600" type="line"/>
-      <point x="466" y="170" type="line"/>
-      <point x="466" y="566" type="line"/>
+      <point x="89" y="34" type="line"/>
+      <point x="89" y="600" type="line"/>
+      <point x="171" y="600" type="line"/>
+      <point x="469" y="158" type="line"/>
+      <point x="469" y="566" type="line"/>
       <point x="438" y="566" type="line"/>
       <point x="430" y="568" type="line"/>
       <point x="424" y="574" type="line"/>
@@ -43,11 +43,11 @@
       <point x="594" y="571" type="line"/>
       <point x="591" y="568" type="line"/>
       <point x="582" y="566" type="line"/>
-      <point x="554" y="566" type="line"/>
-      <point x="554" y="0" type="line"/>
-      <point x="466" y="0" type="line"/>
-      <point x="174" y="430" type="line"/>
-      <point x="174" y="34" type="line"/>
+      <point x="551" y="566" type="line"/>
+      <point x="551" y="0" type="line"/>
+      <point x="469" y="0" type="line"/>
+      <point x="171" y="442" type="line"/>
+      <point x="171" y="34" type="line"/>
       <point x="202" y="34" type="line"/>
       <point x="211" y="32" type="line"/>
       <point x="217" y="26" type="line"/>

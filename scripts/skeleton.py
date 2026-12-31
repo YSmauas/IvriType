@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 from shapely import transform
-from shapely.affinity import rotate, scale as scaled, translate
+from shapely.affinity import rotate, translate
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -29,7 +29,7 @@ EXTRA = {1: 55, 2: 110, 3: 185}  # תוספת הרוחב בכל דרגת מתי�
 STYLES = {
     "sans": dict(kind="round", pen=96, sb=70, files=["square"]),
     "serif": dict(kind="nib", nib=(66, 92, 0), sb=60, files=["square"]),
-    "rashi": dict(kind="nib", nib=(112, 68, 58), oval=True, sb=58, files=["rashi", "square"],
+    "rashi": dict(kind="nib", nib=(120, 36, 64), sb=58, files=["rashi", "square"],
                   soft_nib=(84, 44, 80)),   # לגליפים שאין להם צורת רש״י (ספרות, פיסוק, סימנים)
 }
 
@@ -38,12 +38,9 @@ def load(name):
     return json.loads((SKEL / f"{name}.json").read_text(encoding="utf-8"))["glyphs"]
 
 
-def nib_polygon(nib, scale=1.0, oval=False):
+def nib_polygon(nib, scale=1.0):
     length, thick, angle = nib
-    if oval:   # קולמוס אליפטי: קצוות רכים וזורמים
-        poly = scaled(Point(0, 0).buffer(0.5, quad_segs=12), length * scale, thick * scale)
-    else:
-        poly = box(-length * scale / 2, -thick * scale / 2, length * scale / 2, thick * scale / 2)
+    poly = box(-length * scale / 2, -thick * scale / 2, length * scale / 2, thick * scale / 2)
     return rotate(poly, angle, origin=(0, 0))
 
 
@@ -100,34 +97,8 @@ def chaikin(points, closed=False, n=3):
     return pts + [pts[0]] if closed else pts
 
 
-def spline(points, closed=False, n=12):
-    """עקומת Catmull-Rom צנטריפטלית: עוברת בנקודות ובלי פינות."""
-    pts = list(points)
-    if closed:
-        pts = [pts[-1], *pts, pts[0], pts[1]]
-    else:
-        pts = [(2 * pts[0][0] - pts[1][0], 2 * pts[0][1] - pts[1][1]), *pts,
-               (2 * pts[-1][0] - pts[-2][0], 2 * pts[-1][1] - pts[-2][1])]
-    out = []
-    for p0, p1, p2, p3 in zip(pts, pts[1:], pts[2:], pts[3:]):
-        t = [0.0]
-        for a, b in ((p0, p1), (p1, p2), (p2, p3)):
-            t.append(t[-1] + max(math.dist(a, b), 1e-3) ** 0.5)
-
-        def mix(a, b, ta, tb, u):
-            return tuple(a[i] + (b[i] - a[i]) * (u - ta) / (tb - ta) for i in (0, 1))
-
-        for k in range(n):
-            u = t[1] + (t[2] - t[1]) * k / n
-            a1, a2, a3 = mix(p0, p1, t[0], t[1], u), mix(p1, p2, t[1], t[2], u), mix(p2, p3, t[2], t[3], u)
-            b1, b2 = mix(a1, a2, t[0], t[2], u), mix(a2, a3, t[1], t[3], u)
-            out.append(mix(b1, b2, t[1], t[2], u))
-    out.append(out[0] if closed else tuple(points[-1]))
-    return out
-
-
 # ספרות ולטינית: קולמוס לכל סגנון. בסריף אנכי עבה ואופקי דק, עם תגי בסיס
-LATIN_PEN = {"sans": dict(r=47), "serif": dict(nib=(88, 40, 0)), "rashi": dict(nib=(102, 70, 50))}
+LATIN_PEN = {"sans": dict(r=47), "serif": dict(nib=(82, 37, 0)), "rashi": dict(nib=(108, 34, 64))}
 SERIF_FEET = (0, 420, 600, 700, -200)
 
 
@@ -137,7 +108,7 @@ def render_latin(style, ch):
         hx = hy = cfg["r"]
         nib = None
     else:
-        nib = nib_polygon(cfg["nib"], oval=style == "rashi")
+        nib = nib_polygon(cfg["nib"])
         hx, hy = nib.bounds[2], nib.bounds[3]
     lift = lambda p: (p[0], hy + p[1] * (TOP - 2 * hy) / TOP)
     parts = []
@@ -180,7 +151,7 @@ def stroke_geom(points, style, scale, cap):
         x, y = points[0]
         return box(x - d * 0.8, y - d * 0.8, x + d * 0.8, y + d * 0.8) if cap == "square" else \
             Polygon([(x - d, y), (x, y + d), (x + d, y), (x, y - d)])
-    base = nib_polygon(nib, scale, cfg.get("oval", False) and cap != "soft")
+    base = nib_polygon(nib, scale)
     pts = resample(points) if len(points) > 1 else points
     stamps = [translate(base, x, y) for x, y in pts]
     if len(stamps) == 1:
@@ -209,27 +180,6 @@ def section(geom, x):
     """חתך אנכי ב־x: רשימת מקטעי (תחתון, עליון)."""
     cut = geom.intersection(box(x - 0.5, -1000, x + 0.5, 2000))
     return sorted((p.bounds[1], p.bounds[3]) for p in getattr(cut, "geoms", [cut]) if p.area > 0)
-
-
-# אותיות רש״י שגובהן מיושר; בא׳, בל׳ וביו״ד הגובה שונה בכוונה
-EVEN_HEIGHT = {f"uni{ord(c):04X}" for c in "בגדהוזחטכךמםנןסעפףצץקרשת"}
-
-
-def even_height(geom, key):
-    """גג אחיד ב־605, ובאות בלי רגל יורדת גם תחתית אחידה ב־0."""
-    _, miny, _, maxy = geom.bounds
-    low = 0 if miny < -100 else miny
-
-    def fit(xy):
-        out = xy.copy()
-        for row in out:
-            if row[1] > low:
-                row[1] = (row[1] - low) * 605 / (maxy - low)
-            else:
-                row[1] -= low
-        return out
-
-    return transform(geom, fit)
 
 
 def cut_point(geom):
@@ -306,8 +256,12 @@ def widen(geom, extra, style, key):
     return stretch(geom, extra)
 
 
+SERIF_SLIM = 4   # כמה מוסרים מכל צד של קווי הסריף
+
+
 def render_serif(key):
-    return unary_union([Polygon(rings[0], rings[1:]).buffer(0) for rings in SERIF[key]])
+    geom = unary_union([Polygon(rings[0], rings[1:]).buffer(0) for rings in SERIF[key]])
+    return geom.buffer(-SERIF_SLIM, quad_segs=8)
 
 
 def render(style, key, level=0):
@@ -335,12 +289,12 @@ def render(style, key, level=0):
     for path in skel["paths"]:
         pts = [(x, y if is_mark else hb + y * s, r) for x, y, r in path["pts"]]
         closed = path.get("closed", False)
-        if closed and pts[0][:2] == pts[-1][:2]:
+        # ברש״י מציירים בדיוק כמו בעורך השלדים (tools/skeleton-editor.html)
+        exact = style == "rashi" and not fallback
+        if closed and not exact and pts[0][:2] == pts[-1][:2]:
             pts = pts[:-1]
         coords = [(p[0], p[1]) for p in pts]
-        if path.get("spline") and len(coords) > 2:
-            coords = spline(coords[:-1] if closed and coords[0] == coords[-1] else coords, closed)
-        elif path.get("smooth") and len(coords) > 3:
+        if path.get("smooth") and len(coords) > 3:
             coords = chaikin(coords, closed)
         elif len(coords) > 2 and any(p[2] for p in pts):
             coords = fillet(coords, [p[2] for p in pts], closed)
@@ -349,8 +303,6 @@ def render(style, key, level=0):
         cap = skel.get("cap", "soft" if (fallback and cfg["kind"] == "nib") else "round")
         parts.append(stroke_geom(coords, style, MARK_SCALE[style] * path["pen"] / 0.8 if is_mark and "pen" in path else pen, cap))
     geom = unary_union(parts).simplify(0.7)
-    if style == "rashi" and key in EVEN_HEIGHT:
-        geom = even_height(geom, key)
     if level and style == "rashi" and key == "uni05D0":
         # מותחים את הגוף בלבד; הראש המסתלסל נשאר שלם וזז עם חיבורו
         body, head = parts[0], unary_union(parts[1:])

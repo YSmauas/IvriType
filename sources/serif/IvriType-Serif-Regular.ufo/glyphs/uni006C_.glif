@@ -3,11 +3,11 @@
   <advance width="261"/>
   <unicode hex="006C"/>
   <anchor x="131" y="0" name="bottom"/>
-  <anchor x="131" y="693" name="top"/>
-  <anchor x="81" y="693" name="holam"/>
+  <anchor x="131" y="694" name="top"/>
+  <anchor x="81" y="694" name="holam"/>
   <anchor x="218" y="302" name="dagesh"/>
-  <anchor x="198" y="693" name="shindot"/>
-  <anchor x="63" y="693" name="sindot"/>
+  <anchor x="198" y="694" name="shindot"/>
+  <anchor x="63" y="694" name="sindot"/>
   <outline>
     <contour>
       <point x="219" y="17" type="line"/>
@@ -23,25 +23,25 @@
       <point x="44" y="26" type="line"/>
       <point x="50" y="32" type="line"/>
       <point x="58" y="34" type="line"/>
-      <point x="86" y="34" type="line"/>
-      <point x="86" y="659" type="line"/>
-      <point x="58" y="659" type="line"/>
+      <point x="89" y="34" type="line"/>
+      <point x="89" y="660" type="line"/>
+      <point x="58" y="660" type="line"/>
       <point x="50" y="662" type="line"/>
-      <point x="46" y="664" type="line"/>
+      <point x="46" y="665" type="line"/>
       <point x="42" y="672" type="line"/>
       <point x="42" y="681" type="line"/>
-      <point x="46" y="688" type="line"/>
+      <point x="46" y="689" type="line"/>
       <point x="54" y="693" type="line"/>
-      <point x="202" y="693" type="line"/>
-      <point x="211" y="691" type="line"/>
+      <point x="202" y="694" type="line"/>
+      <point x="211" y="692" type="line"/>
       <point x="217" y="685" type="line"/>
       <point x="219" y="681" type="line"/>
-      <point x="219" y="676" type="line"/>
+      <point x="219" y="677" type="line"/>
       <point x="217" y="668" type="line"/>
       <point x="211" y="662" type="line"/>
-      <point x="202" y="659" type="line"/>
-      <point x="174" y="659" type="line"/>
-      <point x="174" y="34" type="line"/>
+      <point x="202" y="660" type="line"/>
+      <point x="171" y="660" type="line"/>
+      <point x="171" y="34" type="line"/>
       <point x="207" y="33" type="line"/>
       <point x="211" y="32" type="line"/>
       <point x="217" y="26" type="line"/>

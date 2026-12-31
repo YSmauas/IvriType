@@ -1,31 +1,31 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni007D" format="2">
-  <advance width="332"/>
+  <advance width="326"/>
   <unicode hex="007D"/>
-  <anchor x="166" y="-103" name="bottom"/>
-  <anchor x="166" y="656" name="top"/>
-  <anchor x="97" y="656" name="holam"/>
+  <anchor x="163" y="-103" name="bottom"/>
+  <anchor x="163" y="656" name="top"/>
+  <anchor x="95" y="656" name="holam"/>
   <anchor x="82" y="278" name="dagesh"/>
-  <anchor x="260" y="656" name="shindot"/>
-  <anchor x="72" y="656" name="sindot"/>
+  <anchor x="255" y="656" name="shindot"/>
+  <anchor x="71" y="656" name="sindot"/>
   <outline>
     <contour>
-      <point x="42" y="-63" type="line"/>
-      <point x="122" y="-25" type="line"/>
-      <point x="122" y="236" type="line"/>
-      <point x="176" y="277" type="line"/>
-      <point x="122" y="317" type="line"/>
-      <point x="122" y="579" type="line"/>
-      <point x="42" y="616" type="line"/>
+      <point x="42" y="-66" type="line"/>
+      <point x="122" y="-29" type="line"/>
+      <point x="122" y="234" type="line"/>
+      <point x="178" y="277" type="line"/>
+      <point x="122" y="319" type="line"/>
+      <point x="122" y="582" type="line"/>
+      <point x="42" y="619" type="line"/>
       <point x="42" y="656" type="line"/>
-      <point x="130" y="656" type="line"/>
-      <point x="210" y="619" type="line"/>
-      <point x="210" y="357" type="line"/>
-      <point x="290" y="297" type="line"/>
-      <point x="290" y="257" type="line"/>
-      <point x="210" y="196" type="line"/>
-      <point x="210" y="-65" type="line"/>
-      <point x="130" y="-103" type="line"/>
+      <point x="124" y="656" type="line"/>
+      <point x="204" y="619" type="line"/>
+      <point x="204" y="356" type="line"/>
+      <point x="284" y="295" type="line"/>
+      <point x="284" y="258" type="line"/>
+      <point x="204" y="197" type="line"/>
+      <point x="204" y="-66" type="line"/>
+      <point x="124" y="-103" type="line"/>
       <point x="42" y="-103" type="line"/>
     </contour>
   </outline>

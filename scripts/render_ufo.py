@@ -46,7 +46,6 @@ def draw_contours(glyph, geom):
 GAP = 34          # רווח בין טעם לניקוד שלצדו
 KERN_GAP = 75     # הרווח הקטן ביותר שנשאר בזוג מקורבן
 KERN_MAX = 120
-KHAF_CLEAR = 142  # מרחק עוגן הניקוד מרגל הך׳: חצי רוחב הסימן הרחב ביותר ועוד אוויר
 TIGHT_GAP = 45    # זוגות שנראים מרווחים גם אחרי הקרנינג הרגיל
 TIGHT_PAIRS = {"sans": ("כל", "נע", "נס", "יב"),
                "rashi": ("עפ", "גד", "למ", "עי", "עז", "עצ", "עט", "עד",
@@ -108,10 +107,11 @@ def letter_anchors(geom, ch):
         bx = (row[0] + row[2]) / 2 if row else cx
     if ch == "ך":
         # הניקוד בתוך האות, משמאל לרגל במרווח שאינו נוגע בה
-        leg = band(geom, 220, 370)
-        bx, by = (leg[0] if leg else maxx) - KHAF_CLEAR, 320
+        leg = band(geom, 80, 370)
+        right = leg[0] if leg else maxx
+        bx, by = min((minx + right) / 2, right - 145), 320   # אמצע החלל
     if ch == "ף":
-        bx = cx - 0.1 * (maxx - minx)
+        bx = cx - 0.22 * (maxx - minx)
     if ch == "ק":
         by, bx = 0, cx + 0.1 * (maxx - minx)
     holam = (minx + 0.22 * (maxx - minx), top)
